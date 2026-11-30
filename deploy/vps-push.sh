@@ -4,7 +4,7 @@
 set -euo pipefail
 : "${DOMAIN:?set DOMAIN}"; : "${HOSTIP:?set HOSTIP}"; SSH_KEY=${SSH_KEY:-$HOME/.ssh/id_ed25519}
 cd "$(dirname "$0")/.."
-QLIPHOTH_NODE="https://$DOMAIN" QLIPHOTH_VAULT="${VAULT:-}" node web/build.mjs
+QLIPHOTH_NODE="https://$DOMAIN" QLIPHOTH_VAULT="${VAULT:-}" QLIPHOTH_LINK_ASSETS=1 node web/build.mjs
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 tar --exclude=node_modules --exclude=data --exclude=site/data -czf "$TMP/qliphoth.tgz" server src bin web/index.html web/assets site/server.mjs site/token.mjs site/panel.html site/wallet.js site/vault-artifact.json site/package.json package.json README.md LICENSE
 O=(-i "$SSH_KEY" -o BatchMode=yes -o LogLevel=ERROR)

@@ -75,10 +75,25 @@ const who = (req) => { const t = tokenOf(req), s = t && sessions.get(hash(t)); r
 // ---------- http ----------
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".webp": "image/webp", ".json": "application/json" };
 const send = (res, status, obj, headers = {}) => { res.writeHead(status, { "content-type": "application/json", "cache-control": "no-store", ...headers }); res.end(JSON.stringify(obj)); };
-const SEC = { "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "x-frame-options": "DENY" };
+const SEC = { "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "x-frame-options": "DENY", "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()" };
+// pages: inline scripts and styles are part of the single-file design; everything else is pinned to this origin, the fonts and the chain RPC
+const CSP = ["default-src 'self'", "script-src 'self' 'unsafe-inline'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", "font-src https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https:", "connect-src 'self' https://qliphoth.cloud https://api.qliphoth.cloud https://rpc.mainnet.chain.robinhood.com",
+  "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'"].join("; ");
+const PAGE = { ...SEC, "content-security-policy": CSP };
+const NOT_FOUND = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found · Qliphoth</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Manrope:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:radial-gradient(60% 60% at 50% 40%,#121922 0%,#06080b 70%);color:#e9edf2;font:400 15px/1.6 Manrope,system-ui,sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+img{width:120px;height:120px;border-radius:50%;filter:brightness(.55) saturate(.6) drop-shadow(0 20px 40px rgba(0,0,0,.9))}
+.k{margin-top:30px;font:400 13px "JetBrains Mono",monospace;letter-spacing:.3em;color:#7d8794}
+h1{margin:10px 0 0;font:300 clamp(44px,8vw,76px)/1 "Cormorant Garamond",serif}h1 em{color:#c9d1da}
+p{color:#a3adb8;max-width:26em;margin:18px 0 0}a{display:inline-block;margin-top:28px;padding:12px 24px;border-radius:999px;background:linear-gradient(180deg,#f3f5f8,#b9c1cb);color:#0b0e12;font-weight:600;text-decoration:none}</style></head>
+<body><main><img src="/assets/logo-256.webp" alt=""><div class="k">404</div><h1>This shell is <em>empty</em></h1><p>Nothing lives at this address. The page may have moved, or the link was mistyped.</p><a href="/">Back to Qliphoth</a></main></body></html>`;
+const notFound = (res) => { res.writeHead(404, { "content-type": "text/html; charset=utf-8", ...PAGE }); res.end(NOT_FOUND); };
 function file(res, p, extra = {}) {
   fs.readFile(p, (e, buf) => {
-    if (e) { res.writeHead(404, { "content-type": "text/plain", ...SEC }); return res.end("Not found"); }
+    if (e) return notFound(res);
     res.writeHead(200, { "content-type": TYPES[path.extname(p)] || "application/octet-stream", "cache-control": "no-cache", ...SEC, ...extra }); res.end(buf);
   });
 }
@@ -91,17 +106,19 @@ const ipOf = (req) => { const ra = req.socket.remoteAddress || ""; const loop = 
 const limited = (req) => { const k = ipOf(req), now = Date.now(); let h = hits.get(k); if (!h || h.reset < now) hits.set(k, (h = { n: 0, reset: now + 60_000 })); return ++h.n > 120; };
 
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, "http://x"), p = decodeURIComponent(url.pathname), k = `${req.method} ${p}`;
+  let url, p; try { url = new URL(req.url, "http://x"); p = decodeURIComponent(url.pathname); } catch { return notFound(res); }
+  const k = `${req.method} ${p}`;
   try {
     // pages
-    if (req.method === "GET" && (p === "/" || p === "/index.html" || /^\/(docs|fund|scan)(\/[\w-]+)?\/?$/.test(p))) { res.writeHead(200, { "content-type": TYPES[".html"], "cache-control": "no-cache", ...SEC }); return res.end(page()); }
-    if (req.method === "GET" && p === "/owner-" + token.panelKey()) return file(res, path.join(HERE, "panel.html"), { "x-robots-tag": "noindex" });
+    if (req.method === "GET" && (p === "/" || p === "/index.html" || /^\/(docs|fund|scan)(\/[\w-]+)?\/?$/.test(p))) { res.writeHead(200, { "content-type": TYPES[".html"], "cache-control": "no-cache", ...PAGE }); return res.end(page()); }
+    if (req.method === "GET" && p === "/owner-" + token.panelKey()) return file(res, path.join(HERE, "panel.html"), { "x-robots-tag": "noindex", "content-security-policy": CSP });
     if (req.method === "GET" && p === "/wallet.js") return file(res, path.join(HERE, "wallet.js"));
     if (req.method === "GET" && p === "/favicon.png") return file(res, path.join(ROOT, "web", "assets", "favicon-64.png"));
-    if (req.method === "GET" && p === "/og.png") return file(res, path.join(ROOT, "web", "assets", "og.png"));
+    if (req.method === "GET" && /^\/assets\/[\w.-]+\.(png|webp)$/.test(p)) return file(res, path.join(ROOT, "web", "assets", path.basename(p)), { "cache-control": url.searchParams.has("v") ? "public, max-age=31536000, immutable" : "public, max-age=86400" });
+    if (req.method === "GET" && p === "/og.png") return file(res, path.join(ROOT, "web", "assets", "og.png"), { "cache-control": "public, max-age=86400" });
     if (req.method === "GET" && (p === "/apple-touch-icon.png" || p === "/favicon.ico")) return file(res, path.join(ROOT, "web", "assets", p === "/favicon.ico" ? "favicon-64.png" : "apple-touch-icon.png"));
     if (req.method === "GET" && p === "/robots.txt") { res.writeHead(200, { "content-type": "text/plain" }); return res.end("User-agent: *\nDisallow: /owner-\n"); }
-    if (!p.startsWith("/api/")) { res.writeHead(404, { "content-type": "text/plain", ...SEC }); return res.end("Not found"); }
+    if (!p.startsWith("/api/")) return notFound(res);
 
     // api
     if (limited(req)) return send(res, 429, { error: "Too many requests. Slow down." });

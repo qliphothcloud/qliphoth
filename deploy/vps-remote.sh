@@ -124,8 +124,8 @@ cat > /etc/nginx/qliphoth.conf <<NGX
 server_tokens off;
 client_max_body_size 1m;
 absolute_redirect off;
-add_header X-Content-Type-Options nosniff always;
-add_header Referrer-Policy strict-origin-when-cross-origin always;
+gzip on; gzip_vary on; gzip_proxied any; gzip_comp_level 6; gzip_min_length 1024;
+gzip_types text/plain text/css application/javascript text/javascript application/json application/x-ndjson image/svg+xml;
 add_header Strict-Transport-Security "max-age=31536000" always;
 location /v1/ { proxy_pass http://127.0.0.1:$NODE_PORT; proxy_http_version 1.1; proxy_buffering off; proxy_set_header Host \$host; proxy_set_header X-Forwarded-For \$client_ip; proxy_set_header X-Forwarded-Proto https; proxy_read_timeout 3600s; }
 location / { proxy_pass http://127.0.0.1:$SITE_PORT; proxy_set_header Host \$host; proxy_set_header X-Forwarded-For \$client_ip; proxy_set_header X-Forwarded-Proto https; proxy_read_timeout 60s; }
