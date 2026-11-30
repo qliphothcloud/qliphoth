@@ -133,7 +133,7 @@ html.intro-on body{overflow:hidden}
 .brand:hover img{transform:rotate(-14deg) scale(1.05)}
 .brand span{font:400 27px/1 var(--serif);letter-spacing:.01em}
 .nav{display:flex;gap:28px}
-.nav a{position:relative;font-size:14px;color:var(--mut);padding:10px 0;transition:color .3s}
+.nav a{position:relative;white-space:nowrap;font-size:14px;color:var(--mut);padding:10px 0;transition:color .3s}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 .nav a:hover,.nav a.cur{color:var(--ink)}
 .nav a:hover::after,.nav a.cur::after{transform:scaleX(1);transform-origin:left}
@@ -188,6 +188,8 @@ html.intro-on body{overflow:hidden}
 .cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff;animation:cue 2.4s var(--ease2) infinite}
 @keyframes cue{to{top:100%}}
 .hero-foot .acts{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.hdr .btn,.hero-foot .acts .btn,.close .acts .btn{white-space:nowrap}
+@media (max-width:380px){.hero-foot .acts .btn{padding-left:18px;padding-right:18px;font-size:14px}}
 
 /* knot band */
 .band{display:block;width:100%;height:12px;opacity:.55}
@@ -509,7 +511,12 @@ textarea.txt{min-height:270px;resize:vertical;font-size:13px;line-height:1.6}
 @keyframes slither{to{stroke-dashoffset:-50}}
 
 /* narrow */
-@media (max-width:1180px){.rail{display:none}}
+@media (max-width:1360px){.hdr .acts .chip{display:none}}
+@media (max-width:1180px){.rail{display:none}
+  .nav,.hdr .acts .chip{display:none}
+  .burger{display:block}
+  .hdr .acts .btn{display:none}
+}
 @media (max-width:1020px){
   .nav,.hdr .acts .chip{display:none}
   .burger{display:block}
