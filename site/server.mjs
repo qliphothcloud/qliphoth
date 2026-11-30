@@ -98,6 +98,8 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "GET" && p === "/owner-" + token.panelKey()) return file(res, path.join(HERE, "panel.html"), { "x-robots-tag": "noindex" });
     if (req.method === "GET" && p === "/wallet.js") return file(res, path.join(HERE, "wallet.js"));
     if (req.method === "GET" && p === "/favicon.png") return file(res, path.join(ROOT, "web", "assets", "favicon-64.png"));
+    if (req.method === "GET" && p === "/og.png") return file(res, path.join(ROOT, "web", "assets", "og.png"));
+    if (req.method === "GET" && (p === "/apple-touch-icon.png" || p === "/favicon.ico")) return file(res, path.join(ROOT, "web", "assets", p === "/favicon.ico" ? "favicon-64.png" : "apple-touch-icon.png"));
     if (req.method === "GET" && p === "/robots.txt") { res.writeHead(200, { "content-type": "text/plain" }); return res.end("User-agent: *\nDisallow: /owner-\n"); }
     if (!p.startsWith("/api/")) { res.writeHead(404, { "content-type": "text/plain", ...SEC }); return res.end("Not found"); }
 

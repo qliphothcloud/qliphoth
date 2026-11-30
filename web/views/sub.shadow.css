@@ -84,3 +84,5 @@ p code,li code,td code{background:rgba(255,255,255,.05);border:1px solid var(--l
 
 @media (max-width:760px){.hnav a:not(.keep){display:none}.hdr .wrap{min-height:64px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media (max-width:640px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}

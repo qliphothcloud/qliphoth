@@ -9,7 +9,18 @@
 <meta property="og:title" content="Qliphoth · Every second leaves a ring">
 <meta property="og:description" content="Sealed sandboxes for AI agents, billed by the second in USDG on Robinhood Chain. Every session ends with a signed receipt.">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://qliphoth.cloud/">
+<meta property="og:site_name" content="Qliphoth">
+<meta property="og:image" content="https://qliphoth.cloud/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Qliphoth: Every second leaves a ring">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Qliphoth · Every second leaves a ring">
+<meta name="twitter:description" content="Sealed sandboxes for AI agents, billed by the second in USDG on Robinhood Chain. Every session ends with a signed receipt.">
+<meta name="twitter:image" content="https://qliphoth.cloud/og.png">
+<link rel="canonical" href="https://qliphoth.cloud/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="__FAV__">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -249,18 +260,21 @@ canvas.roots{--g:0;-webkit-mask-image:linear-gradient(180deg,#000 calc(var(--g) 
 canvas.roots.grown{--g:1.2}
 .no-fx canvas.roots{--g:1.2}
 canvas.roots.gl{-webkit-mask-image:none;mask-image:none}
-.howend{--hs:clamp(118px,9.5vw,148px);position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:-2px}
+.howend{--hs:clamp(170px,14vw,210px);position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:-2px}
 .hseal{position:relative;width:var(--hs);aspect-ratio:1;z-index:2}
-.hseal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.hseal .rot{transform-origin:60px 60px;animation:spin 40s linear infinite;animation-play-state:paused}
-.hseal text{font:600 7.4px var(--sans);letter-spacing:.24em;fill:url(#bezelG);opacity:.45;transition:opacity 1s}
-.hseal canvas{position:absolute;left:17%;top:17%;width:66%;height:66%;border-radius:50%;filter:brightness(.55) saturate(.6) drop-shadow(0 18px 30px rgba(0,0,0,.85));transition:filter 1.2s}
-.hseal::after{content:"";position:absolute;inset:-14px;border-radius:50%;box-shadow:0 0 0 1px rgba(220,228,238,.08),0 0 60px rgba(230,236,242,0);transition:box-shadow 1.2s;pointer-events:none}
-.hseal.lit .rot{animation-play-state:running}.hseal.lit text{opacity:1}.hseal.lit canvas{filter:drop-shadow(0 18px 30px rgba(0,0,0,.85))}
-.hseal.lit::after{box-shadow:0 0 0 1px rgba(233,237,242,.22),0 0 70px rgba(230,236,242,.16)}
-.hroots{position:relative;width:100%;height:calc(clamp(190px,26vh,280px) + var(--hs) * .3);margin-top:calc(var(--hs) * -.3);z-index:3;pointer-events:none}
-.hroots canvas{position:absolute;left:50%;transform:translateX(-50%);top:0;width:min(1000px,100%);height:100%}
-.hcap{position:relative;z-index:4;margin-top:clamp(-26px,-2vh,-12px);max-width:34em}
+.hseal .sring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hseal .r{fill:none;stroke:url(#tickG);stroke-width:.6;opacity:.35;transition:opacity 1.2s}
+.hseal .rd{fill:none;stroke:url(#tickG);stroke-width:.7;stroke-dasharray:.8 3.4;opacity:.4}
+.hseal .spin{transform-origin:0 0;animation:spin 120s linear infinite;animation-play-state:paused}
+.hseal canvas{position:absolute;left:19%;top:19%;width:62%;height:62%;border-radius:50%;filter:brightness(.5) saturate(.6) drop-shadow(0 20px 34px rgba(0,0,0,.85));transition:filter 1.4s}
+.hseal .rip{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(220,228,238,.22);opacity:0;pointer-events:none}
+.hseal.lit .r{opacity:.6}.hseal.lit .spin{animation-play-state:running}
+.hseal.lit canvas{filter:drop-shadow(0 20px 34px rgba(0,0,0,.85)) drop-shadow(0 0 26px rgba(220,228,238,.12))}
+.hseal.lit .rip{animation:ripple 6s cubic-bezier(.2,.6,.3,1) infinite}
+.hseal.lit .rip:nth-child(2){animation-delay:2s}.hseal.lit .rip:nth-child(3){animation-delay:4s}
+@keyframes ripple{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hseal.lit .rip{animation:none}.hseal .spin{animation:none}}
+.hcap{position:relative;z-index:4;margin-top:clamp(34px,5vh,56px);max-width:34em}
 .hcap .label{justify-content:center}
 .hcap p{color:var(--mut);margin-top:14px}
 .hcap .btns{justify-content:center;margin-top:22px}
@@ -512,8 +526,7 @@ textarea.txt{min-height:270px;resize:vertical;font-size:13px;line-height:1.6}
   .step .card,.step:nth-of-type(even) .card{grid-column:1;text-align:left;align-items:flex-start}
   .step .ghost{display:none}
   .step .node{left:26px}
-  .howend{--hs:76px;display:grid;grid-template-columns:var(--hs) 1fr;gap:18px;align-items:start;text-align:left;margin-left:calc(28px - var(--hs) / 2)}
-  .hroots{display:none}
+  .howend{--hs:84px;display:grid;grid-template-columns:var(--hs) 1fr;gap:18px;align-items:start;text-align:left;margin-left:calc(28px - var(--hs) / 2)}
   .hcap{margin-top:0}.hcap .label,.hcap .btns{justify-content:flex-start}.hcap p{font-size:14px;margin-top:8px}.hcap .btns{margin-top:14px}
   .fgrid{grid-template-columns:1fr 1fr}
   .fbrand{grid-column:1/-1}
@@ -536,6 +549,7 @@ textarea.txt{min-height:270px;resize:vertical;font-size:13px;line-height:1.6}
 .tools li{display:grid;grid-template-columns:minmax(0,210px) 1fr;gap:16px;padding:14px 0;border-bottom:1px solid rgba(220,228,238,.14);font-size:14px;color:#aab3bd}
 .tools code{font:400 13px 'JetBrains Mono',monospace;color:#e9edf2}
 @media (max-width:700px){.tools li{grid-template-columns:1fr;gap:4px}}
+.fca[hidden]{display:none}
 .fca{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:26px 0 6px;padding:14px 18px;border:1px solid rgba(220,228,238,.14);border-radius:16px;font-size:13px;color:#aab3bd}
 .fca code{font:400 13px 'JetBrains Mono',monospace;color:#e9edf2;word-break:break-all}
 .lstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border:1px solid rgba(220,228,238,.14);border-radius:18px;overflow:hidden;background:rgba(220,228,238,.14)}
@@ -737,12 +751,14 @@ vault.deposit(account, amount)
     </div>
     <div class="howend" id="howEnd">
       <div class="hseal iris" id="howSeal">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="hsealPath" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
-          <circle cx="60" cy="61.5" r="58" fill="none" stroke="rgba(0,0,0,.75)" stroke-width="3"/><circle cx="60" cy="60" r="58" fill="none" stroke="url(#bezelG)" stroke-width="1.6"/><circle cx="60" cy="60" r="41" fill="none" stroke="url(#bezelG)" stroke-width="1"/>
-          <g class="rot"><text><textPath href="#hsealPath" textLength="306" lengthAdjust="spacing">QLIPHOTH · RECEIPT · SIGNED · SEALED · </textPath></text></g></svg>
+        <i class="rip" aria-hidden="true"></i><i class="rip" aria-hidden="true"></i><i class="rip" aria-hidden="true"></i>
+        <svg class="sring" viewBox="-100 -100 200 200" aria-hidden="true">
+          <circle class="r" r="97"/><g class="spin"><circle class="rd" r="91"/></g>
+          <g id="sealTicks"></g>
+          <circle class="r" r="66"/>
+        </svg>
         <canvas class="rl" data-crop=".5,.5,1" aria-hidden="true"></canvas>
       </div>
-      <div class="rootbed hroots" aria-hidden="true"><canvas class="roots" data-seed="4.1" data-anchor="howSeal"></canvas></div>
       <div class="hcap" data-r="up">
         <span class="label"><svg><use href="#knot"/></svg>Every session ends here</span>
         <p>A receipt signed by the node: worker, seconds, price and a hash of the output. Change one digit and it stops verifying.</p>
@@ -872,13 +888,13 @@ vault.deposit(account, amount)
     </div>
     <div data-r="up" style="--d:200ms">
       <label class="fld" for="rc" style="border:0;padding-top:0"><span class="lr"><span>Receipt JSON</span><span>stays on this page</span></span></label>
-      <textarea class="txt" id="rc" spellcheck="false" aria-label="Receipt JSON" placeholder='{ "v": 1, "session": "ses_…", "node": "…", "sig": "…" }&#10;&#10;Paste a receipt here, or press Load sample.'></textarea>
+      <textarea class="txt" id="rc" spellcheck="false" aria-label="Receipt JSON" placeholder='{ "v": 1, "session": "0x7f3a…", "node": { "id": "0x…", "pub": "…" }, "sig": "…" }&#10;&#10;Paste a receipt here, or press Load sample.'></textarea>
       <div class="btns">
         <button class="btn sv sm" type="button" id="vBtn">Verify <span class="ar" aria-hidden="true">→</span></button>
         <button class="btn gh sm" type="button" id="vSample">Load sample</button>
         <button class="btn gh sm" type="button" id="vTamper">Change one digit</button>
       </div>
-      <p class="small" style="margin-top:16px">Same check as <span class="mono">qliphoth verify &lt;file&gt;</span>. The sample is signed with a demo node key.</p>
+      <p class="small" style="margin-top:16px">Same check as <span class="mono">qliphoth verify &lt;file&gt;</span>. The sample is a real receipt from a local run, signed by that machine's own key.</p>
     </div>
   </div>
 </section>
@@ -951,7 +967,7 @@ vault.deposit(account, amount)
         <div><span>Network</span><code>Robinhood Chain · 4663</code></div>
         <div><span>Token</span><code title="0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168">USDG · 0x5fc5…d168</code></div>
         <div><span>Vault</span><code id="vaultV">not deployed yet</code></div>
-        <div><span>Beneficiary</span><code id="bene">enter address above</code><button class="copy" type="button" id="cpBene" disabled>Copy</button></div>
+        <div><span>Account</span><code id="bene">enter address above</code><button class="copy" type="button" id="cpBene" disabled>Copy</button></div>
         <div><span>Credited after</span><code>3 confirmations</code></div>
       </div>
       <div class="btns" style="margin-top:22px"><a class="btn sv sm" id="fundGo" href="#/fund">Deposit with a wallet <span class="ar" aria-hidden="true">→</span></a><a class="btn gh sm" href="#/docs/funding">Funding docs</a></div>
@@ -1105,8 +1121,18 @@ vault.deposit(account, amount)
     return `<line class="tick${big ? ' big' : ''}" x1="${(Math.cos(a) * r1).toFixed(2)}" y1="${(Math.sin(a) * r1).toFixed(2)}" x2="${(Math.cos(a) * r2).toFixed(2)}" y2="${(Math.sin(a) * r2).toFixed(2)}"/>`;
   }).join('');
   const ticks = [...ticksG.children];
+  const sealG = $('sealTicks');
+  sealG.innerHTML = Array.from({ length: 60 }, (_, i) => {
+    const a = (i / 60) * Math.PI * 2 - Math.PI / 2, big = i % 5 === 0, r1 = 74, r2 = big ? 84 : 79;
+    return `<line class="tick${big ? ' big' : ''}" x1="${(Math.cos(a) * r1).toFixed(2)}" y1="${(Math.sin(a) * r1).toFixed(2)}" x2="${(Math.cos(a) * r2).toFixed(2)}" y2="${(Math.sin(a) * r2).toFixed(2)}"/>`;
+  }).join('');
+  const sealTicks = [...sealG.children], sealEl = $('howSeal');
   let tickI = new Date().getSeconds();
-  const tick = () => { const t = ticks[tickI % 60]; t.classList.remove('fade'); t.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => { t.classList.add('fade'); t.classList.remove('on'); })); tickI++; };
+  const tick = () => {
+    const lit = [ticks[tickI % 60]]; if (sealEl.classList.contains('lit')) lit.push(sealTicks[tickI % 60]);
+    lit.forEach(t => { t.classList.remove('fade'); t.classList.add('on'); });
+    requestAnimationFrame(() => requestAnimationFrame(() => lit.forEach(t => { t.classList.add('fade'); t.classList.remove('on'); }))); tickI++;
+  };
   if (!reduce) setInterval(tick, 1000);
 
 
