@@ -15,7 +15,7 @@ $ qliphoth run --budget 2.00 -- python scraper.py
 
 **Free trial:** a new account gets 0.02 USDG of cloud time on its first request to qliphoth.cloud (about 50 seconds, once): `npx qliphoth run --cloud -- echo hello`. Public node data: [/v1/node](https://qliphoth.cloud/v1/node) · [/v1/stats](https://qliphoth.cloud/v1/stats).
 
-Site [qliphoth.cloud](https://qliphoth.cloud) · npm [qliphoth](https://www.npmjs.com/package/qliphoth) · GitHub [qliphothcloud/qliphoth](https://github.com/qliphothcloud/qliphoth)
+Site [qliphoth.cloud](https://qliphoth.cloud) · npm [qliphoth](https://www.npmjs.com/package/qliphoth) · GitHub [qliphothcloud/qliphoth](https://github.com/qliphothcloud/qliphoth) · X [@qliphothcloud](https://x.com/qliphothcloud)
 
 ## Install
 
