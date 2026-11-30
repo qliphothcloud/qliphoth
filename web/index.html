@@ -1722,7 +1722,7 @@ pre.raw{max-height:320px;overflow:auto;font-size:12px}
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const RATE = 0.0004, HOLD = 2;
   /* Launch settings: fill in when the public node and the vault are live (the CLI has DEFAULT_NODE in src/client.js). */
-  const CONFIG = { node: '__NODE__', vault: '__VAULT__', trial: '0.02' };
+  const CONFIG = { node: 'https://qliphoth.cloud', vault: '__VAULT__', trial: '0.02' };
   if (CONFIG.node.startsWith('__')) CONFIG.node = '';
   if (CONFIG.vault.startsWith('__')) CONFIG.vault = '';
   try { const q = new URLSearchParams(location.search).get('node'); if (q && /^https?:\/\/[\w.:-]+$/.test(q)) CONFIG.node = q; } catch (e) {}

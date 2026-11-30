@@ -112,14 +112,22 @@ export function processRunner({ workers = ["shell", "node", "python"] } = {}) {
 }
 
 function wire(child, onData) {
+  let killed = false;
   child.stdout.on("data", (b) => onData("stdout", b));
   child.stderr.on("data", (b) => onData("stderr", b));
   return {
     done: new Promise((resolve) => {
       child.on("error", (e) => resolve({ code: 127, signal: null, error: e.code === "ABORT_ERR" ? "aborted" : e.message }));
       child.on("close", (code, signal) => resolve({ code, signal }));
+      // once killed, the session is over when the process exits, even if a grandchild still holds the output pipe (Windows)
+      child.on("exit", (code, signal) => { if (killed) { child.stdout.destroy(); child.stderr.destroy(); resolve({ code, signal }); } });
     }),
-    kill: () => { try { child.pid && process.kill(-child.pid, "SIGKILL"); } catch {} try { child.kill("SIGKILL"); } catch {} },
+    kill: () => {
+      killed = true;
+      // Windows has no process groups: taskkill /T ends the whole tree (sh and what it started), not only sh
+      if (process.platform === "win32" && child.pid) { try { spawn("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore", windowsHide: true }); } catch {} }
+      try { child.pid && process.kill(-child.pid, "SIGKILL"); } catch {} try { child.kill("SIGKILL"); } catch {}
+    },
     // backpressure: while the caller's connection is full, stop reading, so the command blocks on its own output
     pause: () => { child.stdout.pause(); child.stderr.pause(); },
     resume: () => { child.stdout.resume(); child.stderr.resume(); },

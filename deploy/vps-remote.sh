@@ -53,6 +53,8 @@ Environment=QLIPHOTH_TRIAL=0.02
 Environment=QLIPHOTH_TRIAL_DAY=1
 Environment=QLIPHOTH_FUND_URL=https://$DOMAIN/fund
 Environment=NODE_NO_WARNINGS=1
+# the USDG vault, written by the site when the owner deploys it from the panel (qliphoth-vault.path restarts the node)
+EnvironmentFile=-$APP/site-data/vault.env
 ExecStart=$NODE $APP/server/main.js
 Restart=on-failure
 RestartSec=3
@@ -98,7 +100,23 @@ UMask=0077
 [Install]
 WantedBy=multi-user.target
 UNIT
+cat > /etc/systemd/system/qliphoth-vault.path <<UNIT
+[Unit]
+Description=Restart the Qliphoth node when the vault is set
+[Path]
+PathChanged=$APP/site-data/vault.env
+[Install]
+WantedBy=multi-user.target
+UNIT
+cat > /etc/systemd/system/qliphoth-vault.service <<UNIT
+[Unit]
+Description=Restart the Qliphoth node with the vault
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl restart qliphoth-node
+UNIT
 systemctl daemon-reload
+systemctl enable --now qliphoth-vault.path >/dev/null 2>&1
 systemctl enable qliphoth-node qliphoth-site >/dev/null 2>&1
 systemctl restart qliphoth-node qliphoth-site
 

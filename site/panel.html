@@ -67,6 +67,14 @@
       <div class="msg" id="devMsg"></div>
     </div>
 
+    <div class="box" style="margin-bottom:16px">
+      <h2><span class="n">4</span>USDG vault</h2>
+      <p>Deploys the vault that takes USDG deposits for Qliphoth accounts on Robinhood Chain (same contract as the reference). One transaction from your wallet, gas only. The node starts crediting deposits on its own once it is live.</p>
+      <div class="q" id="vaultBox">Checking…</div>
+      <div class="row" style="margin-top:12px"><input class="in" id="vaultOwner" placeholder="Owner: the only address that can withdraw deposits (defaults to this wallet)" spellcheck="false" autocomplete="off"><button class="btn" id="vaultGo">Deploy vault</button></div>
+      <div class="msg" id="vaultMsg"></div>
+    </div>
+
     <div class="box">
       <h2>Burns</h2>
       <div class="stats" id="stats"></div>
@@ -113,6 +121,24 @@ async function sendTx(tx, msgId) {
   throw new Error("Still waiting for the chain. Check the transaction in your wallet: " + hash);
 }
 
+// ---------- the USDG vault ----------
+$("#vaultGo").onclick = async () => {
+  try {
+    $("#vaultGo").disabled = true;
+    const owner = ($("#vaultOwner").value.trim() || ME.wallet).toLowerCase();
+    if (!/^0x[0-9a-f]{40}$/.test(owner)) throw new Error("The owner is not an address.");
+    if (ME.vault && ME.vault.vault && !confirm("A vault is already live. Deploy a new one and point the node at it?")) return;
+    const { bytecode, token } = await api("/api/panel/vault-bytecode");
+    const word = (a) => a.slice(2).toLowerCase().padStart(64, "0");
+    const hash = await sendTx({ data: bytecode + word(token) + word(owner), gas: "0x" + (900000).toString(16) }, "#vaultMsg");
+    say("#vaultMsg", "Deployed. Checking it on chain and connecting the node…");
+    const v = await api("/api/panel/vault", { hash });
+    ME.vault = v; showVault();
+    say("#vaultMsg", "Done: vault " + v.vault.slice(0, 8) + "…" + v.vault.slice(-4) + " is live. Deposits open on the site within a minute.", "okk");
+  } catch (e) { say("#vaultMsg", e.code === 4001 ? "You declined in the wallet. Nothing was sent." : e.message, "err"); }
+  finally { $("#vaultGo").disabled = false; }
+};
+
 // ---------- sign-in (the same wallet sign-in as the game) ----------
 async function signIn() {
   // always ask: which wallet, then which account inside it
@@ -141,7 +167,15 @@ $("#out").onclick = async () => { await api("/api/auth/logout", {}).catch(() => 
 $("#switch").onclick = async () => { await api("/api/auth/logout", {}).catch(() => {}); forgetWallet(); showGate("Pick the wallet you want to use."); $("#connect").click(); };
 
 // ---------- what is set, and the burn log ----------
+function showVault() {
+  const v = ME && ME.vault;
+  if (v && v.vault) {
+    $("#vaultBox").innerHTML = `Live: <b>${esc(v.vault)}</b><br>owner ${esc(v.owner)} · block ${esc(v.block)} · <a href="https://robinhoodchain.blockscout.com/address/${esc(v.vault)}" target="_blank" rel="noopener">explorer</a>`;
+    $("#vaultGo").textContent = "Deploy another vault"; $("#vaultOwner").hidden = true;
+  } else $("#vaultBox").textContent = "Not deployed yet. Until it is, new accounts can still use the 0.02 USDG free trial.";
+}
 async function refresh() {
+  showVault();
   ME = await api("/api/panel/me").catch(() => ME); VIEW = await api("/api/token").catch(() => VIEW);
   $("#caNow").hidden = !ME.ca; if (ME.ca) $("#caNow").innerHTML = `Current CA (${"Pons"}): ${esc(ME.ca)}`;
   const v = VIEW || {}; const t = v.totals || {};

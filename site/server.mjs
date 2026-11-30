@@ -16,6 +16,35 @@ const DATA = path.resolve(process.env.DATA || path.join(HERE, "data"));
 fs.mkdirSync(DATA, { recursive: true, mode: 0o700 });
 const token = createToken({ dataDir: DATA });
 const PORT = Number(process.env.PORT || 8790), HOST = process.env.HOST || "127.0.0.1";
+// ---------- the USDG vault (deployed from the panel by the owner's wallet) ----------
+const USDG = "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168", VAULT_FILE = path.join(DATA, "vault.json"), VAULT_ENV = path.join(DATA, "vault.env");
+const RPC_PUBLIC = process.env.NODE_CHAIN_RPC || "https://rpc.mainnet.chain.robinhood.com";
+const vaultInfo = () => { try { return JSON.parse(fs.readFileSync(VAULT_FILE, "utf8")); } catch { return null; } };
+const ART = JSON.parse(fs.readFileSync(path.join(HERE, "vault-artifact.json"), "utf8"));
+async function saveVault(hash) {
+  if (!/^0x[0-9a-fA-F]{64}$/.test(String(hash || ""))) throw fail("Send the deploy transaction hash.");
+  let rc = null; for (let i = 0; i < 40 && !rc; i++) { rc = await token.provider.getTransactionReceipt(hash).catch(() => null); if (!rc) await new Promise((r) => setTimeout(r, 1500)); }
+  if (!rc || rc.status !== 1 || !rc.contractAddress) throw fail("That transaction did not deploy a contract.");
+  const tx = await token.provider.getTransaction(hash);
+  if (!tx || String(tx.data).toLowerCase().slice(0, ART.bytecode.length) !== ART.bytecode.toLowerCase()) throw fail("That contract is not the Qliphoth vault.");
+  const v = new ethers.Contract(rc.contractAddress, ["function token() view returns (address)", "function owner() view returns (address)"], token.provider);
+  const [tk, owner] = await Promise.all([v.token(), v.owner()]);
+  if (tk.toLowerCase() !== USDG.toLowerCase()) throw fail("That vault does not take USDG.");
+  const info = { chainId: token.chainId, vault: ethers.getAddress(rc.contractAddress), token: USDG, owner: ethers.getAddress(owner), block: rc.blockNumber, tx: hash, at: new Date().toISOString() };
+  const w = (f, txt) => { const t = f + ".tmp"; fs.writeFileSync(t, txt, { mode: 0o600 }); fs.renameSync(t, f); };
+  w(VAULT_FILE, JSON.stringify(info, null, 1));
+  // read by qliphoth-node (EnvironmentFile); writing it restarts the node through qliphoth-vault.path
+  w(VAULT_ENV, [`QLIPHOTH_CHAIN_RPC=${RPC_PUBLIC}`, `QLIPHOTH_CHAIN_ID=${info.chainId}`, `QLIPHOTH_VAULT=${info.vault}`, `QLIPHOTH_VAULT_FROM=${info.block}`, `QLIPHOTH_TOKEN=${USDG}`, ""].join("\n"));
+  return info;
+}
+let pageCache = { at: 0, v: null };
+const page = () => {
+  const st = fs.statSync(path.join(ROOT, "web", "index.html")).mtimeMs, vi = vaultInfo(), key = st + ":" + (vi?.vault || "");
+  if (pageCache.at === key) return pageCache.v;
+  let html = fs.readFileSync(path.join(ROOT, "web", "index.html"), "utf8");
+  if (vi?.vault) html = html.split("'__VAULT__'").join(`'${vi.vault}'`);
+  return (pageCache = { at: key, v: html }).v;
+};
 
 // ---------- wallet sign-in (a signed message, no transaction) ----------
 const COOKIE = "q_s", nonces = new Map();
@@ -65,7 +94,7 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://x"), p = decodeURIComponent(url.pathname), k = `${req.method} ${p}`;
   try {
     // pages
-    if (req.method === "GET" && (p === "/" || p === "/index.html" || /^\/(docs|fund|scan)(\/[\w-]+)?\/?$/.test(p))) return file(res, path.join(ROOT, "web", "index.html"));
+    if (req.method === "GET" && (p === "/" || p === "/index.html" || /^\/(docs|fund|scan)(\/[\w-]+)?\/?$/.test(p))) { res.writeHead(200, { "content-type": TYPES[".html"], "cache-control": "no-cache", ...SEC }); return res.end(page()); }
     if (req.method === "GET" && p === "/owner-" + token.panelKey()) return file(res, path.join(HERE, "panel.html"), { "x-robots-tag": "noindex" });
     if (req.method === "GET" && p === "/wallet.js") return file(res, path.join(HERE, "wallet.js"));
     if (req.method === "GET" && p === "/favicon.png") return file(res, path.join(ROOT, "web", "assets", "favicon-64.png"));
@@ -83,12 +112,14 @@ const server = http.createServer(async (req, res) => {
       const b = req.method === "POST" ? await body(req) : {};
       // the private panel address is the key: any wallet signed in from that page may use it
       const owner = String(req.headers["x-panel-key"] || "") === token.panelKey() || await token.isOwner(w);
-      if (k === "GET /api/panel/me") { const c = token.config(); return send(res, 200, { wallet: w, owner, claimable: false, ownersSet: true, chainId: token.chainId, ca: c.ca || null, symbol: c.symbol, route: c.route || null, practice: false }); }
+      if (k === "GET /api/panel/me") { const c = token.config(); return send(res, 200, { wallet: w, owner, claimable: false, ownersSet: true, chainId: token.chainId, ca: c.ca || null, symbol: c.symbol, route: c.route || null, practice: false, vault: vaultInfo() }); }
       if (!owner) return send(res, 403, { error: "This wallet is not an owner of the panel." });
       if (k === "POST /api/panel/ca") return send(res, 200, await token.setCa(b.ca, w));
       if (k === "POST /api/panel/quote") return send(res, 200, await token.quote(b.usd, w));
       if (k === "POST /api/panel/devburn") return send(res, 200, await token.devBurnTx(w));
       if (k === "POST /api/panel/record") return send(res, 200, await token.recordBurn(b.hash));
+      if (k === "GET /api/panel/vault-bytecode") return send(res, 200, { bytecode: ART.bytecode, token: USDG });
+      if (k === "POST /api/panel/vault") return send(res, 200, await saveVault(b.hash));
       return send(res, 404, { error: "Not found." });
     }
     return send(res, 404, { error: "Not found." });
