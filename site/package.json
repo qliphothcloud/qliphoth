@@ -1,0 +1,9 @@
+{
+  "name": "qliphoth-site",
+  "private": true,
+  "type": "module",
+  "description": "Qliphoth website server: the site, the private owner panel and the $QLIPHOTH buy back & burn engine.",
+  "scripts": { "start": "node server.mjs" },
+  "dependencies": { "ethers": "6.17.0" },
+  "license": "MIT"
+}

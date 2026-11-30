@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qliphoth · Every second leaves a ring</title>
+<meta name="description" content="Sandboxed compute for AI agents, billed by the second in USDG on Robinhood Chain. Every session ends with a signed receipt.">
+<meta name="theme-color" content="#06080b">
+<meta property="og:title" content="Qliphoth · Every second leaves a ring">
+<meta property="og:description" content="Sealed sandboxes for AI agents, billed by the second in USDG on Robinhood Chain. Every session ends with a signed receipt.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="__FAV__">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, engraved, exact — a silver medal struck for a machine
+   IDEA: the tree of life as the system: roots isolate, the trunk keeps time in rings, the crown is seen by all
+   PICTURE: the relit silver medallion, tree rings that grow one per second, a trunk that draws as you read
+   COLOUR and TYPE: night slate, polished silver, ink white; Cormorant Garamond display, Manrope text, JetBrains Mono code
+   LAYOUT: full-bleed bands, wide margins, hairlines, one idea per section */
+@property --h{syntax:'<length>';inherits:false;initial-value:0px}
+:root{
+  --bg:#06080b;--bg2:#090c11;--bg3:#0d1117;
+  --ink:#e9edf2;--mut:#a3adb8;--dim:#7d8794;
+  --line:rgba(196,206,220,.14);--line2:rgba(196,206,220,.3);
+  --silver:linear-gradient(180deg,#fbfcfd 0%,#d2d8df 34%,#8f98a3 56%,#e2e6eb 78%,#a9b2bc 100%);
+  --serif:'Cormorant Garamond','Cormorant',Georgia,'Times New Roman',serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.65,0,.35,1);
+  --pad:clamp(20px,5vw,80px);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--bg);color-scheme:dark;scroll-padding-top:90px}
+html.ss{scroll-behavior:auto}
+body{font:400 17px/1.6 var(--sans);color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+img,canvas,svg{display:block}
+::selection{background:#c9d1da;color:#06080b}
+:focus-visible{outline:1px solid #e9edf2;outline-offset:4px}
+.skip{position:fixed;left:16px;top:-60px;z-index:200;background:#e9edf2;color:#06080b;padding:10px 16px;border-radius:999px;transition:top .2s}
+.skip:focus{top:16px}
+.wrap{width:min(1360px,100%);margin:0 auto;padding:0 var(--pad)}
+.sec{position:relative;padding:clamp(96px,13vh,168px) 0}
+.mono{font-family:var(--mono)}
+.h1,.h2,.h3,.word,.settle dd,.est b,.slist dd,.steps li::before,.seal h3,.qtree text{font-variant-numeric:lining-nums proportional-nums;font-feature-settings:"lnum" 1}
+.viz .num{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.silver{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* type */
+.label{display:inline-flex;align-items:center;gap:12px;font:500 13px/1 var(--sans);color:var(--mut);letter-spacing:.02em}
+.label svg{width:24px;height:12px;stroke:url(#knotG);color:#eef1f4;filter:drop-shadow(0 1px 1px rgba(0,0,0,.8))}
+.h1,.h2,.h3{font-family:var(--serif);font-weight:300;letter-spacing:-.015em;color:var(--ink)}
+.h2{font-size:clamp(42px,5.4vw,92px);line-height:1;margin-top:26px}
+.h2 em,.h1 em,.h3 em{font-style:italic;font-weight:300}
+.h3{font-size:clamp(30px,2.6vw,42px);line-height:1.08}
+.lead{font-size:clamp(17px,1.2vw,20px);line-height:1.6;color:var(--mut);max-width:32em}
+.small{font-size:13px;color:var(--dim);line-height:1.5}
+
+/* buttons */
+.btn,.chip{translate:0 0;transition-property:translate,transform,border-color,background,color,box-shadow}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid transparent;
+  font:500 14px/1 var(--sans);letter-spacing:.01em;cursor:pointer;overflow:hidden;white-space:nowrap;transition:translate .6s var(--ease),transform .5s var(--ease),border-color .3s,background .3s,color .3s,box-shadow .4s}
+.btn .ar{transition:transform .5s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn:active{transform:scale(.97)}
+.btn.sv{color:#0a0d11;background:linear-gradient(180deg,#f8fafb 0%,#c8cfd7 52%,#eceff2 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.18),0 14px 40px -16px rgba(205,214,226,.55)}
+.btn.sv::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease)}
+.btn.sv:hover::after{transform:translateX(120%)}
+.btn.sv:hover{box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.18),0 18px 50px -14px rgba(205,214,226,.75)}
+.btn.gh{color:var(--ink);border-color:var(--line2);background:rgba(255,255,255,.02)}
+.btn.gh:hover{border-color:rgba(233,237,242,.7);background:rgba(255,255,255,.05)}
+.btn.sm{min-height:40px;padding:0 18px;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:12px;min-height:40px;padding:0 6px 0 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);font:400 13px var(--mono);color:#cfd6de;cursor:pointer;transition:translate .6s var(--ease),border-color .3s,background .3s}
+.chip:hover{border-color:var(--line2);background:rgba(255,255,255,.04)}
+.chip b{font:500 11px var(--sans);color:var(--mut);border-left:1px solid var(--line);padding:0 10px;line-height:28px;transition:color .2s}
+.chip:hover b{color:var(--ink)}
+
+/* reveal system */
+html.js [data-r="up"]{opacity:0;transform:translate3d(0,28px,0);filter:blur(6px);transition:opacity 1.1s var(--ease) var(--d,0ms),transform 1.3s var(--ease) var(--d,0ms),filter 1.1s var(--ease) var(--d,0ms)}
+html.js [data-r="up"].in{opacity:1;transform:none;filter:none}
+.ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+html.js .ln>span{display:inline-block;transform:translate3d(0,108%,0);transition:transform 1.4s var(--ease) calc(var(--i) * 110ms + var(--d,0ms))}
+html.js [data-r="split"].in .ln>span{transform:none}
+html.js [data-r="line"]{transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease2) var(--d,0ms)}
+html.js [data-r="line"].in{transform:none}
+html.js .iris>*{clip-path:circle(0% at 50% 50%);transition:clip-path 1.6s var(--ease2) var(--d,0ms)}
+html.js .iris.in>*{clip-path:circle(75% at 50% 50%)}
+.no-fx [data-r],.no-fx .ln>span,.no-fx .iris>*{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:var(--bg);
+  -webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--h),#000 calc(var(--h) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--h),#000 calc(var(--h) + 1px));
+  transition:--h 1.25s var(--ease2),opacity .6s ease .9s}
+.intro.go{--h:150vmax;opacity:0}
+.intro{animation:introOut .6s ease 3.4s forwards}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+html:not(.js) .intro{display:none}
+.intro svg{width:min(38vmin,340px);height:auto;overflow:visible}
+.intro .c{fill:none;stroke:#cfd6de;stroke-width:.6;stroke-dasharray:302;stroke-dashoffset:302;animation:draw 1.1s var(--ease2) .1s forwards}
+.intro .c2{stroke:rgba(207,214,222,.35);animation-delay:.3s}
+.intro img{position:absolute;width:min(30vmin,270px);border-radius:50%;opacity:0;transform:scale(.92);animation:logoIn .9s var(--ease) .55s forwards}
+.intro p{position:absolute;bottom:12vh;font:300 italic clamp(18px,1.6vw,24px) var(--serif);color:var(--mut);opacity:0;animation:fadeIn .8s ease .7s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes logoIn{to{opacity:1;transform:none}}
+@keyframes fadeIn{to{opacity:1}}
+html.intro-on body{overflow:hidden}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:60;transition:transform .7s var(--ease),background .5s,border-color .5s;border-bottom:1px solid transparent}
+.hdr.sc{background:rgba(6,8,11,.72);backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);border-color:var(--line)}
+.hdr.hide{transform:translateY(-101%)}
+.hdr .wrap{height:78px;display:flex;align-items:center;gap:32px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.brand img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 6px 20px rgba(0,0,0,.6);transition:transform .9s var(--ease)}
+.brand:hover img{transform:rotate(-14deg) scale(1.05)}
+.brand span{font:400 27px/1 var(--serif);letter-spacing:.01em}
+.nav{display:flex;gap:28px}
+.nav a{position:relative;font-size:14px;color:var(--mut);padding:10px 0;transition:color .3s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav a:hover,.nav a.cur{color:var(--ink)}
+.nav a:hover::after,.nav a.cur::after{transform:scaleX(1);transform-origin:left}
+.hdr .acts{display:flex;align-items:center;gap:12px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:none;cursor:pointer;position:relative;z-index:2}
+.burger i{position:absolute;left:13px;right:13px;height:1px;background:var(--ink);transition:transform .5s var(--ease),top .5s var(--ease)}
+.burger i:nth-child(1){top:18px}.burger i:nth-child(2){top:25px}
+.menu-open .burger i:nth-child(1){top:21.5px;transform:rotate(45deg)}
+.menu-open .burger i:nth-child(2){top:21.5px;transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:55;background:rgba(6,8,11,.97);display:flex;flex-direction:column;justify-content:center;padding:100px var(--pad) 40px;
+  clip-path:circle(0px at calc(100% - var(--pad) - 22px) 39px);transition:clip-path .9s var(--ease2);visibility:hidden}
+.menu-open .menu{clip-path:circle(150vmax at calc(100% - var(--pad) - 22px) 39px);visibility:visible}
+.menu a{font:300 clamp(40px,11vw,64px)/1.15 var(--serif);opacity:0;transform:translateY(24px);transition:opacity .6s,transform .8s var(--ease)}
+.menu-open .menu a{opacity:1;transform:none;transition-delay:calc(var(--i) * 60ms + .25s)}
+.menu .chip{margin-top:36px;align-self:flex-start}
+
+/* side rail */
+.rail{position:fixed;right:28px;top:50%;height:46vh;transform:translateY(-50%);z-index:50;width:14px}
+.rail::before{content:"";position:absolute;left:6.5px;top:0;bottom:0;width:1px;background:var(--line)}
+.rail .fill{position:absolute;left:6.5px;top:0;width:1px;height:100%;background:linear-gradient(#fff,#8f98a3);transform-origin:top;transform:scaleY(0)}
+.rail a{position:absolute;left:0;width:14px;height:14px;margin-top:-7px;display:grid;place-items:center}
+.rail a::before{content:"";width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff 0,#e3e8ed 22%,#7a848f 52%,#d2d8df 78%,#525a64 100%);filter:brightness(.45);box-shadow:0 1px 2px rgba(0,0,0,.8);transition:transform .5s var(--ease),filter .4s,box-shadow .4s}
+.rail a.cur::before{filter:brightness(1.1);transform:scale(1.7);box-shadow:0 0 12px rgba(230,236,242,.6),0 1px 2px rgba(0,0,0,.8)}
+.rail a span{position:absolute;right:24px;white-space:nowrap;font-size:12px;color:var(--mut);opacity:0;transform:translateX(6px);transition:opacity .3s,transform .5s var(--ease);pointer-events:none}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
+.rail a:hover::before{filter:brightness(.9)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;overflow:hidden;
+  background:radial-gradient(58% 60% at 50% 45%,#16202b 0%,#0b1017 42%,var(--bg) 78%)}
+.hero-mid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(20px,3.4vw,64px);padding:120px var(--pad) 0}
+.hero .word{font:300 clamp(44px,6.2vw,124px)/.95 var(--serif);letter-spacing:-.02em;will-change:transform,opacity}
+.hero .w1{text-align:right}
+.hero .w2{font-style:italic}
+.stage{position:relative;width:min(48vmin,560px);aspect-ratio:1;will-change:transform}
+.stage .rl{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 40px 70px rgba(0,0,0,.75))}
+.ringset{position:absolute;left:50%;top:50%;width:168%;height:168%;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
+.ringset .r{fill:none;stroke:url(#tickG);stroke-width:.35;opacity:.3}
+.ringset .rd{fill:none;stroke:url(#tickG);stroke-width:.45;stroke-dasharray:.6 3.2;opacity:.45}
+.ringset .spin{transform-origin:0 0;animation:spin 140s linear infinite}
+.ringset .spin2{transform-origin:0 0;animation:spin 220s linear infinite reverse}
+.tick{stroke:url(#tickG);stroke-width:.55;opacity:.38;stroke-linecap:round}
+.tick.big{stroke-width:.8;opacity:.55}
+.tick.on{stroke:#fff;opacity:1;transition:none;filter:drop-shadow(0 0 1.5px #fff)}
+.tick.fade{transition:opacity 2.6s ease}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:32px;padding:40px var(--pad) clamp(28px,5vh,56px)}
+.hero-foot p{font-size:15px;color:var(--mut);max-width:27em;line-height:1.55}
+.hero-foot p b{color:var(--ink);font-weight:500}
+.cue{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:var(--dim)}
+.cue i{width:1px;height:54px;background:linear-gradient(var(--line2),transparent);position:relative;overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff;animation:cue 2.4s var(--ease2) infinite}
+@keyframes cue{to{top:100%}}
+.hero-foot .acts{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+
+/* knot band */
+.band{display:block;width:100%;height:12px;opacity:.55}
+
+/* meter */
+.meter{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,110px);align-items:center}
+.term{margin-top:40px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01));padding:18px 20px;height:186px;overflow:hidden;
+  font:400 13px/1.75 var(--mono);color:#aab3bd;display:flex;flex-direction:column;justify-content:flex-end;-webkit-mask:linear-gradient(180deg,transparent,#000 40%);mask:linear-gradient(180deg,transparent,#000 40%)}
+.term div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:termIn .5s var(--ease)}
+.term .pr{color:#fff}
+@keyframes termIn{from{opacity:0;transform:translateY(6px)}}
+.mmeta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.mmeta .small{font-family:var(--mono);font-size:12px}
+.viz{position:relative;width:100%;max-width:600px;aspect-ratio:1;margin-left:auto}
+.viz canvas{position:absolute;inset:0;width:100%;height:100%}
+.viz .ctr{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.viz .num{font:200 clamp(64px,7.6vw,128px)/.95 var(--sans);letter-spacing:-.05em}
+.viz .unit{font-size:13px;color:var(--mut);margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px}
+.viz .cost{font:400 14px var(--mono);color:#cfd6de;margin-top:14px}
+.dot{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;animation:pulse 1.2s ease-in-out infinite}
+.dot.off{animation:none;background:var(--dim);box-shadow:none}
+@keyframes pulse{50%{opacity:.25}}
+.settle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(64px,9vh,110px);border-top:1px solid var(--line)}
+.settle div{padding:30px 28px 6px 0;border-right:1px solid var(--line);margin-right:28px}
+.settle div:last-child{border-right:0;margin-right:0}
+.settle dt{font-size:13px;color:var(--mut);display:flex;gap:10px;align-items:center}
+.settle dd{font:200 clamp(32px,3vw,48px)/1.05 var(--sans);margin:14px 0 10px;letter-spacing:-.035em}
+.settle dd span,.est b,.steps li::before{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.settle dd small{font:400 13px var(--sans);color:var(--mut);margin-left:6px;letter-spacing:0}
+.settle p{font-size:14px;color:var(--dim);line-height:1.5}
+.flash{animation:flash 1.1s var(--ease)}
+@keyframes flash{0%{color:#fff;text-shadow:0 0 22px rgba(255,255,255,.8)}}
+
+/* principles */
+.principles{background:var(--bg2)}
+.center{text-align:center;display:flex;flex-direction:column;align-items:center}
+.center .lead{margin:28px auto 0}
+.pcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(64px,9vh,110px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pcol{position:relative;padding:64px clamp(20px,3vw,52px) 72px;text-align:center;border-right:1px solid var(--line);transition:background .7s var(--ease)}
+.pcol:last-child{border-right:0}
+.pcol:hover{background:radial-gradient(60% 50% at 50% 30%,rgba(200,212,226,.05),transparent)}
+.coin{width:clamp(130px,11vw,176px);aspect-ratio:1;margin:0 auto 36px;border-radius:50%;box-shadow:0 30px 60px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06)}
+.coin canvas{width:100%;height:100%;border-radius:50%}
+.pcol .label{justify-content:center}
+.pcol .h3{margin:18px 0 16px}
+.pcol p{color:var(--mut);font-size:16px;max-width:24em;margin:0 auto}
+
+/* how: trunk */
+.how{background:var(--bg)}
+.how-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6vw;align-items:end}
+.trunk{position:relative;margin-top:clamp(80px,12vh,140px)}
+.trunk .tl{position:absolute;left:50%;top:0;height:100%;width:60px;transform:translateX(-50%);overflow:visible}
+.trunk .tl path{fill:none;stroke-width:1.2}
+.trunk .tl .base{stroke:rgba(0,0,0,.65);stroke-width:5}
+.trunk .tl .rest{stroke:url(#trunkMetal);stroke-width:1.4;opacity:.22}
+.trunk .tl .glow{stroke:url(#trunkMetal);stroke-width:2.4;filter:drop-shadow(0 0 4px rgba(230,236,242,.45))}
+.step{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(60px,10vw,180px);padding:clamp(48px,7vh,84px) 0}
+.step .card{grid-column:1;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.step:nth-of-type(even) .card{grid-column:2;text-align:left;align-items:flex-start}
+.step .ghost{grid-column:2;grid-row:1;align-self:center;font:300 italic clamp(90px,10vw,180px)/1 var(--serif);color:rgba(200,210,222,.07);letter-spacing:-.03em;user-select:none}
+.step:nth-of-type(even) .ghost{grid-column:1;text-align:right}
+.step .node{position:absolute;left:50%;top:calc(clamp(48px,7vh,84px) + 8px);width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff 0,#e3e8ed 22%,#7a848f 52%,#d2d8df 78%,#525a64 100%);filter:brightness(.4) saturate(.6);box-shadow:0 0 0 3px #0b0f14,0 0 0 4px rgba(200,210,222,.35),0 4px 10px rgba(0,0,0,.8);transition:filter .7s,box-shadow .7s}
+.step.on .node{filter:none;box-shadow:0 0 0 3px #0b0f14,0 0 0 4px rgba(236,240,244,.8),0 0 28px rgba(238,241,244,.55),0 4px 10px rgba(0,0,0,.8)}
+.step .h3{margin:16px 0 14px}
+.step p{color:var(--mut);max-width:30em}
+pre.code{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:#0a0e13;padding:16px 18px;font:400 13px/1.7 var(--mono);color:#d5dbe2;overflow:hidden;text-align:left;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+@property --g{syntax:'<number>';inherits:false;initial-value:0}
+canvas.roots{--g:0;-webkit-mask-image:linear-gradient(180deg,#000 calc(var(--g) * 100%),transparent calc(var(--g) * 100% + 18%));mask-image:linear-gradient(180deg,#000 calc(var(--g) * 100%),transparent calc(var(--g) * 100% + 18%));transition:--g 3.6s cubic-bezier(.3,.6,.2,1) .2s}
+canvas.roots.grown{--g:1.2}
+.no-fx canvas.roots{--g:1.2}
+canvas.roots.gl{-webkit-mask-image:none;mask-image:none}
+.howend{--hs:clamp(118px,9.5vw,148px);position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:-2px}
+.hseal{position:relative;width:var(--hs);aspect-ratio:1;z-index:2}
+.hseal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hseal .rot{transform-origin:60px 60px;animation:spin 40s linear infinite;animation-play-state:paused}
+.hseal text{font:600 7.4px var(--sans);letter-spacing:.24em;fill:url(#bezelG);opacity:.45;transition:opacity 1s}
+.hseal canvas{position:absolute;left:17%;top:17%;width:66%;height:66%;border-radius:50%;filter:brightness(.55) saturate(.6) drop-shadow(0 18px 30px rgba(0,0,0,.85));transition:filter 1.2s}
+.hseal::after{content:"";position:absolute;inset:-14px;border-radius:50%;box-shadow:0 0 0 1px rgba(220,228,238,.08),0 0 60px rgba(230,236,242,0);transition:box-shadow 1.2s;pointer-events:none}
+.hseal.lit .rot{animation-play-state:running}.hseal.lit text{opacity:1}.hseal.lit canvas{filter:drop-shadow(0 18px 30px rgba(0,0,0,.85))}
+.hseal.lit::after{box-shadow:0 0 0 1px rgba(233,237,242,.22),0 0 70px rgba(230,236,242,.16)}
+.hroots{position:relative;width:100%;height:calc(clamp(190px,26vh,280px) + var(--hs) * .3);margin-top:calc(var(--hs) * -.3);z-index:3;pointer-events:none}
+.hroots canvas{position:absolute;left:50%;transform:translateX(-50%);top:0;width:min(1000px,100%);height:100%}
+.hcap{position:relative;z-index:4;margin-top:clamp(-26px,-2vh,-12px);max-width:34em}
+.hcap .label{justify-content:center}
+.hcap p{color:var(--mut);margin-top:14px}
+.hcap .btns{justify-content:center;margin-top:22px}
+
+/* spec */
+.spec{background:var(--bg2)}
+.sgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,7vw,120px)}
+.sgrid .stick{position:sticky;top:104px;align-self:start}
+.slist div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .6s var(--ease)}
+.slist div:first-child{border-top:1px solid var(--line)}
+.slist div:hover{padding-left:12px}
+.slist dt{font-size:15px;color:var(--mut)}
+.slist dd{font:300 clamp(26px,2.3vw,38px)/1 var(--serif);text-align:right;letter-spacing:-.01em}
+.slist dd small{display:block;font:400 13px/1.4 var(--sans);color:var(--dim);margin-top:8px;letter-spacing:0}
+
+/* start / verify / fund */
+.start{background:var(--bg)}
+.strip{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.015),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.strip-in{display:flex;width:max-content;animation:strip 48s linear infinite}
+.strip-in span{display:inline-flex;align-items:center;gap:34px;padding:22px 0 22px 34px;font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.strip-in span::after{content:"";width:16px;height:8px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M2 6c3-6 7-6 10 0s7 6 10 0M2 6c3 6 7 6 10 0s7-6 10 0' fill='none' stroke='%237d8794' stroke-width='1.3'/%3E%3C/svg%3E")}
+.strip:hover .strip-in{animation-play-state:paused}
+@keyframes strip{to{transform:translateX(-50%)}}
+.stk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);margin-top:clamp(48px,7vh,88px);align-items:start}
+.stk-tabs{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.stk-tabs button{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:4px;text-align:left;padding:20px 12px 20px 4px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;color:var(--mut);transition:background .5s var(--ease),padding .5s var(--ease),color .3s}
+.stk-tabs .n{grid-row:1/3;font:400 12px/2 var(--mono);color:var(--dim)}
+.stk-tabs .t{font:italic 300 26px/1.1 var(--serif);color:var(--ink)}
+.stk-tabs .h{font-size:13px;color:var(--dim)}
+.stk-tabs button:hover{background:rgba(255,255,255,.02);padding-left:12px}
+.stk-tabs button[aria-selected="true"]{background:linear-gradient(90deg,rgba(220,228,238,.06),transparent 75%);padding-left:16px}
+.stk-tabs button[aria-selected="true"] .n{color:var(--ink)}
+.stk-tabs button[aria-selected="true"] .t{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stk-panel{min-height:100%;display:flex;flex-direction:column}
+.stk-top{display:flex;justify-content:space-between;margin-top:10px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.stk-h{font:300 clamp(30px,2.6vw,44px)/1.05 var(--serif);margin:22px 0 14px;letter-spacing:-.01em}
+.stk-p{color:var(--mut);max-width:36em;margin-bottom:22px}
+.stk-panel .kv{margin:0 0 26px}
+.stk-panel .kv div{padding:11px 0}
+.stk-panel .kv code{display:inline;min-height:0;font-size:13px;line-height:1.4}
+.stk-tabs button[aria-selected="true"] .t{font-weight:400}
+.stk-panel code .o{color:var(--mut)}
+.stk-panel.sw .stk-h,.stk-panel.sw .stk-p,.stk-panel.sw .kv,.stk-panel.sw code{animation:swIn .6s var(--ease) both}
+.stk-panel.sw .stk-p{animation-delay:.05s}.stk-panel.sw .kv{animation-delay:.1s}.stk-panel.sw code{animation-delay:.15s}
+@keyframes swIn{from{opacity:0;transform:translateY(8px)}}
+.stk-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:left;background:linear-gradient(90deg,#8f98a3,#eef1f4);opacity:.6;animation:stkbar 6s linear both}
+@keyframes stkbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fclock{color:var(--dim);font-size:12px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+a.ul{color:var(--ink);border-bottom:1px solid var(--line2);transition:border-color .3s}
+a.ul:hover{border-color:var(--ink)}
+.nav a.ext::after{content:"↗";font-size:.8em;margin-left:4px;color:var(--dim)}
+@media (max-width:900px){.stk{grid-template-columns:1fr}.stk-tabs{flex-direction:row;overflow-x:auto;border-top:0;gap:8px;scrollbar-width:none}.stk-tabs button{flex:none;display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:8px 18px;white-space:nowrap}.stk-tabs{padding-bottom:4px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.stk-tabs .n,.stk-tabs .h{display:none}.stk-tabs .t{font-size:20px}.stk-tabs button:hover,.stk-tabs button[aria-selected="true"]{padding-left:16px}}
+@media (prefers-reduced-motion:reduce){.strip-in{animation:none}.stk-panel.sw *{animation:none!important}}
+.view{position:fixed;inset:0;z-index:150;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;background:var(--bg);outline:none;opacity:0;transform:translateY(18px);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.view.on{opacity:1;transform:none}
+.view[hidden]{display:none}
+html.view-on{overflow:hidden}
+html.view-on .hdr,html.view-on .rail{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.view{transition:none;transform:none}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);align-items:start}
+.fields{margin-top:44px;border-top:1px solid var(--line)}
+.fld{display:block;padding:24px 0;border-bottom:1px solid var(--line)}
+.fld.fold{max-height:140px;overflow:hidden;transition:max-height .7s var(--ease),opacity .5s,padding .7s var(--ease),border-color .5s}
+.fld.fold.off{max-height:0;opacity:0;padding-top:0;padding-bottom:0;border-color:transparent}
+.fld .lr{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut);margin-bottom:14px}
+.fld output{font:400 14px var(--mono);color:var(--ink)}
+.seg{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.015)}
+.seg button{flex:1;min-height:42px;border:0;border-radius:999px;background:none;color:var(--mut);font-size:14px;cursor:pointer;transition:background .5s var(--ease),color .3s}
+.seg button[aria-checked="true"]{background:linear-gradient(180deg,#eef1f4,#bfc7d0);color:#0a0d11;box-shadow:inset 0 1px 0 #fff}
+.seg button:hover:not([aria-checked="true"]){color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:linear-gradient(90deg,#e9edf2 var(--p,50%),rgba(196,206,220,.18) var(--p,50%))}
+input[type=range]::-moz-range-track{height:2px;background:rgba(196,206,220,.18)}
+input[type=range]::-moz-range-progress{height:2px;background:#e9edf2}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-9px;border-radius:50%;background:linear-gradient(180deg,#fff,#b9c1ca);box-shadow:0 2px 10px rgba(0,0,0,.6);transition:transform .3s var(--ease)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:linear-gradient(180deg,#fff,#b9c1ca)}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]:disabled{opacity:.3;cursor:not-allowed}
+.txt{width:100%;min-height:50px;padding:12px 16px;border:1px solid var(--line2);border-radius:14px;background:#080b0f;font:400 15px var(--mono);color:var(--ink);transition:border-color .3s,box-shadow .3s}
+.txt:focus{outline:none;border-color:#e9edf2;box-shadow:0 0 0 4px rgba(233,237,242,.08)}
+.txt.bad{border-color:#e48a8a}
+.txt::placeholder{color:var(--dim)}
+textarea.txt{min-height:270px;resize:vertical;font-size:13px;line-height:1.6}
+.plaque{position:relative;border:1px solid var(--line2);border-radius:22px;background:linear-gradient(180deg,#0f141b,#090c11);padding:30px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.plaque .band{position:absolute;left:0;right:0;top:0;opacity:.35}
+.plaque .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 22px;font-size:13px;color:var(--mut)}
+.plaque code{display:block;font:400 clamp(14px,1.1vw,16px)/1.75 var(--mono);color:#eef1f4;white-space:pre-wrap;overflow-wrap:anywhere;min-height:3.5em}
+.plaque code .p{color:var(--dim)}
+.copy{border:1px solid var(--line2);background:rgba(255,255,255,.02);color:var(--ink);border-radius:999px;min-height:34px;padding:0 14px;font-size:12px;cursor:pointer;transition:background .3s,color .3s}
+.copy:hover{background:#eef1f4;color:#0a0d11}
+.copy:disabled{opacity:.35;cursor:not-allowed;background:none;color:var(--ink)}
+.est{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px;border-top:1px solid var(--line)}
+.est div{padding:20px 16px 0 0}
+.est b{display:block;font:200 clamp(26px,2.3vw,36px)/1.05 var(--sans);letter-spacing:-.03em}
+.est span{font-size:12px;color:var(--mut)}
+.verify{background:var(--bg2)}
+.seal{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-top:44px;padding:28px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.015);transition:border-color .6s,background .6s}
+.stamp{position:relative;width:128px;height:128px;opacity:.35;filter:grayscale(1);transition:opacity .6s,filter .6s}
+.stamp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stamp .rot{transform-origin:60px 60px;animation:spin 30s linear infinite}
+.stamp text{font:600 7.2px var(--sans);letter-spacing:.24em;fill:url(#bezelG)}
+.stamp img{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%}
+.seal.ok{border-color:rgba(233,237,242,.45);background:radial-gradient(80% 120% at 0% 50%,rgba(220,228,238,.07),transparent)}
+.seal.ok .stamp{opacity:1;filter:none;animation:stampIn .9s var(--ease)}
+.seal.bad{border-color:rgba(228,138,138,.5)}
+.seal.bad .stamp{opacity:.6;filter:grayscale(1) brightness(.7)}
+.seal.bad .stamp text{fill:#e48a8a}
+@keyframes stampIn{0%{transform:scale(1.35) rotate(-14deg);opacity:0}60%{transform:scale(.96) rotate(2deg);opacity:1}100%{transform:none}}
+.seal h3{font:300 clamp(28px,2.4vw,38px)/1.1 var(--serif)}
+.seal p{color:var(--mut);font-size:15px;margin-top:6px}
+.seal dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin-top:14px;font-size:13px}
+.seal dt{color:var(--dim)}.seal dd{font-family:var(--mono);color:#d5dbe2;overflow-wrap:anywhere}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fund{background:var(--bg)}
+.steps{list-style:none;margin-top:44px;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--line);color:var(--mut)}
+.steps li::before{content:attr(data-n);font:300 italic 46px/1 var(--serif);color:var(--ink)}
+.steps b{color:var(--ink);font-weight:500}
+.kv{margin-top:24px;border-top:1px solid var(--line)}
+.kv div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv span{color:var(--mut)}
+.kv code{font-family:var(--mono);color:var(--ink);text-align:right;overflow-wrap:anywhere}
+.err{color:#e48a8a;font-size:13px;min-height:20px;margin-top:8px}
+
+/* closing + footer */
+.close{position:relative;background:radial-gradient(50% 60% at 50% 30%,#141c26 0%,var(--bg2) 55%,var(--bg) 100%);text-align:center;overflow:hidden;padding-bottom:0}
+.close{--ms:clamp(190px,18vw,270px)}
+.close .medal{width:var(--ms);aspect-ratio:1;margin:0 auto clamp(40px,6vh,72px);position:relative;z-index:2}
+.close .medal canvas{width:100%;height:100%;filter:drop-shadow(0 30px 60px rgba(0,0,0,.8))}
+.close .rootbed{position:relative;height:calc(clamp(200px,30vh,320px) + var(--ms) * .22);margin-top:calc(var(--ms) * -.22);z-index:3;pointer-events:none}
+.close .rootbed canvas{position:absolute;left:50%;transform:translateX(-50%);width:min(1100px,100%);height:100%}
+.close .h2{font-size:clamp(48px,6.4vw,112px)}
+.close .lead{margin:28px auto 0;text-align:center}
+.close .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.foot{margin-top:clamp(90px,14vh,160px);border-top:1px solid var(--line);text-align:left}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px;padding:64px 0 48px}
+.fgrid h4{font:500 13px var(--sans);color:var(--ink);margin-bottom:16px}
+.fgrid a,.fgrid li{display:block;list-style:none;color:var(--mut);font-size:14px;padding:5px 0;transition:color .3s}
+.fgrid a:hover{color:var(--ink)}
+.fgrid .soon{color:var(--dim)}
+.fgrid .brand{display:flex;padding:0;color:var(--ink)}
+.fbrand p{color:var(--mut);font-size:14px;max-width:26em;margin-top:18px}
+.fbase{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 36px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+
+.toast{position:fixed;left:50%;bottom:28px;z-index:130;transform:translate(-50%,16px);opacity:0;padding:12px 20px;border-radius:999px;background:#eef1f4;color:#0a0d11;font-size:13px;transition:opacity .3s,transform .6s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+
+/* the Qliphoth: the tree of life reflected below, ten shells joined by twenty-two paths */
+.qtree{overflow:visible}
+.qtree .qs{stroke:rgba(0,0,0,.7);stroke-width:5;stroke-linecap:round}
+.qtree .qp{stroke:url(#railG);stroke-width:2;stroke-linecap:round;opacity:.42;transition:opacity .6s,stroke-width .6s}
+.qtree .qp.lit{opacity:1;stroke-width:2.8;filter:drop-shadow(0 0 3px rgba(240,244,248,.6))}
+.qtree .qn .sh{fill:rgba(0,0,0,.7)}
+.qtree .qn .o{fill:url(#bezelG);filter:brightness(.62);transition:filter .5s}
+.qtree .qn .f{fill:url(#faceG)}
+.qtree .qn .i{fill:url(#studG);filter:brightness(.62);transition:filter .5s}
+.qtree .qn.lit .o{filter:brightness(1.08)}
+.qtree .qn.lit .i{filter:brightness(1.15) drop-shadow(0 0 6px rgba(255,255,255,.9))}
+.qtree text{font:italic 300 27px var(--serif);paint-order:stroke;stroke:#090c11;stroke-width:8px;stroke-linejoin:round;fill:var(--mut);transition:fill .4s,opacity .4s}
+.qtree .qn.lit text{fill:var(--ink)}
+.qt-hero{position:absolute;left:50%;top:50%;height:150%;width:auto;transform:translate(-50%,-50%);pointer-events:none;-webkit-mask:linear-gradient(180deg,transparent 0%,#000 16%,#000 84%,transparent 100%);mask:linear-gradient(180deg,transparent 0%,#000 16%,#000 84%,transparent 100%)}
+.qt-hero .qp,.qt-hero .qs{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1.8s var(--ease2) calc(var(--i) * 55ms + .1s),opacity .6s,stroke-width .6s}
+.qt-hero.on .qp,.qt-hero.on .qs{stroke-dashoffset:0}
+.qt-hero .qn{opacity:0;transition:opacity .9s ease calc(var(--i) * 90ms + .8s)}
+.qt-hero.on .qn{opacity:1}
+.qt-hero text{display:none}
+.qt-spec{display:block;height:min(56vh,500px);width:auto;max-width:100%;margin-top:40px;cursor:default}
+.qt-spec .qn{cursor:pointer}
+.qt-spec .qn:focus{outline:none}.qt-spec .qn:focus-visible .o{stroke:#fff;stroke-width:2}
+.slist dt .sph{display:block;font:italic 300 22px/1.1 var(--serif);color:var(--ink);margin-bottom:6px;transition:color .4s}
+.slist div{cursor:default}
+.slist div.lit{padding-left:12px;background:linear-gradient(90deg,rgba(220,228,238,.05),transparent 70%)}
+.slist div.lit dd{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro .wm{position:absolute;top:calc(50% + min(19vmin,170px) + 28px);font:300 clamp(26px,2.4vw,36px)/1 var(--serif);letter-spacing:.04em;opacity:0;animation:fadeIn .8s ease .8s forwards}
+.intro p{bottom:9vh}
+@media (max-width:900px){.qt-spec{height:auto;min-height:0;width:min(100%,420px);margin:36px auto 0}.qt-hero{display:none}}
+
+
+/* ornate Qliphoth plate */
+.plate-grid{margin-top:clamp(56px,8vh,96px);grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+.plate-grid .stick{top:96px;display:flex;justify-content:center}
+.qcoin-fig{margin:0;width:min(100%,calc(100vh - 230px),640px);min-width:min(100%,360px);display:flex;flex-direction:column;align-items:center;gap:26px}
+.qcoin{position:relative;width:100%;aspect-ratio:1;filter:drop-shadow(0 34px 50px rgba(0,0,0,.65)) drop-shadow(0 6px 12px rgba(0,0,0,.5))}
+.qtilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.qcv,.qov{position:absolute;inset:0;width:100%;height:100%;display:block}
+.qov{overflow:visible}
+.qov .qp{fill:none;stroke:#eef2f8;stroke-width:.011;stroke-linecap:round;opacity:0;filter:url(#qglow);transition:opacity .6s var(--ease)}
+.qov .qp.lit{opacity:.55}
+.qov .qn{cursor:pointer;outline:none}
+.qov .hit{fill:transparent}
+.qov .glow{fill:none;stroke:#f4f7fb;stroke-width:.008;opacity:0;filter:url(#qglow);transition:opacity .5s var(--ease)}
+.qov .qn:hover .glow{opacity:.5}
+.qov .qn.lit .glow{opacity:1;animation:qpulse 2.8s ease-in-out infinite}
+.qov .qn:focus-visible .glow{opacity:1;stroke:#fff;stroke-width:.012}
+@keyframes qpulse{50%{opacity:.55}}
+.qcap{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-height:62px}
+.qcap b{font:italic 300 28px/1 var(--serif);color:var(--ink);letter-spacing:.01em}
+.qcap span{font:400 13px/1.4 var(--sans);color:var(--mut);letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){.qov .qn.lit .glow{animation:none}}
+.qt-spec{height:min(calc(100vh - 120px),880px);min-height:520px;width:auto;margin-top:0;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))}
+.qt-spec .bone{transition:filter .5s}
+.qt-spec .bone .hl{opacity:.5;transition:opacity .5s}
+.qt-spec .bone{filter:brightness(.78)}
+.qt-spec .bone.lit{filter:brightness(1.15) drop-shadow(0 0 5px rgba(240,244,248,.65))}
+.qt-spec .bone.lit .hl{opacity:1}
+.qt-spec .qn .sig{stroke:url(#bezelG);stroke-width:1.8;filter:brightness(.75);transition:filter .5s}
+.qt-spec .qn .sig circle{stroke:url(#bezelG)}
+.qt-spec .qn.lit .sig{stroke:#fff;filter:drop-shadow(0 0 4px rgba(255,255,255,.9))}
+.qt-spec .qn.lit .orb{filter:drop-shadow(0 0 12px rgba(230,236,244,.6))}
+.qt-spec .qn .aura{animation:smolder 5s ease-in-out infinite;animation-delay:calc(var(--i) * -.7s);transform-box:fill-box;transform-origin:center}
+.qt-spec .qn.lit .aura{opacity:1}
+@keyframes smolder{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+.qt-spec text{font:italic 400 21px var(--serif);paint-order:stroke;stroke:#0a0e14;stroke-width:7px;fill:var(--mut)}
+.qt-spec .motto text{font:italic 400 17px var(--serif);letter-spacing:.06em;fill:url(#bezelG);stroke:none}
+.qt-spec .sig.big{stroke:url(#bezelG);stroke-width:1.4}
+.qt-spec .apex{animation:apex 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes apex{50%{filter:drop-shadow(0 0 10px rgba(255,255,255,.9))}}
+.qt-spec .serpent .tongue{animation:tongue 4s steps(1) infinite}
+.qt-spec .serpent.sr .tongue{animation-delay:-2s}
+@keyframes tongue{0%,8%{opacity:1}9%,100%{opacity:0}}
+.qt-spec .serpent .scales{stroke-dasharray:3 2;animation:slither 6s linear infinite}
+@keyframes slither{to{stroke-dashoffset:-50}}
+
+/* narrow */
+@media (max-width:1180px){.rail{display:none}}
+@media (max-width:1020px){
+  .nav,.hdr .acts .chip{display:none}
+  .burger{display:block}
+  .hdr .acts .btn{display:none}
+}
+@media (max-width:900px){
+  .hero-mid{grid-template-columns:1fr;justify-items:center;text-align:center;gap:22px;padding-top:110px}
+  .hero .w1,.hero .w2{text-align:center}
+  .stage{width:min(78vw,420px)}
+  .hero-foot{grid-template-columns:1fr;justify-items:center;text-align:center;gap:22px}
+  .hero-foot .acts{justify-content:center}
+  .cue{display:none}
+  .mgrid,.two,.how-head,.sgrid{grid-template-columns:1fr}
+  .viz{margin:10px auto 0}
+  .settle{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .settle div:nth-child(2){border-right:0;margin-right:0}
+  .pcols{grid-template-columns:1fr}
+  .pcol{border-right:0;border-bottom:1px solid var(--line)}
+  .pcol:last-child{border-bottom:0}
+  .sgrid .stick{position:static}
+  .trunk .tl{left:18px;transform:none;width:20px}
+  .step{grid-template-columns:1fr;padding-left:52px;gap:0}
+  .step .card,.step:nth-of-type(even) .card{grid-column:1;text-align:left;align-items:flex-start}
+  .step .ghost{display:none}
+  .step .node{left:26px}
+  .howend{--hs:76px;display:grid;grid-template-columns:var(--hs) 1fr;gap:18px;align-items:start;text-align:left;margin-left:calc(28px - var(--hs) / 2)}
+  .hroots{display:none}
+  .hcap{margin-top:0}.hcap .label,.hcap .btns{justify-content:flex-start}.hcap p{font-size:14px;margin-top:8px}.hcap .btns{margin-top:14px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fbrand{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .settle{grid-template-columns:1fr}
+  .settle div{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-bottom:20px}
+  .seal{grid-template-columns:1fr;justify-items:start}
+  .est b{font-size:26px}
+  .hero-foot .acts .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .intro{display:none}
+}
+.newtag{display:inline-flex;align-items:center;gap:10px;margin:18px 0 4px;padding:7px 14px 7px 7px;border:1px solid rgba(220,228,238,.2);border-radius:999px;font:400 13px 'Manrope',sans-serif;color:#c9d1da;text-decoration:none;background:rgba(255,255,255,.02);transition:border-color .3s,background .3s}
+.newtag:hover{border-color:rgba(233,237,242,.5);background:rgba(255,255,255,.05)}
+.newtag b{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#0b0e12;background:linear-gradient(180deg,#f3f5f8,#b9c1cb);border-radius:999px;padding:3px 9px}
+.tools{list-style:none;border-top:1px solid rgba(220,228,238,.14)}
+.tools li{display:grid;grid-template-columns:minmax(0,210px) 1fr;gap:16px;padding:14px 0;border-bottom:1px solid rgba(220,228,238,.14);font-size:14px;color:#aab3bd}
+.tools code{font:400 13px 'JetBrains Mono',monospace;color:#e9edf2}
+@media (max-width:700px){.tools li{grid-template-columns:1fr;gap:4px}}
+.fca{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:26px 0 6px;padding:14px 18px;border:1px solid rgba(220,228,238,.14);border-radius:16px;font-size:13px;color:#aab3bd}
+.fca code{font:400 13px 'JetBrains Mono',monospace;color:#e9edf2;word-break:break-all}
+.lstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border:1px solid rgba(220,228,238,.14);border-radius:18px;overflow:hidden;background:rgba(220,228,238,.14)}
+.lstats div{background:#0b0f14;padding:20px}
+.lstats b{display:block;font:300 clamp(26px,3vw,40px)/1 'Cormorant Garamond',serif;color:#e9edf2}
+.lstats span{display:block;margin-top:8px;font:500 11px/1.3 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#7d8794}
+.lh{margin:30px 0 12px;font:500 13px 'Manrope',sans-serif;color:#aab3bd}
+.lrec{list-style:none;border-top:1px solid rgba(220,228,238,.14)}
+.lrec li{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(220,228,238,.14);font:400 13px 'JetBrains Mono',monospace;color:#aab3bd}
+.lrec li.dim{display:block;color:#7d8794}
+.lrec a{color:#e9edf2;text-decoration:none}
+.lrec .ok{color:#cfe7d6}.lrec .bad{color:#e3a3a3}
+</style>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(window.__qok)return;var i=document.getElementById('intro');if(i)i.remove();document.documentElement.classList.remove('intro-on');document.querySelectorAll('[data-r],.iris').forEach(function(e){e.classList.add('in')});},6000);</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<i id="logoTex" hidden data-src="__TEX__"></i>
+<i id="logoSm" hidden data-src="__SM__"></i>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="knot" viewBox="0 0 24 12"><g fill="none" stroke-width="1.1" stroke-linecap="round"><path d="M1 6C4 1 8 1 12 6S20 11 23 6"/><path d="M1 6C4 11 8 11 12 6S20 1 23 6"/><circle cx="12" cy="6" r="1.1" fill="currentColor" stroke="none"/></g></symbol>
+    <pattern id="kp" width="28" height="12" patternUnits="userSpaceOnUse"><g fill="none" stroke="#c9d1da" stroke-width=".8"><path d="M0 6C4.7 0 9.3 0 14 6S23.3 12 28 6"/><path d="M0 6C4.7 12 9.3 12 14 6S23.3 0 28 6"/></g></pattern>
+    <radialGradient id="studG" cx=".38" cy=".32" r=".78"><stop offset="0" stop-color="#ffffff"/><stop offset=".26" stop-color="#e3e8ed"/><stop offset=".55" stop-color="#77818c"/><stop offset=".8" stop-color="#d2d8df"/><stop offset="1" stop-color="#555d67"/></radialGradient>
+    <linearGradient id="bezelG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f8fa"/><stop offset=".32" stop-color="#868f9a"/><stop offset=".52" stop-color="#e7ebef"/><stop offset=".78" stop-color="#5a626c"/><stop offset="1" stop-color="#c6cdd5"/></linearGradient>
+    <linearGradient id="faceG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c232d"/><stop offset="1" stop-color="#06080b"/></linearGradient>
+    <linearGradient id="railG" gradientUnits="userSpaceOnUse" x1="-190" y1="-30" x2="190" y2="790"><stop offset="0" stop-color="#f2f5f8"/><stop offset=".18" stop-color="#8a939e"/><stop offset=".36" stop-color="#e4e8ed"/><stop offset=".55" stop-color="#6b7480"/><stop offset=".74" stop-color="#d8dee5"/><stop offset="1" stop-color="#7c8590"/></linearGradient>
+    <linearGradient id="trunkMetal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="60" y2="1000"><stop offset="0" stop-color="#f2f5f8"/><stop offset=".18" stop-color="#8a939e"/><stop offset=".36" stop-color="#e4e8ed"/><stop offset=".55" stop-color="#6b7480"/><stop offset=".74" stop-color="#d8dee5"/><stop offset="1" stop-color="#7c8590"/></linearGradient>
+    <linearGradient id="tickG" gradientUnits="userSpaceOnUse" x1="-100" y1="-100" x2="100" y2="100"><stop offset="0" stop-color="#f2f5f8"/><stop offset=".18" stop-color="#8a939e"/><stop offset=".36" stop-color="#e4e8ed"/><stop offset=".55" stop-color="#6b7480"/><stop offset=".74" stop-color="#d8dee5"/><stop offset="1" stop-color="#7c8590"/></linearGradient>
+    <linearGradient id="knotG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset=".5" stop-color="#8f98a3"/><stop offset="1" stop-color="#e3e8ed"/></linearGradient>
+    <linearGradient id="trunkGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#cfd6de"/><stop offset="1" stop-color="#8f98a3"/></linearGradient>
+  </defs>
+</svg>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <svg viewBox="0 0 100 100"><circle class="c" cx="50" cy="50" r="48"/><circle class="c c2" cx="50" cy="50" r="44.5"/></svg>
+  <img src="__SM__" alt="">
+  <span class="wm">Qliphoth</span>
+  <p>Every second leaves a ring</p>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Qliphoth, back to top"><img src="__SM__" alt="" width="40" height="40"><span>Qliphoth</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#principles">Principles</a><a href="#how">How it works</a><a href="#stack">Stack</a><a href="#spec">Ten shells</a><a href="#verify">Verify</a><a href="#fund">Fund</a><a href="#/scan">Scan</a><a href="#/docs">Docs</a>
+    </nav>
+    <div class="acts">
+      <button class="chip" type="button" data-copy="npx qliphoth">npx qliphoth <b>Copy</b></button>
+      <a class="btn sv sm" href="#start">Start a session</a>
+      <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Menu">
+  <a href="#meter" style="--i:0">Live meter</a><a href="#principles" style="--i:1">Principles</a><a href="#how" style="--i:2">How it works</a><a href="#stack" style="--i:3">Stack</a><a href="#spec" style="--i:4">Ten shells</a><a href="#start" style="--i:5">Start a session</a><a href="#verify" style="--i:6">Verify</a><a href="#fund" style="--i:7">Fund</a><a href="#/docs" style="--i:8">Docs</a><a href="#live" style="--i:9">Live</a><a href="#agents" style="--i:10">Agents (MCP)</a><a href="#/scan" style="--i:11">Scan</a>
+  <button class="chip" type="button" data-copy="npx qliphoth">npx qliphoth <b>Copy</b></button>
+</nav>
+
+<div class="rail" id="rail" aria-label="Sections">
+  <i class="fill" id="railFill"></i>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top" data-name="Overview">
+  <div class="hero-mid">
+    <h1 class="word w1" id="w1" data-r="up" style="--d:120ms">Every<br>second<span class="sr"> leaves a ring</span></h1>
+    <div class="stage" id="stage">
+      <svg class="ringset" viewBox="-100 -100 200 200" aria-hidden="true">
+        <circle class="r" r="64"/><g class="spin"><circle class="rd" r="84"/></g><circle class="r" r="94"/><g class="spin2"><circle class="rd" r="99"/></g>
+        <g id="ticks"></g>
+      </svg>
+      <svg class="qtree qt-hero" id="qtHero" aria-hidden="true"></svg>
+      <canvas class="rl" data-crop=".5,.5,1" data-big="1" data-tilt="1" role="img" aria-label="Qliphoth logo: a silver tree of life inside a Celtic knot ring"></canvas>
+    </div>
+    <p class="word w2" id="w2" data-r="up" style="--d:220ms" aria-hidden="true">leaves<br>a ring</p>
+  </div>
+  <div class="hero-foot" id="heroFoot">
+    <p data-r="up" style="--d:420ms"><b>Qliphoth</b> means <em style="font-family:var(--serif);font-size:1.15em">the shells</em>. It rents sealed sandboxes to AI agents by the second, paid in USDG on Robinhood Chain, and every session closes with a receipt the node signs.</p>
+    <div class="cue" aria-hidden="true"><i></i>Scroll</div>
+    <a class="newtag" href="#agents" data-r="up" style="--d:480ms"><b>New</b> MCP server for agents, and Qliphoth Scan <span aria-hidden="true">→</span></a>
+    <div class="acts" data-r="up" style="--d:520ms">
+      <a class="btn sv" href="#start">Start a session <span class="ar" aria-hidden="true">→</span></a>
+      <a class="btn gh" href="#meter">Watch one run</a>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-label="Built on">
+  <div class="strip-in" id="stripIn"><span>Linux</span><span>bubblewrap</span><span>Python 3.12</span><span>Node 24</span><span>POSIX sh</span><span>ed25519</span><span>Solidity</span><span>USDG</span><span>Robinhood Chain</span><span>npm</span></div>
+</div>
+
+<!-- LIVE METER -->
+<section class="sec meter" id="meter" data-name="Live meter">
+  <div class="wrap">
+    <div class="mgrid">
+      <div>
+        <span class="label" data-r="up"><svg><use href="#knot"/></svg>Live meter</span>
+        <h2 class="h2" data-r="split">A session,<br><em>measured</em><br>while you watch</h2>
+        <p class="lead" data-r="up" style="--d:200ms;margin-top:28px">A demo agent is working in a sealed Python sandbox. Each started second costs 0.0004 USDG and grows one ring. End it, and whatever it did not use goes straight back.</p>
+        <div class="term" id="term" role="log" aria-label="Sandbox output" data-r="up" style="--d:300ms"></div>
+        <div class="mmeta" data-r="up" style="--d:360ms">
+          <span class="small" id="mMeta">python-3.12 · 150 MB · 0.5 cpu · no network</span>
+          <button class="btn gh sm" type="button" id="mBtn">End session</button>
+        </div>
+      </div>
+      <div class="viz iris" id="viz" style="--d:150ms">
+        <canvas id="ringsCv" aria-hidden="true"></canvas>
+        <div class="ctr" aria-live="off">
+          <div class="num silver" id="mSec">0</div>
+          <div class="unit"><span class="dot" id="mDot"></span><span id="mState">seconds metered</span></div>
+          <div class="cost" id="mCost">0.0000 USDG of 2.0000 held</div>
+        </div>
+      </div>
+    </div>
+    <dl class="settle" id="settle">
+      <div data-r="up" style="--d:0ms"><dt><svg width="22" height="11" style="stroke:url(#knotG);color:#eef1f4"><use href="#knot"/></svg>Hold</dt><dd><span id="sHold">2.0000</span><small>USDG</small></dd><p>Set aside the moment the session opens.</p></div>
+      <div data-r="up" style="--d:90ms"><dt>Run</dt><dd><span id="sRun">42</span><small>seconds</small></dd><p>Only the seconds the command actually ran.</p></div>
+      <div data-r="up" style="--d:180ms"><dt>Settle</dt><dd><span id="sCharge">0.0168</span><small>USDG</small></dd><p>Charged at 0.0004 per started second.</p></div>
+      <div data-r="up" style="--d:270ms"><dt>Prove</dt><dd><span id="sBack">1.9832</span><small>back</small></dd><p id="sNote">Refunded, and a signed receipt written to disk.</p></div>
+    </dl>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="sec principles" id="principles" data-name="Principles">
+  <div class="wrap center">
+    <span class="label" data-r="up"><svg><use href="#knot"/></svg>Principles</span>
+    <h2 class="h2" data-r="split">The tree above,<br><em>its shells below</em></h2>
+    <p class="lead" data-r="up" style="--d:200ms">An agent should be able to rent compute with no human watching. That only works if the box is sealed, the meter is honest and the bill can be checked by anyone.</p>
+  </div>
+  <div class="wrap">
+    <div class="pcols">
+      <article class="pcol">
+        <div class="coin iris"><canvas class="rl" data-crop=".5,.84,.36" aria-hidden="true"></canvas></div>
+        <span class="label" data-r="up">Roots · isolation</span>
+        <h3 class="h3" data-r="up" style="--d:80ms">Sealed</h3>
+        <p data-r="up" style="--d:160ms">Every session starts in a fresh sandbox, underground: no network, a read-only system, no root. Its folder is wiped the moment it stops.</p>
+      </article>
+      <article class="pcol">
+        <div class="coin iris" style="--d:150ms"><canvas class="rl" data-crop=".5,.56,.3" aria-hidden="true"></canvas></div>
+        <span class="label" data-r="up" style="--d:100ms">Rings · billing</span>
+        <h3 class="h3" data-r="up" style="--d:180ms">Metered</h3>
+        <p data-r="up" style="--d:260ms">Like a trunk keeps its years, the node keeps its seconds. You pay for the ones that started. The rest of the hold comes back.</p>
+      </article>
+      <article class="pcol">
+        <div class="coin iris" style="--d:300ms"><canvas class="rl" data-crop=".3,.27,.34" aria-hidden="true"></canvas></div>
+        <span class="label" data-r="up" style="--d:200ms">Crown · proof</span>
+        <h3 class="h3" data-r="up" style="--d:280ms">Provable</h3>
+        <p data-r="up" style="--d:360ms">Each session ends with a receipt the node signs: worker, seconds, price and a hash of the output. Change one digit and it stops verifying.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec how" id="how" data-name="How it works">
+  <div class="wrap">
+    <div class="how-head">
+      <div>
+        <span class="label" data-r="up"><svg><use href="#knot"/></svg>How it works</span>
+        <h2 class="h2" data-r="split">Your key is<br>your <em>account</em></h2>
+      </div>
+      <p class="lead" data-r="up" style="--d:200ms">No sign-up, no password, no dashboard. The CLI makes a key, the key signs every request, and the chain holds the money.</p>
+    </div>
+    <div class="trunk" id="trunk">
+      <svg class="tl" id="tl" preserveAspectRatio="none" viewBox="0 0 60 1000" aria-hidden="true">
+        <path class="base" d="M30 0 C 22 120, 38 240, 30 360 S 22 600, 30 720 S 38 900, 30 1000"/>
+        <path class="rest" d="M30 0 C 22 120, 38 240, 30 360 S 22 600, 30 720 S 38 900, 30 1000"/>
+        <path class="glow" id="tlGlow" d="M30 0 C 22 120, 38 240, 30 360 S 22 600, 30 720 S 38 900, 30 1000"/>
+      </svg>
+      <div class="step"><span class="node"></span><div class="card" data-r="up">
+        <span class="label">Key</span><h3 class="h3">The CLI makes <em>your key</em></h3>
+        <p>On first run it creates an ed25519 key on your machine and prints its public half as your account address. Unsigned or replayed requests are refused.</p>
+        <pre class="code">$ npx qliphoth whoami
+account  0xcd08…9838
+key      ~/.qliphoth/node.key</pre></div><div class="ghost" aria-hidden="true">Key</div></div>
+      <div class="step"><span class="node"></span><div class="card" data-r="up">
+        <span class="label">Fund</span><h3 class="h3">Deposit from <em>any wallet</em></h3>
+        <p>Deposit USDG into the Qliphoth vault on Robinhood Chain for your account id. Three confirmations later the balance is yours to spend, second by second. New accounts start with 0.02 USDG free.</p>
+        <pre class="code">usdg.approve(vault, amount)
+vault.deposit(account, amount)
+→ credited after 3 confirmations</pre></div><div class="ghost" aria-hidden="true">Fund</div></div>
+      <div class="step"><span class="node"></span><div class="card" data-r="up">
+        <span class="label">Run</span><h3 class="h3">Rent a sandbox, <em>pay for seconds</em></h3>
+        <p>The node holds your budget, starts a fresh sandbox, runs the command and meters each started second. You pay for what ran and get the rest back.</p>
+        <pre class="code">$ npx qliphoth run --cloud -- python3 -c "print(6*7)"
+42
+⧗ metered 1s · 0.0004 USDG
+✓ settled · refund 0.0196 USDG</pre></div><div class="ghost" aria-hidden="true">Run</div></div>
+      <div class="step"><span class="node"></span><div class="card" data-r="up">
+        <span class="label">Verify</span><h3 class="h3">Keep the <em>proof</em></h3>
+        <p>Every session closes with a receipt the node signs. It is saved on your machine and published on Scan, and anyone can check it offline, years later.</p>
+        <pre class="code">$ npx qliphoth verify 0x7f3a…c21e
+✓ valid · 1s · paid 0.0004 USDG
+  signed by node 0xb85f…2d90</pre></div><div class="ghost" aria-hidden="true">Verify</div></div>
+    </div>
+    <div class="howend" id="howEnd">
+      <div class="hseal iris" id="howSeal">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="hsealPath" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+          <circle cx="60" cy="61.5" r="58" fill="none" stroke="rgba(0,0,0,.75)" stroke-width="3"/><circle cx="60" cy="60" r="58" fill="none" stroke="url(#bezelG)" stroke-width="1.6"/><circle cx="60" cy="60" r="41" fill="none" stroke="url(#bezelG)" stroke-width="1"/>
+          <g class="rot"><text><textPath href="#hsealPath" textLength="306" lengthAdjust="spacing">QLIPHOTH · RECEIPT · SIGNED · SEALED · </textPath></text></g></svg>
+        <canvas class="rl" data-crop=".5,.5,1" aria-hidden="true"></canvas>
+      </div>
+      <div class="rootbed hroots" aria-hidden="true"><canvas class="roots" data-seed="4.1" data-anchor="howSeal"></canvas></div>
+      <div class="hcap" data-r="up">
+        <span class="label"><svg><use href="#knot"/></svg>Every session ends here</span>
+        <p>A receipt signed by the node: worker, seconds, price and a hash of the output. Change one digit and it stops verifying.</p>
+        <div class="btns"><a class="btn gh sm" href="#/scan">Check one on Scan <span class="ar" aria-hidden="true">→</span></a><a class="btn gh sm" href="#verify">Verify a receipt</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="sec stack" id="stack" data-name="Stack">
+  <div class="wrap">
+    <div class="how-head">
+      <div>
+        <span class="label" data-r="up"><svg><use href="#knot"/></svg>Stack</span>
+        <h2 class="h2" data-r="split">What a session<br><em>is made of</em></h2>
+      </div>
+      <p class="lead" data-r="up" style="--d:200ms">Six layers, each small enough to read in an afternoon. Pick one to see what it does and the line that exercises it.</p>
+    </div>
+    <div class="stk" data-r="up" style="--d:250ms">
+      <div class="stk-tabs" role="tablist" aria-label="Layers of a session" id="stkTabs"></div>
+      <div class="plaque stk-panel" role="tabpanel" id="stkPanel" aria-live="polite">
+        <svg class="band" aria-hidden="true"><rect width="100%" height="12" fill="url(#kp)"/></svg>
+        <div class="stk-top"><span class="stk-k" id="stkK"></span><span class="stk-n" id="stkN"></span></div>
+        <h3 class="stk-h" id="stkH"></h3>
+        <p class="stk-p" id="stkP"></p>
+        <div class="kv" id="stkKv"></div>
+        <div class="ph"><span>Try it</span><button class="copy" type="button" id="stkCopy">Copy</button></div>
+        <code id="stkCode"></code>
+        <i class="stk-bar" id="stkBar" aria-hidden="true"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIFICATION -->
+<section class="sec spec" id="spec" data-name="Ten shells">
+  <div class="wrap">
+    <div class="how-head">
+      <div>
+      <span class="label" data-r="up"><svg><use href="#knot"/></svg>Specification · the Qliphoth</span>
+      <h2 class="h2" data-r="split">Ten shells,<br><em>one session</em></h2>
+      </div>
+      <p class="lead" data-r="up" style="--d:200ms">The tree above has ten spheres; its reflection below has ten shells. Each is a limit the node enforces, not a promise in the docs. Cross one and the command stops, billed only for the seconds it ran.</p>
+    </div>
+    <div class="sgrid plate-grid">
+      <div class="stick">
+      <figure class="qcoin-fig">
+        <div class="qcoin iris" style="--d:200ms">
+          <div class="qtilt"><canvas class="qcv" aria-hidden="true"></canvas>
+          <svg class="qov" id="qtSpec" role="img" aria-label="The reverse of the coin: the Qliphoth, ten shells joined by twenty-two paths"></svg></div>
+        </div>
+        <figcaption class="qcap" id="qcap" aria-live="polite" data-r="up" style="--d:500ms"><b>Thaumiel</b><span>Rate · 0.0004 USDG</span></figcaption>
+      </figure>
+      </div>
+      <div>
+    <dl class="slist">
+      <div data-r="up" data-q="0"><dt><span class="sph">Thaumiel</span>Rate</dt><dd>0.0004 USDG<small>per started second</small></dd></div>
+      <div data-r="up" data-q="1"><dt><span class="sph">Ghagiel</span>Session budget</dt><dd>Up to 2 USDG<small>unused part returned</small></dd></div>
+      <div data-r="up" data-q="2"><dt><span class="sph">Satariel</span>Memory</dt><dd>150 MB</dd></div>
+      <div data-r="up" data-q="3"><dt><span class="sph">Gamchicoth</span>CPU</dt><dd>0.5 core</dd></div>
+      <div data-r="up" data-q="4"><dt><span class="sph">Golachab</span>Processes · largest file</dt><dd>64 · 64 MB</dd></div>
+      <div data-r="up" data-q="5"><dt><span class="sph">Thagirion</span>Network</dt><dd>None</dd></div>
+      <div data-r="up" data-q="6"><dt><span class="sph">A&#39;arab Zaraq</span>Idle timeout</dt><dd>120 s<small>with no command running</small></dd></div>
+      <div data-r="up" data-q="7"><dt><span class="sph">Samael</span>Workers</dt><dd>Python 3.12 · Node 24 · sh</dd></div>
+      <div data-r="up" data-q="8"><dt><span class="sph">Gamaliel</span>Chain</dt><dd>Robinhood Chain<small>chain ID 4663 · credited after 3 confirmations</small></dd></div>
+      <div data-r="up" data-q="9"><dt><span class="sph">Lilith</span>Free trial · local mode</dt><dd>0.02 USDG · free<small>local runs use the same meter and receipts</small></dd></div>
+    </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- START -->
+<section class="sec start" id="start" data-name="Start">
+  <div class="wrap two">
+    <div>
+      <span class="label" data-r="up"><svg><use href="#knot"/></svg>Start a session</span>
+      <h2 class="h2" data-r="split">Shape the<br><em>command</em></h2>
+      <p class="lead" data-r="up" style="--d:200ms;margin-top:28px">Choose where it runs, which worker, how much to hold and what to execute. Paste the line into any terminal with Node 18 or newer.</p>
+      <div class="fields" data-r="up" style="--d:280ms">
+        <div class="fld"><span class="lr"><span id="lLoc">Location</span></span>
+          <span class="seg" role="radiogroup" aria-labelledby="lLoc" id="gLoc">
+            <button type="button" role="radio" aria-checked="true" data-v="cloud">Qliphoth cloud</button>
+            <button type="button" role="radio" aria-checked="false" data-v="local">This machine</button></span></div>
+        <div class="fld"><span class="lr"><span id="lWk">Worker</span></span>
+          <span class="seg" role="radiogroup" aria-labelledby="lWk" id="gWk">
+            <button type="button" role="radio" aria-checked="true" data-v="python">Python 3.12</button>
+            <button type="button" role="radio" aria-checked="false" data-v="node">Node 24</button>
+            <button type="button" role="radio" aria-checked="false" data-v="sh">Shell</button></span></div>
+        <label class="fld fold" id="budFld" for="bud"><span class="lr"><span>Budget</span><output id="oBud" for="bud">free</output></span>
+          <input type="range" id="bud" min="1" max="5000" step="1" value="50"></label>
+        <label class="fld" for="cmd"><span class="lr"><span>Command</span><span>runs inside the sandbox</span></span>
+          <input class="txt" id="cmd" type="text" spellcheck="false" autocomplete="off" value='python3 -c "print(6*7)"'></label>
+      </div>
+    </div>
+    <div class="plaque" data-r="up" style="--d:200ms">
+      <svg class="band" aria-hidden="true"><rect width="100%" height="12" fill="url(#kp)"/></svg>
+      <div class="ph"><span>Your command</span><button class="copy" type="button" id="cpCmd">Copy</button></div>
+      <code id="gen"></code>
+      <div class="est">
+        <div><b id="eSec">∞</b><span id="lSec">max seconds</span></div>
+        <div><b id="eHold">Free</b><span id="lHold">on this machine</span></div>
+        <div><b id="eMin">0.0004</b><span id="lMin">cloud price per second</span></div>
+      </div>
+      <p class="small" style="margin-top:24px" id="genNote"></p>
+    </div>
+  </div>
+</section>
+
+<!-- VERIFY -->
+<section class="sec verify" id="verify" data-name="Verify">
+  <div class="wrap two">
+    <div>
+      <span class="label" data-r="up"><svg><use href="#knot"/></svg>Verify</span>
+      <h2 class="h2" data-r="split">Check the<br><em>seal</em> yourself</h2>
+      <p class="lead" data-r="up" style="--d:200ms;margin-top:28px">Paste a receipt from <span class="mono" style="font-size:.9em">qliphoth run</span> and this page checks the ed25519 signature in your browser. Nothing is sent anywhere.</p>
+      <div class="seal" id="seal" aria-live="polite" data-r="up" style="--d:280ms">
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><defs><path id="sealPath" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs>
+            <circle cx="60" cy="61" r="57" fill="none" stroke="rgba(0,0,0,.7)" stroke-width="3"/><circle cx="60" cy="60" r="57" fill="none" stroke="url(#bezelG)" stroke-width="2"/><circle cx="60" cy="60" r="39" fill="none" stroke="url(#bezelG)" stroke-width="1.2"/>
+            <g class="rot"><text><textPath href="#sealPath" textLength="290" lengthAdjust="spacing" id="sealText">QLIPHOTH · RECEIPT · AWAITING SEAL · </textPath></text></g></svg>
+          <img src="__SM__" alt="">
+        </div>
+        <div><h3 id="sealTitle">Awaiting a receipt</h3><p id="sealMsg">Load the sample, or paste one from ~/.qliphoth/receipts.</p><dl id="sealRows"></dl></div>
+      </div>
+    </div>
+    <div data-r="up" style="--d:200ms">
+      <label class="fld" for="rc" style="border:0;padding-top:0"><span class="lr"><span>Receipt JSON</span><span>stays on this page</span></span></label>
+      <textarea class="txt" id="rc" spellcheck="false" aria-label="Receipt JSON" placeholder='{ "v": 1, "session": "ses_…", "node": "…", "sig": "…" }&#10;&#10;Paste a receipt here, or press Load sample.'></textarea>
+      <div class="btns">
+        <button class="btn sv sm" type="button" id="vBtn">Verify <span class="ar" aria-hidden="true">→</span></button>
+        <button class="btn gh sm" type="button" id="vSample">Load sample</button>
+        <button class="btn gh sm" type="button" id="vTamper">Change one digit</button>
+      </div>
+      <p class="small" style="margin-top:16px">Same check as <span class="mono">qliphoth verify &lt;file&gt;</span>. The sample is signed with a demo node key.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE -->
+<section class="sec live" id="live" data-name="Live">
+  <div class="wrap two">
+    <div>
+      <span class="label" data-r="up"><svg><use href="#knot"/></svg>Live</span>
+      <h2 class="h2" data-r="split">Running in<br><em>the open</em></h2>
+      <p class="lead" data-r="up" style="--d:200ms;margin-top:28px">The public node, as it is right now. Every closed session has a signed receipt, and this page checks the newest ones itself. Nothing here is our word for it.</p>
+      <div class="btns" data-r="up" style="--d:280ms"><a class="btn sv sm" href="#/scan">Open Qliphoth Scan <span class="ar" aria-hidden="true">→</span></a></div>
+    </div>
+    <div data-r="up" style="--d:200ms">
+      <div class="lstats"><div><b id="lvSess">–</b><span>sessions closed</span></div><div><b id="lvSec">–</b><span>seconds metered</span></div><div><b id="lvPaid">–</b><span>USDG paid for compute</span></div><div><b id="lvAcc">–</b><span>accounts (keys)</span></div></div>
+      <h3 class="lh">Latest receipts, checked by your browser</h3>
+      <ul class="lrec" id="lRec"><li class="dim">Loading from the node…</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- AGENTS (MCP) -->
+<section class="sec agents" id="agents" data-name="Agents">
+  <div class="wrap two">
+    <div>
+      <span class="label" data-r="up"><svg><use href="#knot"/></svg>New · Agents (MCP)</span>
+      <h2 class="h2" data-r="split">Your agent rents<br><em>the box itself</em></h2>
+      <p class="lead" data-r="up" style="--d:200ms;margin-top:28px">Qliphoth ships an MCP server. Claude, Cursor or any MCP client gets eight tools: run code, keep a session open, send files in and out, check balance and verify receipts, with a spend cap per run.</p>
+      <div data-r="up" style="--d:260ms;margin-top:26px">
+        <p class="small" style="margin-bottom:8px">Claude Code</p>
+        <button class="chip" type="button" data-copy="claude mcp add qliphoth -- npx -y qliphoth mcp">claude mcp add qliphoth -- npx -y qliphoth mcp <b>Copy</b></button>
+        <p class="small" style="margin:16px 0 8px">Claude Desktop, Cursor and other clients</p>
+        <button class="chip" type="button" data-copy="npx qliphoth mcp setup">npx qliphoth mcp setup <b>Copy</b></button>
+      </div>
+      <div class="btns" data-r="up" style="--d:300ms;margin-top:26px"><a class="btn gh sm" href="#/docs/mcp">All 8 tools <span class="ar" aria-hidden="true">→</span></a></div>
+    </div>
+    <div data-r="up" style="--d:200ms">
+      <ul class="tools">
+        <li><code>qliphoth_run</code><span>One shot: code or a command in a sealed sandbox, with input files and outputs to bring back. Returns the verified receipt.</span></li>
+        <li><code>qliphoth_session_open</code><span>A sandbox that stays up across calls for multi-step work.</span></li>
+        <li><code>qliphoth_exec</code><span>Runs in an open session; /work is kept between calls.</span></li>
+        <li><code>qliphoth_session_close</code><span>Pays the seconds, refunds the rest, returns the receipt.</span></li>
+        <li><code>qliphoth_account</code><span>Account id, balance, free trial, rate, how to fund.</span></li>
+        <li><code>qliphoth_quote</code><span>The price of a number of seconds.</span></li>
+        <li><code>qliphoth_verify</code><span>Checks a receipt by session id, URL or JSON.</span></li>
+        <li><code>qliphoth_receipts</code><span>The latest receipts on this machine.</span></li>
+      </ul>
+      <p class="small" style="margin-top:14px">Each run holds at most 0.10 USDG by default. The account is the same local key the CLI uses.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FUND -->
+<section class="sec fund" id="fund" data-name="Fund">
+  <div class="wrap two">
+    <div>
+      <span class="label" data-r="up"><svg><use href="#knot"/></svg>Fund your account</span>
+      <h2 class="h2" data-r="split">Fund it<br><em>from any wallet</em></h2>
+      <ol class="steps">
+        <li data-n="1" data-r="up"><span>Run <b class="mono">npx qliphoth account</b>. It prints your <b>account ID</b>, derived from the key on your machine.</span></li>
+        <li data-n="2" data-r="up" style="--d:90ms"><span>Deposit <b>USDG</b> on <b>Robinhood Chain</b> into the Qliphoth vault for that ID. Your wallet asks twice: approve, then deposit.</span></li>
+        <li data-n="3" data-r="up" style="--d:180ms"><span>After <b>3 confirmations</b> the balance is credited. Sessions draw from it second by second.</span></li>
+      </ol>
+    </div>
+    <div data-r="up" style="--d:200ms">
+      <label class="fld" for="acct" style="border:0;padding-top:0"><span class="lr"><span>Your account ID</span><span>from qliphoth account</span></span></label>
+      <input class="txt" id="acct" type="text" spellcheck="false" autocomplete="off" placeholder="0x… (40 hex)">
+      <p class="err" id="acctErr"></p>
+      <div class="kv">
+        <div><span>Network</span><code>Robinhood Chain · 4663</code></div>
+        <div><span>Token</span><code title="0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168">USDG · 0x5fc5…d168</code></div>
+        <div><span>Vault</span><code id="vaultV">not deployed yet</code></div>
+        <div><span>Beneficiary</span><code id="bene">enter address above</code><button class="copy" type="button" id="cpBene" disabled>Copy</button></div>
+        <div><span>Credited after</span><code>3 confirmations</code></div>
+      </div>
+      <div class="btns" style="margin-top:22px"><a class="btn sv sm" id="fundGo" href="#/fund">Deposit with a wallet <span class="ar" aria-hidden="true">→</span></a><a class="btn gh sm" href="#/docs/funding">Funding docs</a></div>
+      <p class="small" style="margin-top:18px">Deposits pay for compute on the node and cannot be withdrawn back to your wallet. Unused session budget returns to your balance. Not an investment product.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="sec close" id="contact" data-name="Begin">
+  <div class="wrap">
+    <div class="medal iris" id="closeMedal"><canvas class="rl" data-crop=".5,.5,1" role="img" aria-label="Qliphoth logo"></canvas></div>
+    <h2 class="h2" data-r="split">Plant your<br><em>first session</em></h2>
+    <p class="lead" data-r="up" style="--d:200ms">Run it on your own machine first. Same meter, same receipts, no funds needed.</p>
+    <div class="acts" data-r="up" style="--d:300ms">
+      <button class="chip" type="button" data-copy="npx qliphoth run -- echo hello">npx qliphoth run -- echo hello <b>Copy</b></button>
+      <a class="btn sv" href="#start">Build a command <span class="ar" aria-hidden="true">→</span></a>
+    </div>
+    <footer class="foot">
+      <svg class="band" aria-hidden="true"><rect width="100%" height="12" fill="url(#kp)"/></svg>
+      <div class="fgrid">
+        <div class="fbrand"><a class="brand" href="#top"><img src="__SM__" alt="" width="40" height="40"><span>Qliphoth</span></a>
+          <p>Qliphoth, the shells: sealed compute for AI agents, billed by the second. Every second leaves a ring.</p></div>
+        <div><h4>Product</h4><a href="#meter">Live meter</a><a href="#principles">Principles</a><a href="#how">How it works</a><a href="#spec">Specification</a></div>
+        <div><h4>Use</h4><a href="#start">Start a session</a><a href="#verify">Verify a receipt</a><a href="#/fund">Fund an account</a><a href="#/docs">Docs</a><a href="#/scan">Scan</a></div>
+        <div><h4>Elsewhere</h4><ul><li class="soon">npm · qliphoth · at launch</li><li><a href="https://github.com/qliphothcloud/qliphoth" target="_blank" rel="noopener">GitHub · qliphothcloud/qliphoth</a></li><li class="soon">X · at launch</li></ul></div>
+      </div>
+      <div class="fca" id="fca" hidden><span class="mono">$<b id="fcaSym">QLIPHOTH</b> · CA</span><code id="fcaAddr"></code><button type="button" class="btn gh sm" id="fcaCopy">Copy</button><a class="btn gh sm" id="fcaBuy" target="_blank" rel="noopener">Buy</a><span class="mono" id="fcaBurn"></span></div>
+      <div class="fbase"><span>© 2026 Qliphoth · MIT licensed engine · named for the shells</span><span class="fclock mono" id="fclock" aria-hidden="true">00:00.000</span><span>USDG pays for compute only. Not an investment product.</span></div>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<!-- Docs and Fund live in this same file: each opens as a view over the page (#/docs, #/fund), styled in its own shadow root -->
+<div class="view" id="vDocs" tabindex="-1" role="region" aria-label="Docs" hidden></div>
+<div class="view" id="vFund" tabindex="-1" role="region" aria-label="Fund your account" hidden></div>
+<div class="view" id="vScan" tabindex="-1" role="region" aria-label="Qliphoth Scan" hidden></div>
+<template id="tplDocs">__VIEW_DOCS__</template>
+<template id="tplFund">__VIEW_FUND__</template>
+<template id="tplScan">__VIEW_SCAN__</template>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const ease = x => 1 - Math.pow(1 - x, 3);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const RATE = 0.0004, HOLD = 2;
+  /* Launch settings: fill in when the public node and the vault are live (the CLI has DEFAULT_NODE in src/client.js). */
+  const CONFIG = { node: '__NODE__', vault: '__VAULT__', trial: '0.02' };
+  if (CONFIG.node.startsWith('__')) CONFIG.node = '';
+  if (CONFIG.vault.startsWith('__')) CONFIG.vault = '';
+  try { const q = new URLSearchParams(location.search).get('node'); if (q && /^https?:\/\/[\w.:-]+$/.test(q)) CONFIG.node = q; } catch (e) {}
+  const NODE = () => CONFIG.node.replace(/\/$/, '');
+  const fmt = v => v.toFixed(4);
+  if (reduce) document.documentElement.classList.add('no-fx');
+
+  /* toast + copy */
+  const toast = $('toast'); let tT;
+  const say = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => toast.classList.remove('on'), 1700); };
+  const copyText = async (txt, btn) => {
+    try { await navigator.clipboard.writeText(txt); }
+    catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
+    const lab = btn && (btn.querySelector('b') || (btn.classList.contains('copy') ? btn : null));
+    if (lab) { const o = lab.textContent; lab.textContent = 'Copied'; setTimeout(() => lab.textContent = o, 1400); }
+    say('Copied to clipboard');
+  };
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copy, b)));
+
+  /* split headlines into masked lines */
+  document.querySelectorAll('[data-r="split"]').forEach(h => {
+    const lines = h.innerHTML.split(/<br\s*\/?>/i);
+    h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+    h.innerHTML = lines.map((l, i) => `<span class="ln" aria-hidden="true"><span style="--i:${i}">${l.trim()}</span></span>`).join('');
+  });
+
+  /* reveal on view */
+  const revealIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); revealIO.unobserve(e.target);
+  }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
+  const watchReveal = () => document.querySelectorAll('[data-r], .iris').forEach(el => { if (!el.closest('.hero')) revealIO.observe(el); });
+
+  /* smooth wheel scrolling (desktop pointers only) */
+  const SS = { y: scrollY, t: scrollY, on: false, enabled: !reduce && matchMedia('(pointer:fine)').matches };
+  const maxY = () => document.documentElement.scrollHeight - innerHeight;
+  if (SS.enabled) {
+    document.documentElement.classList.add('ss');
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || document.documentElement.classList.contains('intro-on') || document.documentElement.classList.contains('view-on')) return;
+      for (let el = e.target; el && el !== document.body; el = el.parentElement) {
+        const cs = getComputedStyle(el);
+        if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1) return;
+      }
+      e.preventDefault();
+      const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+      if (!SS.on) SS.y = SS.t = scrollY;
+      SS.t = clamp(SS.t + d, 0, maxY()); SS.on = true;
+    }, { passive: false });
+    addEventListener('scroll', () => { if (!SS.on) SS.y = SS.t = scrollY; }, { passive: true });
+    ['keydown', 'pointerdown', 'touchstart'].forEach(ev => addEventListener(ev, () => { SS.on = false; }, { passive: true }));
+  }
+  const goTo = el => {
+    const y = clamp(el.getBoundingClientRect().top + scrollY - (el.id === 'top' ? 0 : 0), 0, maxY());
+    if (SS.enabled) { SS.y = scrollY; SS.t = y; SS.on = true; } else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1), el = id && $(id);
+    if (!el) return;
+    e.preventDefault(); closeMenu(); goTo(el);
+    try { history.replaceState(null, '', '#' + id); } catch (_) {}
+  });
+
+  /* magnetic primary buttons */
+  if (!reduce && matchMedia('(pointer:fine)').matches) {
+    document.querySelectorAll('.btn.sv, .chip').forEach(b => {
+      b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${((e.clientX - r.left - r.width / 2) * .16).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * .28).toFixed(1)}px`; });
+      b.addEventListener('pointerleave', () => { b.style.translate = '0 0'; });
+    });
+  }
+
+  /* mobile menu */
+  const burger = $('burger');
+  const closeMenu = () => { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Open menu'); };
+  burger.addEventListener('click', () => {
+    const open = !document.body.classList.contains('menu-open');
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+  /* side rail */
+  const sections = [...document.querySelectorAll('main > section')];
+  const rail = $('rail');
+  sections.forEach((s, i) => {
+    const a = document.createElement('a'); a.href = '#' + s.id; a.style.top = `${(i / (sections.length - 1)) * 100}%`;
+    a.innerHTML = `<span>${esc(s.dataset.name || s.id)}</span>`; a.setAttribute('aria-label', s.dataset.name || s.id); rail.appendChild(a);
+  });
+  const railLinks = [...rail.querySelectorAll('a')], navLinks = [...document.querySelectorAll('.nav a')];
+
+  /* hero ticks: one lights up every second */
+  const ticksG = $('ticks');
+  ticksG.innerHTML = Array.from({ length: 60 }, (_, i) => {
+    const a = (i / 60) * Math.PI * 2 - Math.PI / 2, big = i % 5 === 0, r1 = 70, r2 = big ? 76 : 73.5;
+    return `<line class="tick${big ? ' big' : ''}" x1="${(Math.cos(a) * r1).toFixed(2)}" y1="${(Math.sin(a) * r1).toFixed(2)}" x2="${(Math.cos(a) * r2).toFixed(2)}" y2="${(Math.sin(a) * r2).toFixed(2)}"/>`;
+  }).join('');
+  const ticks = [...ticksG.children];
+  let tickI = new Date().getSeconds();
+  const tick = () => { const t = ticks[tickI % 60]; t.classList.remove('fade'); t.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => { t.classList.add('fade'); t.classList.remove('on'); })); tickI++; };
+  if (!reduce) setInterval(tick, 1000);
+
+
+  /* the Qliphoth diagram: the tree of life's ten spheres, mirrored below as ten shells */
+  const QN = [[0, 0], [1, 1], [-1, 1], [1, 3], [-1, 3], [0, 4], [1, 5], [-1, 5], [0, 6], [0, 7.6]];
+  const QNAMES = ['Thaumiel', 'Ghagiel', 'Satariel', 'Gamchicoth', 'Golachab', 'Thagirion', "A'arab Zaraq", 'Samael', 'Gamaliel', 'Lilith'];
+  const QP = [[0,1],[0,2],[0,5],[1,2],[1,5],[1,3],[2,5],[2,4],[3,4],[3,5],[3,6],[4,5],[4,7],[5,6],[5,8],[5,7],[6,7],[6,8],[6,9],[7,8],[7,9],[8,9]];
+  const buildTree = (svg, { labels = false, wide = 1.9 } = {}) => {
+    const U = 100, X = 1.15, pos = QN.map(([x, y]) => [x * X * U, (7.6 - y) * U]);
+    svg.setAttribute('viewBox', `${-wide * U} ${-.3 * U} ${wide * 2 * U} ${8.2 * U}`);
+    const lines = QP.map(([a, b], i) => {
+      const [x1, y1] = pos[a], [x2, y2] = pos[b], l = Math.hypot(x2 - x1, y2 - y1).toFixed(1);
+      return `<line class="qs" style="--i:${i};--l:${l}" x1="${x1}" y1="${y1 + 2}" x2="${x2}" y2="${y2 + 2}"/><line class="qp" data-a="${a}" data-b="${b}" style="--i:${i};--l:${l}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    }).join('');
+    const nodes = pos.map(([x, y], i) => `<g class="qn" data-i="${i}" style="--i:${i}"${labels ? ` tabindex="0" role="button" aria-label="${esc(QNAMES[i])}"` : ''}><circle class="sh" cx="${x}" cy="${y + 3}" r="19"/><circle class="o" cx="${x}" cy="${y}" r="17.5"/><circle class="f" cx="${x}" cy="${y}" r="13"/><circle class="i" cx="${x}" cy="${y}" r="6.5"/>${labels ? `<text x="${x >= 0 ? x + 28 : x - 28}" y="${y + 6}" text-anchor="${x >= 0 ? 'start' : 'end'}">${esc(QNAMES[i])}</text>` : ''}</g>`).join('');
+    svg.innerHTML = lines + nodes;
+    const ns = [...svg.querySelectorAll('.qn')], ps = [...svg.querySelectorAll('.qp')];
+    return { svg, ns, ps, light: i => { ns.forEach((n, k) => n.classList.toggle('lit', k === i)); ps.forEach(p => p.classList.toggle('lit', +p.dataset.a === i || +p.dataset.b === i)); } };
+  };
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  /* the ten shells, drawn as a silver plate: bone paths, smoking orbs with sigils, two serpents, a gothic frame */
+  /* the reverse of the coin: the Qliphoth cast in the same silver as the obverse */
+  const sigilD = i => {
+    const g = rng(i * 131 + 17), f = n => n.toFixed(1); let d = '', c = null;
+    if (g() < .8) d += 'M0 -15 L0 15 ';
+    const bars = 1 + (g() * 2 | 0);
+    for (let b = 0; b < bars; b++) { const y = -10 + g() * 20, w = 5 + g() * 8; d += `M${f(-w)} ${f(y)} L${f(w)} ${f(y)} `; }
+    if (g() < .6) { const y = g() < .5 ? -15 : 15, s2 = g() < .5 ? 1 : -1; d += `M-6 ${f(y + 6 * s2)} L0 ${y} L6 ${f(y + 6 * s2)} `; }
+    if (g() < .5) d += 'M-12 -8 L-6 -2 M12 -8 L6 -2 ';
+    if (g() < .5) d += 'M-9 10 Q0 3 9 10 ';
+    if (g() < .7) c = [0, g() < .5 ? -15 : 15, 2.5 + g() * 2];
+    return { d, c };
+  };
+  const QC = (() => {
+    const s = .16, X = .27, NR = .064;
+    const pos = QN.map(([x, y]) => [x * X, (3.8 - y) * s]);
+    const r = rng(9091);
+    const paths = QP.map(([a, b]) => {
+      const [x1, y1] = pos[a], [x2, y2] = pos[b], dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+      const bend = (r() - .5) * .09 * L, nx = -dy / L, ny = dx / L, pts = [];
+      for (let k = 0; k <= 48; k++) {
+        const t = k / 48, wob = Math.sin(t * Math.PI) * bend + Math.sin(t * Math.PI * 3 + a) * .004 * Math.sin(t * Math.PI);
+        pts.push([x1 + dx * t + nx * wob, y1 + dy * t + ny * wob]);
+      }
+      return { a, b, pts };
+    });
+    return { pos, paths, NR };
+  })();
+  const buildCoin = svg => {
+    const f = n => n.toFixed(4);
+    const ps = QC.paths.map(p => `<path class="qp" data-a="${p.a}" data-b="${p.b}" d="M${p.pts.map(([x, y]) => f(x) + ' ' + f(y)).join(' L')}"/>`).join('');
+    const ns = QC.pos.map(([x, y], i) => `<g class="qn" data-i="${i}" style="--i:${i}" tabindex="0" role="button" aria-label="${esc(QNAMES[i])}"><circle class="hit" cx="${f(x)}" cy="${f(y)}" r="${f(QC.NR * 1.5)}"/><circle class="glow" cx="${f(x)}" cy="${f(y)}" r="${f(QC.NR * 1.12)}"/></g>`).join('');
+    svg.setAttribute('viewBox', '-1 -1 2 2');
+    svg.innerHTML = `<defs><filter id="qglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".007"/></filter></defs><g class="qps">${ps}</g>${ns}`;
+    const nEls = [...svg.querySelectorAll('.qn')], pEls = [...svg.querySelectorAll('.qp')];
+    return { svg, ns: nEls, ps: pEls, light: i => { nEls.forEach((n, k) => n.classList.toggle('lit', k === i)); pEls.forEach(p => p.classList.toggle('lit', +p.dataset.a === i || +p.dataset.b === i)); } };
+  };
+  const qHero = buildTree($('qtHero'));
+  let qhI = 9;
+  if (!reduce) setInterval(() => { qhI = (qhI + 9) % 10; qHero.light(qhI); }, 1600); else qHero.light(5);
+  const qSpec = buildCoin($('qtSpec'));
+  const specRows = [...document.querySelectorAll('.slist [data-q]')];
+  let qHover = -1;
+  const qcap = $('qcap');
+  const specLight = i => {
+    qSpec.light(i); specRows.forEach((r, k) => r.classList.toggle('lit', k === i));
+    const row = specRows[i], dt = row.querySelector('dt').cloneNode(true), nm = dt.querySelector('.sph').textContent; dt.querySelector('.sph').remove();
+    const dd = row.querySelector('dd').cloneNode(true); dd.querySelectorAll('small').forEach(e => e.remove());
+    qcap.querySelector('b').textContent = nm; qcap.querySelector('span').textContent = dt.textContent.trim() + ' · ' + dd.textContent.trim();
+  };
+  specRows.forEach((r, i) => { r.addEventListener('pointerenter', () => { qHover = i; specLight(i); }); r.addEventListener('pointerleave', () => { qHover = -1; }); });
+  qSpec.ns.forEach((n, i) => {
+    n.addEventListener('pointerenter', () => { qHover = i; specLight(i); });
+    n.addEventListener('pointerleave', () => { qHover = -1; });
+    const pick = () => { specLight(i); const r = specRows[i]; const y = r.getBoundingClientRect().top + scrollY - innerHeight * .45; if (SS.enabled) { SS.y = scrollY; SS.t = clamp(y, 0, maxY()); SS.on = true; } else scrollTo({ top: y, behavior: 'smooth' }); };
+    n.addEventListener('click', pick);
+    n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  });
+  specLight(0);
+
+  /* roots: a height map of gnarled roots, shaded by the same relief shader as the coin */
+  const roots = [];
+  const rootHeightmap = (cv, W, H, d) => {
+    const hm = document.createElement('canvas'); hm.width = W; hm.height = H;
+    const g = hm.getContext('2d'), rand = rng(Math.round((+cv.dataset.seed || 1) * 1000)), u = H / 300;
+    const segs = []; let taper0 = .978;
+    const root = (x, y, a, w, len, lo, hi, depth, dist = 0) => {
+      let px = x, py = y, drift = (rand() - .5) * .03;
+      for (let i = 0; i < len && w > .55 * u && segs.length < 4200; i++) {
+        const st = (2.1 + rand() * .9) * u;
+        drift = drift * .9 + (rand() - .5) * .09;
+        const wig = w < 2 * u ? .26 : .12;
+        a += drift + (rand() - .5) * wig + (Math.PI / 2 - a) * .012;
+        a = Math.min(hi, Math.max(lo, a));
+        const nx = px + Math.cos(a) * st, ny = py + Math.sin(a) * st;
+        if (nx < -10 || nx > W + 10 || ny > H + 10) break;
+        const nw = w * (depth ? .968 : taper0);
+        segs.push([px, py, nx, ny, (w + nw) / 2, i * .32 + depth * 1.7, dist]);
+        px = nx; py = ny; w = nw; dist += st;
+        if (depth < 3 && rand() < .065 && w > 2 * u) {
+          const side = rand() < .5 ? -1 : 1, na = a + side * (.4 + rand() * .55);
+          root(px, py, na, w * (.48 + rand() * .2), (len - i) * .7, Math.max(Math.PI * .06, na - .38), Math.min(Math.PI * .94, na + .38), depth + 1, dist);
+          w *= .9;
+        }
+      }
+      if (w > .55 * u && segs.length < 4200) for (let k = 0; k < 1; k++) root(px, py, a + (rand() < .5 ? .45 : -.45), w * .6, 8 + rand() * 8 | 0, Math.PI * .05, Math.PI * .95, 9, dist);
+    };
+    let fadeX = W / 2, fadeY = 0, coin = null;
+    const anchor = cv.dataset.anchor && document.getElementById(cv.dataset.anchor);
+    if (anchor) {
+      const cr = cv.getBoundingClientRect(), mr = anchor.getBoundingClientRect(), k = W / cr.width;
+      const mx = (mr.left + mr.width / 2 - cr.left) * k, my = (mr.top + mr.height / 2 - cr.top) * k, MR = mr.width / 2 * k, s2 = MR / 135;
+      // each root keeps to its own sector so they fan out instead of tangling
+      const deg = [60, 70, 80, 89, 98, 108, 118], n = deg.length;
+      deg.forEach((dg, i) => {
+        const a = dg * Math.PI / 180, r = MR * .8, t = i / (n - 1);
+        const lo = Math.PI * (.1 + t * .62), hi = lo + Math.PI * .2;
+        root(mx + Math.cos(a) * r, my + Math.sin(a) * r, a, (i === 0 || i === n - 1 ? 12 : 16 + 4 * Math.sin(t * Math.PI)) * s2, 115, lo, hi, 0);
+      });
+      [[40, -1], [140, 1]].forEach(([dg, side]) => {
+        const a = dg * Math.PI / 180;
+        root(mx + Math.cos(a) * MR * .97, my + Math.sin(a) * MR * .97, a + side * .12, 9 * s2, 90, side < 0 ? Math.PI * .22 : Math.PI * .58, side < 0 ? Math.PI * .42 : Math.PI * .78, 0);
+      });
+      fadeX = mx; fadeY = my + MR * .5; coin = [mx, my, MR];
+    } else {
+      // a short taproot leaves the trunk, then splits into a fan of roots
+      taper0 = .985; let ty = 0, tw = 30 * u;
+      while (ty < 22 * u) { const ny = ty + 2.4 * u; segs.push([W / 2 + Math.sin(ty * .3) * u, ty, W / 2 + Math.sin(ny * .3) * u, ny, tw, ty * .3, ty]); ty = ny; tw *= .985; }
+      [[.12, 15], [.3, 20], [.5, 24], [.7, 20], [.88, 15]].forEach(([t, w0]) => {
+        const lo = Math.PI * (.08 + t * .68), hi = lo + Math.PI * .16;
+        root(W / 2 + (t - .5) * 14 * u, ty, (lo + hi) / 2, w0 * u, 130, lo, hi, 0, ty);
+      });
+    }
+    segs.sort((p, q) => q[4] - p[4]);
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    // tube profile: brighter = higher; overlapping roots keep the taller surface
+    g.globalCompositeOperation = 'lighten';
+    [[1, 70], [.78, 120], [.55, 170], [.32, 215], [.14, 245]].forEach(([kw, v]) => {
+      g.strokeStyle = `rgb(${v},${v},${v})`;
+      for (const [x1, y1, x2, y2, w] of segs) { g.lineWidth = Math.max(.6, w * kw); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+    });
+    // twisted strands and bark: dark grooves spiralling along the heavy roots
+    g.globalCompositeOperation = 'source-atop';
+    for (const [x1, y1, x2, y2, w, ph] of segs) {
+      if (w < 2.2 * u) continue;
+      const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+      for (const off of [0, Math.PI]) {
+        const j = (rand() - .5) * .25, o1 = Math.sin(ph + off) * w * (.34 + j), o2 = Math.sin(ph + .32 + off) * w * (.34 + j);
+        g.strokeStyle = 'rgba(25,25,25,.85)'; g.lineWidth = Math.max(.6, w * .1);
+        g.beginPath(); g.moveTo(x1 + nx * o1, y1 + ny * o1); g.lineTo(x2 + nx * o2, y2 + ny * o2); g.stroke();
+      }
+      if (rand() < .35) { const o = (rand() - .5) * w * .6, t0 = rand(); g.strokeStyle = 'rgba(30,30,30,.7)'; g.lineWidth = Math.max(.5, w * .06); g.beginPath(); g.moveTo(x1 + dx * t0 + nx * (o - w * .12), y1 + dy * t0 + ny * (o - w * .12)); g.lineTo(x1 + dx * t0 + nx * (o + w * .12) + dx * .25, y1 + dy * t0 + ny * (o + w * .12) + dy * .25); g.stroke(); }
+      if (rand() < .18) { const o = (rand() - .5) * w * .7; g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(x1 + nx * o, y1 + ny * o, w * (.12 + rand() * .12), 0, 6.29); g.fill(); }
+    }
+    // fade into the dark toward the edges
+    g.globalCompositeOperation = 'destination-in';
+    g.save(); g.translate(fadeX, fadeY); g.scale(Math.min(W * .44, H * 2.2) / H, 1);
+    const fade = g.createRadialGradient(0, 0, H * .15, 0, 0, (H - fadeY) * .92);
+    fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(.6, 'rgba(0,0,0,.9)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = fade; g.fillRect(-H * 3, -fadeY, H * 6, H); g.restore();
+    if (coin) {
+      const [mx, my, MR] = coin; g.globalCompositeOperation = 'destination-out';
+      const g2 = g.createRadialGradient(mx, my, MR * .78, mx, my, MR * .9);
+      g2.addColorStop(0, 'rgba(0,0,0,1)'); g2.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = g2; g.beginPath(); g.arc(mx, my, MR * .9, 0, 6.29); g.fill();
+    }
+    g.globalCompositeOperation = 'source-over';
+    const dm = document.createElement('canvas'); dm.width = W; dm.height = H;
+    const g3 = dm.getContext('2d'); g3.fillStyle = '#fff'; g3.fillRect(0, 0, W, H);
+    g3.globalCompositeOperation = 'darken'; g3.lineCap = 'round';
+    let maxD = 1; for (const sg of segs) maxD = Math.max(maxD, sg[6]);
+    for (const [x1, y1, x2, y2, w, , dd] of segs) {
+      const v = Math.round(dd / maxD * 245); g3.strokeStyle = `rgb(${v},${v},${v})`; g3.lineWidth = w * 1.2 + 2;
+      g3.beginPath(); g3.moveTo(x1, y1); g3.lineTo(x2, y2); g3.stroke();
+    }
+    return { hm, dm };
+  };
+
+  /* height map of the coin's reverse: R = height, G = cast shadow, A = coverage */
+  const coinHeightmap = N => {
+    const C = N / 2, k = N / 2, P = ([x, y]) => [C + x * k, C + y * k];
+    const mk = () => { const c = document.createElement('canvas'); c.width = c.height = N; return c; };
+    const hm = mk(), g = hm.getContext('2d'), sh = mk(), gs = sh.getContext('2d'), rand = rng(5150);
+    g.lineCap = gs.lineCap = 'round'; g.lineJoin = gs.lineJoin = 'round';
+    // field: a low, faintly hammered floor
+    g.fillStyle = 'rgb(26,26,26)'; g.beginPath(); g.arc(C, C, .86 * k, 0, 6.29); g.fill();
+    for (let i = 0; i < 2600; i++) {
+      const a = rand() * 6.29, rr = Math.sqrt(rand()) * .84 * k, v = 18 + rand() * 18 | 0;
+      g.fillStyle = `rgba(${v},${v},${v},.5)`; g.beginPath(); g.arc(C + Math.cos(a) * rr, C + Math.sin(a) * rr, (.8 + rand() * 2.2) * k / 400, 0, 6.29); g.fill();
+    }
+    const line = (ctx, pts) => { ctx.beginPath(); pts.forEach((p, i) => { const [x, y] = P(p); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); };
+    // paths: twisted cords like the trunk on the obverse
+    const pw = .025 * k;
+    g.globalCompositeOperation = 'lighten';
+    [[1, 72], [.8, 118], [.58, 165], [.36, 210], [.16, 240]].forEach(([kw, v]) => {
+      g.strokeStyle = `rgb(${v},${v},${v})`; g.lineWidth = pw * kw;
+      QC.paths.forEach(p => { line(g, p.pts); g.stroke(); });
+    });
+    g.globalCompositeOperation = 'source-atop';
+    QC.paths.forEach((p, pi) => {
+      const pts = p.pts.map(P);
+      for (const off of [0, Math.PI]) {
+        g.strokeStyle = 'rgba(22,22,22,.85)'; g.lineWidth = Math.max(.7, pw * .1); g.beginPath();
+        let len = 0;
+        pts.forEach(([x, y], i) => {
+          const [px, py] = pts[Math.max(0, i - 1)], [qx, qy] = pts[Math.min(pts.length - 1, i + 1)], dx = qx - px, dy = qy - py, L = Math.hypot(dx, dy) || 1;
+          if (i) len += Math.hypot(x - pts[i - 1][0], y - pts[i - 1][1]);
+          const o = Math.sin(len / (pw * .9) + off + pi) * pw * .34, X = x - dy / L * o, Y = y + dx / L * o;
+          i ? g.lineTo(X, Y) : g.moveTo(X, Y);
+        });
+        g.stroke();
+      }
+    });
+    gs.strokeStyle = '#000'; gs.lineWidth = pw; QC.paths.forEach(p => { line(gs, p.pts); gs.stroke(); });
+    // shells: domed faces in a beaded bezel, each with its engraved sigil
+    const nr = QC.NR * k;
+    QC.pos.forEach((p, i) => {
+      const [x, y] = P(p);
+      g.globalCompositeOperation = 'source-over';
+      g.fillStyle = 'rgb(20,20,20)'; g.beginPath(); g.arc(x, y, nr * 1.16, 0, 6.29); g.fill();
+      const fg = g.createRadialGradient(x - nr * .2, y - nr * .25, 0, x, y, nr * .86);
+      fg.addColorStop(0, 'rgb(150,150,150)'); fg.addColorStop(1, 'rgb(70,70,70)');
+      g.fillStyle = fg; g.beginPath(); g.arc(x, y, nr * .86, 0, 6.29); g.fill();
+      g.globalCompositeOperation = 'lighten';
+      [[.24, 120], [.17, 175], [.1, 225], [.04, 250]].forEach(([kw, v]) => { g.strokeStyle = `rgb(${v},${v},${v})`; g.lineWidth = nr * kw; g.beginPath(); g.arc(x, y, nr * .93, 0, 6.29); g.stroke(); });
+      for (let b = 0; b < 20; b++) {
+        const a = b / 20 * 6.2832, bx = x + Math.cos(a) * nr * 1.1, by = y + Math.sin(a) * nr * 1.1;
+        const bg = g.createRadialGradient(bx - nr * .02, by - nr * .02, 0, bx, by, nr * .075);
+        bg.addColorStop(0, 'rgb(235,235,235)'); bg.addColorStop(1, 'rgb(60,60,60)');
+        g.fillStyle = bg; g.beginPath(); g.arc(bx, by, nr * .075, 0, 6.29); g.fill();
+      }
+      g.globalCompositeOperation = 'source-over';
+      const sg = sigilD(i), sc = nr * .5 / 15;
+      g.save(); g.translate(x, y); g.scale(sc, sc);
+      g.strokeStyle = 'rgb(30,30,30)'; g.lineWidth = 2.6; g.stroke(new Path2D(sg.d));
+      g.strokeStyle = 'rgb(205,205,205)'; g.lineWidth = .9; g.translate(-.5, -.6); g.stroke(new Path2D(sg.d));
+      if (sg.c) { g.translate(.5, .6); g.lineWidth = 2.2; g.strokeStyle = 'rgb(30,30,30)'; g.beginPath(); g.arc(sg.c[0], sg.c[1], sg.c[2], 0, 6.29); g.stroke(); }
+      g.restore();
+      gs.fillStyle = '#000'; gs.beginPath(); gs.arc(x, y, nr * 1.18, 0, 6.29); gs.fill();
+    });
+    // a fine raised border inside the legend band
+    g.globalCompositeOperation = 'lighten';
+    [[.012, 110], [.007, 180], [.003, 235]].forEach(([kw, v]) => { g.strokeStyle = `rgb(${v},${v},${v})`; g.lineWidth = kw * k; g.beginPath(); g.arc(C, C, .7 * k, 0, 6.29); g.stroke(); });
+    gs.strokeStyle = '#000'; gs.lineWidth = .012 * k; gs.beginPath(); gs.arc(C, C, .7 * k, 0, 6.29); gs.stroke();
+    g.globalCompositeOperation = 'source-over';
+    // legend along the rim, raised like coin lettering
+    const legend = (txt, mid, rad, outward) => {
+      const size = .056 * k; g.font = `500 ${size}px 'Cormorant Garamond', Georgia, serif`;
+      const sp = size * .2, widths = [...txt].map(ch => g.measureText(ch).width + sp), total = widths.reduce((a, b) => a + b, 0);
+      let ang = mid - (outward ? 1 : -1) * total / 2 / rad;
+      [...txt].forEach((ch, i) => {
+        const w = widths[i], a = ang + (outward ? 1 : -1) * w / 2 / rad;
+        for (const [ctx, col, dx, dy] of [[gs, '#000', 0, 0], [g, 'rgb(30,30,30)', size * .03, size * .05], [g, 'rgb(215,215,215)', 0, 0]]) {
+          ctx.save(); ctx.translate(C + Math.cos(a) * rad + dx, C + Math.sin(a) * rad + dy); ctx.rotate(a + (outward ? Math.PI / 2 : -Math.PI / 2));
+          ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ch, 0, 0); ctx.restore();
+        }
+        ang += (outward ? 1 : -1) * w / rad;
+      });
+    };
+    legend('· QLIPHOTH ·', -Math.PI / 2, .752 * k, true);
+    legend('OMNE MOMENTUM ANULUM RELINQUIT', Math.PI / 2, .752 * k, false);
+    gs.globalCompositeOperation = 'source-over';
+    // pack: height in R, softened shadow in G
+    const sb = mk(), sbg = sb.getContext('2d'); sbg.filter = `blur(${(.012 * k).toFixed(1)}px)`; sbg.drawImage(sh, .006 * k, .012 * k);
+    const out = mk(), og = out.getContext('2d'), H = g.getImageData(0, 0, N, N), S = sbg.getImageData(0, 0, N, N), O = og.createImageData(N, N);
+    for (let i = 0; i < H.data.length; i += 4) { O.data[i] = H.data[i]; O.data[i + 1] = S.data[i + 3]; O.data[i + 2] = 0; O.data[i + 3] = H.data[i + 3]; }
+    og.putImageData(O, 0, 0);
+    return out;
+  };
+
+  /* silver relief: the logo texture relit live; light follows the pointer */
+  const PTR = { x: 0, y: 0, active: false };
+  addEventListener('pointermove', e => { PTR.x = e.clientX; PTR.y = e.clientY; PTR.active = e.pointerType === 'mouse'; }, { passive: true });
+  const rlItems = [];
+  {
+    const texImg = new Image();
+    texImg.src = $('logoTex').getAttribute('data-src');
+    const glc = document.createElement('canvas');
+    const gl = glc.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision highp float;
+uniform sampler2D U;uniform vec2 R,L;uniform vec3 C;uniform float T,RIM;
+float lum(vec2 q){vec4 c=texture2D(U,q);return dot(c.rgb,vec3(.3,.59,.11))*c.a;}
+void main(){
+  float s=min(R.x,R.y);vec2 p=(gl_FragCoord.xy-.5*R)/s;float r=length(p)*2.;float px=2./s;
+  float m=1.-smoothstep(1.-px*1.6,1.,r);
+  if(m<=0.){gl_FragColor=vec4(0.);return;}
+  vec2 q=vec2(C.x,1.-C.y)+p*C.z;
+  vec4 base=texture2D(U,q);
+  vec2 e=vec2(max(1./1024.,C.z/s),0.);
+  float hx=lum(q+e.xy)-lum(q-e.xy),hy=lum(q+e.yx)-lum(q-e.yx);
+  vec3 n=normalize(vec3(-hx*5.5,-hy*5.5,1.));
+  vec3 l=normalize(vec3(L,1.05));
+  float df=max(dot(n,l),0.);
+  float lb=dot(base.rgb,vec3(.3,.59,.11));
+  vec3 h=normalize(l+vec3(0.,0.,1.));
+  float sp=pow(max(dot(n,h),0.),34.)*smoothstep(.12,.6,lb);
+  vec3 col=base.rgb*(.42+.85*df)+sp*vec3(.86,.91,1.)*1.15;
+  float band=fract(T*.075)*3.4-1.7;
+  col+=smoothstep(.09,0.,abs(p.x+p.y*.55-band))*.2*smoothstep(.18,.7,lb);
+  float a=base.a;
+  if(RIM>.5){
+    a=1.;col=mix(vec3(.035,.04,.05),col,base.a);
+    float rim=smoothstep(.84,.885,r)*(1.-smoothstep(.965,1.,r));
+    vec3 rc=vec3(.74,.78,.83)*(.35+.75*max(dot(normalize(vec3(p*2.,.35)),l),0.));
+    col=mix(col*(1.-.35*smoothstep(.7,.86,r)),rc,rim);
+  }
+  a*=m;gl_FragColor=vec4(col*a,a);
+}`;
+    const fs2 = `precision highp float;
+uniform sampler2D U,D;uniform vec2 R,L;uniform float P;
+float h(vec2 q){vec4 c=texture2D(U,q);return c.r*c.a;}
+void main(){
+  vec2 q=gl_FragCoord.xy/R;vec4 base=texture2D(U,q);
+  if(base.a<.004){gl_FragColor=vec4(0.);return;}
+  vec2 e=1./R;
+  float hx=h(q+vec2(e.x,0.))-h(q-vec2(e.x,0.)),hy=h(q+vec2(0.,e.y))-h(q-vec2(0.,e.y));
+  vec3 n=normalize(vec3(-hx*3.2,-hy*3.2,1.));
+  vec3 l=normalize(vec3(L,1.05));
+  float df=max(dot(n,l),0.);
+  float hg=base.r;
+  vec3 alb=mix(vec3(.07,.08,.1),vec3(.6,.64,.7),smoothstep(.2,1.,hg));
+  vec3 hv=normalize(l+vec3(0.,0.,1.));
+  float sp=pow(max(dot(n,hv),0.),30.)*(.25+hg);
+  vec3 col=alb*(.3+.95*df)+sp*vec3(.86,.91,1.)*1.2;
+  float dd=texture2D(D,q).r,gr=1.-smoothstep(P-.03,P,dd);
+  col+=vec3(.55,.6,.68)*smoothstep(P-.08,P-.01,dd)*gr*step(P,1.);
+  float a=base.a*gr;
+  gl_FragColor=vec4(col*a,a);
+}`;
+    const fs3 = `precision highp float;
+uniform sampler2D U,Q;uniform vec2 R,L;uniform float T;
+const float A0=.12,SW=.7854;
+vec2 rq(vec2 P){float r=length(P);float a=atan(-P.y,P.x);float t=mod(a,2.*SW);t=t<SW?t:2.*SW-t;float s=A0+t;vec2 m=vec2(.5)+r*.5*vec2(cos(s),sin(s));return vec2(m.x,1.-m.y);}
+float lumr(vec2 P){vec4 c=texture2D(U,rq(P));return dot(c.rgb,vec3(.3,.59,.11))*c.a;}
+float hq(vec2 q){vec4 c=texture2D(Q,q);return c.r*c.a;}
+void main(){
+  float s=min(R.x,R.y);vec2 P=(gl_FragCoord.xy-.5*R)/s*2.;float r=length(P);float px=2./s;
+  float m=1.-smoothstep(1.-px*1.6,1.,r);
+  if(m<=0.){gl_FragColor=vec4(0.);return;}
+  vec3 l=normalize(vec3(L,1.05)),hv=normalize(l+vec3(0.,0.,1.));
+  vec3 ci=vec3(0.);
+  if(r<.84){
+    vec2 q=gl_FragCoord.xy/R;vec4 b=texture2D(Q,q);vec2 e=1./R;
+    float hx=hq(q+vec2(e.x,0.))-hq(q-vec2(e.x,0.)),hy=hq(q+vec2(0.,e.y))-hq(q-vec2(0.,e.y));
+    vec3 n=normalize(vec3(-hx*3.,-hy*3.,1.));float df=max(dot(n,l),0.);float h=b.r;
+    vec3 alb=mix(vec3(.065,.075,.095),vec3(.62,.66,.72),smoothstep(.12,1.,h));
+    float sp=pow(max(dot(n,hv),0.),30.)*(.15+h);
+    ci=alb*(.32+.95*df)+sp*vec3(.86,.91,1.)*1.15;
+    ci*=1.-.62*b.g*(1.-smoothstep(.2,.5,h));
+    ci*=1.-.45*smoothstep(.62,.84,r);
+  }
+  vec3 cr=vec3(0.);
+  if(r>.79){
+    vec4 base=texture2D(U,rq(P));vec2 e=vec2(px,0.);
+    float hx=lumr(P+e.xy)-lumr(P-e.xy),hy=lumr(P+e.yx)-lumr(P-e.yx);
+    vec3 n=normalize(vec3(-hx*5.5,-hy*5.5,1.));float df=max(dot(n,l),0.);
+    float lb=dot(base.rgb,vec3(.3,.59,.11));
+    float sp=pow(max(dot(n,hv),0.),34.)*smoothstep(.12,.6,lb);
+    cr=base.rgb*(.42+.85*df)+sp*vec3(.86,.91,1.)*1.15;
+  }
+  vec3 col=mix(ci,cr,smoothstep(.816,.834,r));
+  float band=fract(T*.075)*3.4-1.7;
+  col+=smoothstep(.09,0.,abs(P.x*.5+P.y*.275-band))*.16*smoothstep(.8,.86,r);
+  gl_FragColor=vec4(col*m,m);
+}`;
+    let prog = null, prog2 = null, prog3 = null, logoTex = null;
+    if (gl) {
+      const sh = (ty, src) => { const o = gl.createShader(ty); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+      prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) prog = null;
+      prog2 = gl.createProgram(); gl.attachShader(prog2, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog2, sh(gl.FRAGMENT_SHADER, fs2)); gl.linkProgram(prog2);
+      if (!gl.getProgramParameter(prog2, gl.LINK_STATUS)) prog2 = null;
+      prog3 = gl.createProgram(); gl.attachShader(prog3, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog3, sh(gl.FRAGMENT_SHADER, fs3)); gl.linkProgram(prog3);
+      if (!gl.getProgramParameter(prog3, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(prog3)); prog3 = null; }
+    }
+    let ready = false; const U = {}, U2 = {}, U3 = {};
+    const start = () => {
+      if (prog) {
+        gl.useProgram(prog);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        logoTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, logoTex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, texImg);
+        [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+        ['R', 'L', 'C', 'T', 'RIM', 'U'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+        gl.uniform1i(U.U, 0); gl.enable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0);
+        if (prog3) { ['R', 'L', 'U', 'Q', 'T'].forEach(k => U3[k] = gl.getUniformLocation(prog3, k)); gl.useProgram(prog3); gl.uniform1i(U3.U, 0); gl.uniform1i(U3.Q, 1); const l3 = gl.getAttribLocation(prog3, 'p'); gl.enableVertexAttribArray(l3); gl.vertexAttribPointer(l3, 2, gl.FLOAT, false, 0, 0); gl.useProgram(prog); }
+        if (prog2) { ['R', 'L', 'U', 'D', 'P'].forEach(k => U2[k] = gl.getUniformLocation(prog2, k)); gl.useProgram(prog2); gl.uniform1i(U2.U, 0); gl.uniform1i(U2.D, 1); const l2 = gl.getAttribLocation(prog2, 'p'); gl.enableVertexAttribArray(l2); gl.vertexAttribPointer(l2, 2, gl.FLOAT, false, 0, 0); gl.useProgram(prog); }
+      }
+      ready = true; [...rlItems, ...roots].forEach(i => { i.last = -1; if (i.upload) i.upload(); i.draw(performance.now() / 1000); });
+    };
+    texImg.decode ? texImg.decode().then(start, start) : (texImg.onload = start);
+
+    document.querySelectorAll('canvas.rl').forEach((cv, idx) => {
+      const ctx = cv.getContext('2d');
+      const crop = (cv.dataset.crop || '.5,.5,1').split(',').map(Number);
+      const rim = crop[2] < 1 ? 1 : 0, big = !!cv.dataset.big, tilt = !!cv.dataset.tilt;
+      const it = { el: cv, visible: true, last: -1, L: { x: .5, y: .6 } };
+      it.resize = () => {
+        const r = cv.getBoundingClientRect(), dpr = Math.min((devicePixelRatio || 1) * 1.25, big ? 2.5 : 2.25);
+        cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+        if (glc.width < cv.width || glc.height < cv.height) { glc.width = Math.max(glc.width, cv.width); glc.height = Math.max(glc.height, cv.height); }
+        it.last = -1;
+      };
+      it.draw = t => {
+        if (!ready) return;
+        if (t - it.last < (big ? 1 / 60 : 1 / 30) - .002) return; it.last = t;
+        const r = cv.getBoundingClientRect();
+        let tx, ty;
+        if (PTR.active) {
+          tx = clamp((PTR.x - (r.left + r.width / 2)) / (r.width * .55), -1.6, 1.6);
+          ty = clamp(-(PTR.y - (r.top + r.height / 2)) / (r.height * .55), -1.6, 1.6);
+        } else { tx = Math.cos(t * .42 + idx) * .9; ty = .45 + Math.sin(t * .31 + idx) * .55; }
+        it.L.x += (tx - it.L.x) * .07; it.L.y += (ty - it.L.y) * .07;
+        if (tilt && !reduce) cv.style.transform = `perspective(1200px) rotateY(${(it.L.x * 6).toFixed(2)}deg) rotateX(${(it.L.y * 6).toFixed(2)}deg)`;
+        const w = cv.width, h = cv.height;
+        if (!prog) {
+          ctx.clearRect(0, 0, w, h); ctx.save(); ctx.beginPath(); ctx.arc(w / 2, h / 2, Math.min(w, h) / 2, 0, 6.29); ctx.clip();
+          const S = texImg.naturalWidth, z = crop[2] * S, m = Math.min(w, h);
+          ctx.drawImage(texImg, crop[0] * S - z / 2, crop[1] * S - z / 2, z, z, (w - m) / 2, (h - m) / 2, m, m); ctx.restore(); return;
+        }
+        gl.useProgram(prog); gl.bindTexture(gl.TEXTURE_2D, logoTex);
+        gl.viewport(0, 0, w, h); gl.scissor(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(U.R, w, h); gl.uniform2f(U.L, it.L.x, it.L.y); gl.uniform3f(U.C, crop[0], crop[1], crop[2]);
+        gl.uniform1f(U.T, t + idx * 3.1); gl.uniform1f(U.RIM, rim);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        ctx.clearRect(0, 0, w, h); ctx.drawImage(glc, 0, glc.height - h, w, h, 0, 0, w, h);
+      };
+      rlItems.push(it);
+    });
+
+    document.querySelectorAll('canvas.qcv').forEach(cv => {
+      const ctx = cv.getContext('2d'), tilt = cv.parentElement;
+      const it = { el: cv.closest('.qcoin'), visible: false, last: -1, L: { x: -.6, y: .7 }, tl: { x: 0, y: 0 }, tex: null, hm: null };
+      it.upload = () => {
+        if (!it.hm || !prog3) return;
+        if (!it.tex) it.tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, it.tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, it.hm);
+        [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+      };
+      it.resize = () => {
+        const r = cv.getBoundingClientRect(), d = Math.min((devicePixelRatio || 1) * 1.15, 2.2), N = Math.max(64, Math.round(r.width * d));
+        if (N === cv.width && it.hm) return;
+        cv.width = cv.height = N;
+        if (glc.width < N || glc.height < N) { glc.width = Math.max(glc.width, N); glc.height = Math.max(glc.height, N); }
+        it.hm = coinHeightmap(N); if (ready) it.upload(); it.last = -1;
+      };
+      if (document.fonts) document.fonts.ready.then(() => { if (it.hm) { it.hm = null; it.resize(); } });
+      it.draw = t => {
+        if (!ready || !prog3 || !it.tex) return;
+        if (t - it.last < 1 / 30 - .002) return; it.last = t;
+        const r = cv.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        let tx, ty, ax = 0, ay = 0;
+        if (PTR.active) { tx = clamp((PTR.x - cx) / (r.width * .5), -1.6, 1.6); ty = clamp(-(PTR.y - cy) / (r.height * .5), -1.6, 1.6); ax = clamp((PTR.x - cx) / r.width, -1, 1); ay = clamp((PTR.y - cy) / r.height, -1, 1); }
+        else { tx = Math.cos(t * .37) * .95; ty = .5 + Math.sin(t * .29) * .6; }
+        it.L.x += (tx - it.L.x) * .07; it.L.y += (ty - it.L.y) * .07;
+        if (!reduce) { it.tl.x += (ax - it.tl.x) * .08; it.tl.y += (ay - it.tl.y) * .08; tilt.style.transform = `perspective(1400px) rotateY(${(it.tl.x * 7).toFixed(2)}deg) rotateX(${(-it.tl.y * 7).toFixed(2)}deg)`; }
+        const N = cv.width;
+        gl.useProgram(prog3); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, it.tex); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, logoTex);
+        gl.viewport(0, 0, N, N); gl.scissor(0, 0, N, N); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(U3.R, N, N); gl.uniform2f(U3.L, it.L.x, it.L.y); gl.uniform1f(U3.T, t);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        ctx.clearRect(0, 0, N, N); ctx.drawImage(glc, 0, glc.height - N, N, N, 0, 0, N, N);
+      };
+      roots.push(it);
+    });
+
+    document.querySelectorAll('canvas.roots').forEach((cv, idx) => {
+      const ctx = cv.getContext('2d');
+      const it = { el: cv, visible: false, last: -1, L: { x: -.5, y: .8 }, d: 1, hm: null, tex: null, grown: false };
+      const put = (tex, img) => {
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+      };
+      it.upload = () => {
+        if (!it.hm || !prog2) return;
+        if (!it.tex) { it.tex = gl.createTexture(); it.dtex = gl.createTexture(); }
+        put(it.tex, it.hm); put(it.dtex, it.dm);
+      };
+      it.resize = () => {
+        const r = cv.getBoundingClientRect(); it.d = Math.min((devicePixelRatio || 1) * 1.25, 2.25);
+        if (r.width < 24 || r.height < 24) { it.hm = null; it.last = -1; return; }   // hidden (e.g. the phone layout): nothing to grow
+        cv.width = Math.max(1, Math.round(r.width * it.d)); cv.height = Math.max(1, Math.round(r.height * it.d));
+        if (glc.width < cv.width || glc.height < cv.height) { glc.width = Math.max(glc.width, cv.width); glc.height = Math.max(glc.height, cv.height); }
+        const maps = rootHeightmap(cv, cv.width, cv.height, it.d); it.hm = maps.hm; it.dm = maps.dm;
+        if (prog2) cv.classList.add('gl');
+        if (ready) it.upload();
+        if (!prog2) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(it.hm, 0, 0); }
+        it.last = -1;
+      };
+      it.draw = t => {
+        if (!it.grown) { it.grown = true; cv.classList.add('grown'); }
+        if (!ready || !prog2 || !it.tex) return;
+        if (it.t0 == null) {
+          const anc = cv.dataset.anchor && document.getElementById(cv.dataset.anchor);
+          if (reduce) it.t0 = -99;
+          else if (!anc) it.t0 = t + .35;
+          else if (anc.classList.contains('in')) it.t0 = t + 1.35;
+          else return;
+        }
+        const k = clamp((t - it.t0) / 6, 0, 1), P = k >= 1 ? 1.1 : (1 - Math.pow(1 - k, 1.7)) * 1.02;
+        if (P <= 0) { if (it.P !== 0) { it.P = 0; ctx.clearRect(0, 0, cv.width, cv.height); } return; }
+        if (t - it.last < 1 / 30 - .002) return; it.last = t; it.P = P;
+        const r = cv.getBoundingClientRect();
+        let tx, ty;
+        if (PTR.active) { tx = clamp((PTR.x - (r.left + r.width / 2)) / (r.width * .4), -1.6, 1.6); ty = clamp(-(PTR.y - (r.top + r.height * .3)) / (r.height * .6), -1.6, 1.6); }
+        else { tx = Math.cos(t * .42 + idx + 2) * .9; ty = .45 + Math.sin(t * .31 + idx) * .55; }
+        it.L.x += (tx - it.L.x) * .07; it.L.y += (ty - it.L.y) * .07;
+        const w = cv.width, h = cv.height;
+        gl.useProgram(prog2); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, it.dtex); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, it.tex);
+        gl.viewport(0, 0, w, h); gl.scissor(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(U2.R, w, h); gl.uniform2f(U2.L, it.L.x, it.L.y); gl.uniform1f(U2.P, P);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        ctx.clearRect(0, 0, w, h); ctx.drawImage(glc, 0, glc.height - h, w, h, 0, 0, w, h);
+      };
+      roots.push(it);
+    });
+  }
+
+  /* live meter: one growth ring per started second */
+  const LOG = ['$ python3 agent.py --task summarize', 'loading 3 files from /work', 'tokenizing 18,240 words', 'chunk 1/6 done', 'chunk 2/6 done', 'chunk 3/6 done', 'chunk 4/6 done', 'chunk 5/6 done', 'chunk 6/6 done', 'writing summary.md (2.1 KB)', 'exit 0 · waiting for next command'];
+  const term = $('term'), ringsCv = $('ringsCv'), rctx = ringsCv.getContext('2d');
+  const M = { run: true, t0: performance.now(), secs: 0, li: 0, lastLog: 0, rings: [], started: false };
+  const pushLog = txt => { const d = document.createElement('div'); d.textContent = txt; if (txt.startsWith('$')) d.className = 'pr'; term.appendChild(d); while (term.children.length > 7) term.firstChild.remove(); };
+  const hex = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const ringsItem = { el: ringsCv, visible: false, d: 1 };
+  ringsItem.resize = () => { const r = ringsCv.getBoundingClientRect(); ringsItem.d = Math.min((devicePixelRatio || 1) * 1.25, 2.5); ringsCv.width = Math.max(1, r.width * ringsItem.d | 0); ringsCv.height = Math.max(1, r.height * ringsItem.d | 0); };
+  ringsItem.draw = t => {
+    const d = ringsItem.d, w = ringsCv.width, h = ringsCv.height, cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 * .965, r0 = R * .3, Rin = R * .93;
+    rctx.clearRect(0, 0, w, h);
+    // coin face
+    const face = rctx.createRadialGradient(cx - R * .25, cy - R * .3, R * .05, cx, cy, R);
+    face.addColorStop(0, '#1d2530'); face.addColorStop(.55, '#0e131a'); face.addColorStop(1, '#06080b');
+    rctx.fillStyle = face; rctx.beginPath(); rctx.arc(cx, cy, R, 0, 6.29); rctx.fill();
+    const metal = rctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+    [[0, '#f1f4f7'], [.18, '#7b8590'], [.36, '#e1e6eb'], [.52, '#626b76'], [.7, '#d6dce3'], [.86, '#727b86'], [1, '#c9d0d8']].forEach(([o, c]) => metal.addColorStop(o, c));
+    const N = M.rings.length, span = Math.max(N, 14);
+    const ringPath = (rad, sd) => {
+      const P = new Path2D();
+      for (let j = 0; j <= 160; j++) {
+        const a = j / 160 * Math.PI * 2;
+        const wob = 1 + .013 * Math.sin(a * 3 + sd) + .008 * Math.sin(a * 7 + sd * 1.7) + .004 * Math.sin(a * 13 + sd * .3);
+        const x = cx + Math.cos(a) * rad * wob, y = cy + Math.sin(a) * rad * wob;
+        j ? P.lineTo(x, y) : P.moveTo(x, y);
+      }
+      P.closePath(); return P;
+    };
+    M.rings.forEach((rg, k) => {
+      const grow = reduce ? 1 : ease(clamp((t - rg.born) / .9));
+      const target = r0 + (Rin - r0) * Math.sqrt((k + 1) / span), prev = k ? r0 + (Rin - r0) * Math.sqrt(k / span) : r0 * .8;
+      const rad = prev + (target - prev) * grow;
+      const newest = k === N - 1, age = (N - 1 - k) / Math.max(1, N - 1), late = (k + 1) % 5 === 0;
+      const lw = (newest ? 2.4 : late ? 1.8 : 1.15) * d;
+      const P = ringPath(rad, rg.s);
+      rctx.globalAlpha = newest ? .6 + .4 * grow : .3 + .55 * (1 - age) + (late ? .15 : 0);
+      rctx.setTransform(1, 0, 0, 1, .5 * d, .9 * d); rctx.lineWidth = lw * 2; rctx.strokeStyle = 'rgba(0,0,0,.75)'; rctx.stroke(P);
+      rctx.setTransform(1, 0, 0, 1, 0, 0); rctx.lineWidth = lw; rctx.strokeStyle = metal; rctx.stroke(P);
+      rctx.setTransform(1, 0, 0, 1, -.35 * d, -.5 * d); rctx.lineWidth = Math.max(.5, lw * .32); rctx.strokeStyle = 'rgba(255,255,255,.75)'; rctx.stroke(P);
+      rctx.setTransform(1, 0, 0, 1, 0, 0); rctx.globalAlpha = 1;
+      if (newest && !reduce && M.run) { rctx.save(); rctx.shadowColor = 'rgba(255,255,255,.8)'; rctx.shadowBlur = 16 * d; rctx.lineWidth = lw * .6; rctx.strokeStyle = 'rgba(255,255,255,.9)'; rctx.stroke(P); rctx.restore(); }
+    });
+    // rim, like the edge of a coin
+    rctx.lineWidth = (R - Rin) * .9; rctx.strokeStyle = metal; rctx.beginPath(); rctx.arc(cx, cy, (R + Rin) / 2, 0, 6.29); rctx.stroke();
+    rctx.lineWidth = 1.2 * d; rctx.strokeStyle = 'rgba(0,0,0,.7)'; rctx.beginPath(); rctx.arc(cx, cy, Rin, 0, 6.29); rctx.stroke();
+    rctx.strokeStyle = 'rgba(255,255,255,.55)'; rctx.lineWidth = .8 * d; rctx.beginPath(); rctx.arc(cx, cy, R - .6 * d, Math.PI * 1.05, Math.PI * 1.7); rctx.stroke();
+    // reeded edge
+    rctx.strokeStyle = 'rgba(0,0,0,.35)'; rctx.lineWidth = .8 * d;
+    for (let i = 0; i < 180; i++) { const a = i / 180 * Math.PI * 2, c = Math.cos(a), s2 = Math.sin(a); rctx.beginPath(); rctx.moveTo(cx + c * (Rin + 1.5 * d), cy + s2 * (Rin + 1.5 * d)); rctx.lineTo(cx + c * (R - 1.5 * d), cy + s2 * (R - 1.5 * d)); rctx.stroke(); }
+    if (!M.run && N) { rctx.save(); rctx.shadowColor = 'rgba(255,255,255,.6)'; rctx.shadowBlur = 18 * d; rctx.strokeStyle = 'rgba(240,244,248,.7)'; rctx.lineWidth = 1.4 * d; rctx.beginPath(); rctx.arc(cx, cy, R, 0, 6.29); rctx.stroke(); rctx.restore(); }
+  };
+  const meterTick = now => {
+    if (!M.run || !M.started) return;
+    const s = Math.max(1, Math.ceil((now - M.t0) / 1000));
+    const burst = s - M.secs; let k = 0;
+    while (M.secs < s) { M.secs++; M.rings.push({ born: now / 1000 + (burst > 1 ? k++ * .13 : 0), s: Math.random() * 100 }); if (M.rings.length > 90) M.rings.shift(); }
+    $('mSec').textContent = M.secs; $('mCost').textContent = `${fmt(M.secs * RATE)} USDG of ${fmt(HOLD)} held`;
+    if (now - M.lastLog > 1500 && M.li < LOG.length) { pushLog(LOG[M.li++]); M.lastLog = now; }
+    if (M.li >= LOG.length && now - M.lastLog > 6000) { M.li = 1; pushLog('$ python3 agent.py --task next'); M.lastLog = now; }
+  };
+  const settleNow = () => {
+    const ch = M.secs * RATE;
+    [['sHold', fmt(HOLD)], ['sRun', String(M.secs)], ['sCharge', fmt(ch)], ['sBack', fmt(HOLD - ch)]].forEach(([id, v]) => { const el = $(id); el.textContent = v; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
+    $('sNote').textContent = `Session ses_${hex(5)} settled and signed by the node.`;
+  };
+  $('mBtn').addEventListener('click', () => {
+    if (M.run) {
+      M.run = false; settleNow(); pushLog(`receipt sha256 ${hex(6)}… signed`);
+      $('mDot').classList.add('off'); $('mState').textContent = 'session closed';
+      $('mCost').textContent = `${fmt(M.secs * RATE)} charged · ${fmt(HOLD - M.secs * RATE)} returned`;
+      $('mBtn').textContent = 'Start a new session'; $('mMeta').textContent = 'folder wiped · receipt saved to ~/.qliphoth/receipts';
+    } else {
+      Object.assign(M, { run: true, t0: performance.now(), secs: 0, li: 0, lastLog: 0, rings: [] }); term.innerHTML = '';
+      $('mDot').classList.remove('off'); $('mState').textContent = 'seconds metered'; $('mBtn').textContent = 'End session';
+      $('mMeta').textContent = 'python-3.12 · 150 MB · 0.5 cpu · no network';
+    }
+  });
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !M.started) { M.started = true; M.t0 = performance.now() - 6000; LOG.slice(0, 4).forEach(pushLog); M.li = 4; M.lastLog = performance.now(); } }, { threshold: .3 }).observe($('meter'));
+  if (reduce) { M.started = true; M.run = false; M.secs = 42; for (let i = 0; i < 42; i++) M.rings.push({ born: 0, s: i * 7.1 }); $('mSec').textContent = 42; $('mCost').textContent = `${fmt(42 * RATE)} USDG of ${fmt(HOLD)} held`; LOG.slice(0, 6).forEach(pushLog); $('mBtn').textContent = 'Start a new session'; $('mDot').classList.add('off'); }
+
+  /* builder */
+  const DEF = { python: 'python3 -c "print(6*7)"', node: 'node -e "console.log(6*7)"', sh: 'echo $((6*7))' };
+  const B = { loc: 'cloud', wk: 'python' }, bud = $('bud'), cmd = $('cmd');
+  const gen = () => {
+    const b = +bud.value * RATE, local = B.loc === 'local';
+    bud.disabled = local; $('budFld').classList.toggle('off', local); $('budFld').setAttribute('aria-hidden', String(local)); bud.style.setProperty('--p', ((bud.value - bud.min) / (bud.max - bud.min) * 100) + '%');
+    $('oBud').textContent = local ? 'free on this machine' : fmt(b) + ' USDG';
+    const c = cmd.value.trim() || DEF[B.wk];
+    const parts = ['npx qliphoth run'].concat(local ? [] : ['--cloud'], [`--worker ${B.wk === 'sh' ? 'shell' : B.wk}`]).concat(local ? [] : [`--budget ${+b.toFixed(4)}`]);
+    $('gen').innerHTML = `<span class="p">$</span> ${esc(parts.join(' '))} -- ${esc(c)}`;
+    $('gen').dataset.text = `${parts.join(' ')} -- ${c}`;
+    $('eSec').textContent = local ? '∞' : Math.floor(b / RATE + 1e-9).toLocaleString('en-US');
+    $('eHold').textContent = local ? 'Free' : fmt(b); $('lHold').textContent = local ? 'on this machine' : 'USDG held';
+    $('eMin').textContent = fmt(RATE); $('lMin').textContent = local ? 'cloud price per second' : 'USDG if it runs 1 s';
+    $('lSec').textContent = local ? 'seconds, up to --timeout' : 'max seconds';
+    $('genNote').innerHTML = local
+      ? 'Runs on your machine under the same meter and limits. Nothing is charged; the receipt shows what the cloud would have cost.'
+      : `First run creates your key in ~/.qliphoth. New accounts get ${esc(CONFIG.trial)} USDG of cloud time free, about 50 s. After that, <a class="ul" href="#/fund">fund your account</a>.${CONFIG.node ? '' : ' The public node address is published at launch; until then set QLIPHOTH_CLOUD to a node you run.'}`;
+  };
+  const segPick = (g, key) => { const bs = [...$(g).querySelectorAll('button')]; bs.forEach(b => b.addEventListener('click', () => { const prev = B[key]; B[key] = b.dataset.v; bs.forEach(x => x.setAttribute('aria-checked', String(x === b))); if (key === 'wk' && cmd.value === DEF[prev]) cmd.value = DEF[B.wk]; gen(); })); };
+  segPick('gLoc', 'loc'); segPick('gWk', 'wk');
+  bud.addEventListener('input', gen); cmd.addEventListener('input', gen);
+  $('cpCmd').addEventListener('click', e => copyText($('gen').dataset.text, e.currentTarget));
+  gen();
+
+  /* verify (real ed25519, same check as `qliphoth verify`) */
+  const NODE_KEYS = {}; // filled from the live node (/v1/node) below: a receipt from that key is "the public node"
+  const SAMPLE = {"v":1,"mode":"local","session":"0xfb5e6ddc4d0c240b37d2a51fb272bbe460bc01c73c2fac788d4d69d54785d717","worker":"node","opened":"2026-11-30T05:04:16.497Z","closed":"2026-11-30T05:04:16.681Z","seconds":1,"rate":"0.000400 USDG/s","budget":"2.000000 USDG","paid":"0.000400 USDG","refund":"1.999600 USDG","status":"completed","settlement":"local","execs":[{"cmd":"node -e console.log(6*7)","code":0,"signal":null}],"output":"sha256:084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0","node":{"id":"0x3a30fab7077b73a9d575d92b404060a3ec26a348","pub":"MCowBQYDK2VwAyEACy7pLLVPJyzMlLKhzJokVlTXIDiLvphb/jRUrgPelGU="},"sig":"Lt8cx4LWAdXrPVLZ9dBinx7HNXBNT5pHYuPLX3mngbFDBgdup4vzXlc/QnwZXGpKDjxEXvOqiEumpaqCYFF/Dw=="};
+  const rc = $('rc'), seal = $('seal');
+  const b64 = s => { const b = atob(s); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+  const hexOf = u => Array.from(new Uint8Array(u), x => x.toString(16).padStart(2, '0')).join('');
+  const canon = v => Array.isArray(v) ? `[${v.map(canon).join(',')}]` : v && typeof v === 'object' ? `{${Object.keys(v).sort().map(k => `${JSON.stringify(k)}:${canon(v[k])}`).join(',')}}` : JSON.stringify(v);
+  const show = (cls, title, msg, ring, rows) => {
+    seal.className = 'seal in ' + cls; void seal.offsetWidth;
+    $('sealTitle').textContent = title; $('sealMsg').textContent = msg; $('sealText').textContent = ring;
+    $('sealRows').innerHTML = rows ? rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('') : '';
+  };
+  // returns { ok, reason } exactly like src/receipt.js verifyReceipt
+  const checkReceipt = async r => {
+    if (!r || typeof r !== 'object' || !r.sig || !r.node || !r.node.pub) return { ok: false, reason: 'not a receipt' };
+    const der = b64(r.node.pub);
+    const id = '0x' + hexOf(await crypto.subtle.digest('SHA-256', der)).slice(0, 40);
+    if (id !== r.node.id) return { ok: false, reason: 'node id does not match its public key' };
+    const { sig, file, ...body } = r;
+    const key = await crypto.subtle.importKey('spki', der, { name: 'Ed25519' }, false, ['verify']);
+    const ok = await crypto.subtle.verify({ name: 'Ed25519' }, key, b64(sig), new TextEncoder().encode(canon(body)));
+    return ok ? { ok: true } : { ok: false, reason: 'signature does not match the receipt' };
+  };
+  window.__qCheckReceipt = checkReceipt;
+  const verify = async () => {
+    let r; try { r = JSON.parse(rc.value); } catch (e) { return show('bad', 'Not a receipt', 'The text could not be read as JSON. Paste the whole file.', 'QLIPHOTH · UNREADABLE · NO SEAL · '); }
+    if (!r || typeof r !== 'object' || !r.sig || !r.node) return show('bad', 'Missing fields', 'A receipt needs at least "node" and "sig".', 'QLIPHOTH · INCOMPLETE · NO SEAL · ');
+    try {
+      const res = await checkReceipt(r);
+      const nid = (r.node && r.node.id) || '', known = NODE_KEYS[nid], short = nid.slice(0, 6) + '…' + nid.slice(-4);
+      const rows = [['Session', String(r.session || '').slice(0, 10) + '…'], ['Worker', r.worker], ['Seconds', r.seconds], ['Paid', r.paid], ['Signer', (known || (r.mode === 'local' ? 'local key' : 'unknown node')) + ' · ' + short]];
+      if (res.ok && known) show('ok', 'Signature valid', 'Every field matches what the node signed.', 'QLIPHOTH · SIGNATURE VALID · SEALED · ', rows);
+      else if (res.ok && r.mode === 'local') show('ok', 'Valid local receipt', 'Signed on the runner\'s own machine: it proves the receipt was not edited, not who ran it.', 'QLIPHOTH · LOCAL SEAL · VALID · ', rows);
+      else if (res.ok) show('bad', 'Valid, unknown signer', 'The signature holds, but the key is not the published Qliphoth node.', 'QLIPHOTH · UNKNOWN NODE · CHECK KEY · ', rows);
+      else show('bad', 'Signature broken', 'Something in this receipt changed after the node signed it (' + res.reason + ').', 'QLIPHOTH · SEAL BROKEN · INVALID · ', rows);
+    } catch (e) {
+      if (e && e.name === 'NotSupportedError') show('bad', 'Browser too old', 'This browser cannot check ed25519 signatures. Use qliphoth verify instead.', 'QLIPHOTH · CHECK OFFLINE · ');
+      else show('bad', 'Cannot verify', 'The node key or signature is not valid base64 of the right length.', 'QLIPHOTH · MALFORMED · NO SEAL · ');
+    }
+  };
+  $('vBtn').addEventListener('click', verify);
+  $('vSample').addEventListener('click', () => { rc.value = JSON.stringify(SAMPLE, null, 2); verify(); });
+  $('vTamper').addEventListener('click', () => {
+    if (!rc.value.trim()) rc.value = JSON.stringify(SAMPLE, null, 2);
+    rc.value = rc.value.replace(/"seconds":\s*(\d+)/, (m, n) => m.replace(n, String(+n + 1)));
+    say('Changed "seconds" by one'); verify();
+  });
+
+  /* stack: six layers, one panel */
+  const STACK = [
+    { k: 'Workers', h: 'Python, Node or a shell', p: 'Pick the runtime per session. Python 3.12 for scripts, scrapers and data work; Node 24 for JavaScript; POSIX sh to chain several steps in one call.',
+      kv: [['python', 'python-3.12'], ['node', 'node-24'], ['sh', 'posix-sh']], code: 'npx qliphoth run --worker shell -- \'echo start && python3 -V && node -v\'' },
+    { k: 'Sandbox', h: 'Sealed by bubblewrap', p: 'Each session gets fresh Linux namespaces: no network in or out, a read-only system, no root, and a private /work that is deleted when the session stops.',
+      kv: [['network', 'none'], ['system', 'read-only'], ['memory · files · procs', '150 MB · 64 MB · 64']], code: 'npx qliphoth run -- python3 -c "open(\'/etc/x\',\'w\')"\nOSError: [Errno 30] Read-only file system: \'/etc/x\'' },
+    { k: 'Meter', h: 'Held, metered, returned', p: 'Opening a session holds the budget. The node charges 0.0004 USDG per started second and returns the rest the moment the session stops. If the budget runs out, the sandbox is destroyed and run exits 124.',
+      kv: [['rate', '0.0004 USDG / s'], ['max per session', '2 USDG'], ['idle close', '120 s']], code: 'npx qliphoth quote 90\n90 s × 0.0004 USDG = 0.0360 USDG' },
+    { k: 'Keys', h: 'Your key is your account', p: 'The CLI makes an ed25519 key on first run. Every request carries the method, path, time, a one-time nonce and a hash of the body, signed. Stale or replayed requests are refused.',
+      kv: [['signature', 'ed25519'], ['window', '60 s'], ['nonce', 'single use']], code: 'npx qliphoth whoami\naccount  0x5e7a…91c2\nkey      2b9f…e04d' },
+    { k: 'Chain', h: 'USDG on Robinhood Chain', p: 'Fund from any wallet: approve the vault, then deposit for your account ID. The node credits it after three confirmations. Deposits pay for compute; unused budget returns to the balance, never to a wallet.',
+      kv: [['chain', 'Robinhood Chain · 4663'], ['token', 'USDG · 6 decimals'], ['call', 'deposit(bytes20, uint256)']], code: 'vault.deposit(0x5e7a…91c2, 1000000)  // 1 USDG\n→ credited after 3 confirmations' },
+    { k: 'Receipt', h: 'Signed, checkable forever', p: 'Closing a session produces a receipt: worker, seconds, price, refund and a sha256 of all output, signed over canonical JSON by the node key. Change one digit and it no longer verifies.',
+      kv: [['signed by', 'node key'], ['output', 'sha256 of stdout + stderr'], ['check', 'offline']], code: 'npx qliphoth verify ~/.qliphoth/receipts/ses_7f3a9c21d4.json\n✓ valid    signed by the Qliphoth node' },
+  ];
+  {
+    const tabs = $('stkTabs'), bar = $('stkBar');
+    tabs.innerHTML = STACK.map((x, i) => `<button type="button" role="tab" id="stkT${i}" aria-controls="stkPanel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="n">0${i + 1}</span><span class="t">${esc(x.k)}</span><span class="h">${esc(x.h)}</span></button>`).join('');
+    const btns = [...tabs.children];
+    let cur = 0, auto = !reduce, timer = 0;
+    const pick = (i, user) => {
+      cur = (i + STACK.length) % STACK.length;
+      const x = STACK[cur];
+      btns.forEach((b, k) => { b.setAttribute('aria-selected', String(k === cur)); b.tabIndex = k === cur ? 0 : -1; });
+      $('stkPanel').setAttribute('aria-labelledby', 'stkT' + cur);
+      $('stkK').textContent = x.k; $('stkN').textContent = `0${cur + 1} / 0${STACK.length}`;
+      $('stkH').textContent = x.h; $('stkP').textContent = x.p;
+      $('stkKv').innerHTML = x.kv.map(([a, b]) => `<div><span>${esc(a)}</span><code>${esc(b)}</code></div>`).join('');
+      const lines = x.code.split('\n');
+      $('stkCode').innerHTML = lines.map((l, k) => k === 0 && !/^(vault|\$)/.test(l) ? `<span class="p">$</span> ${esc(l)}` : `<span class="o">${esc(l)}</span>`).join('\n');
+      $('stkCopy').dataset.v = lines[0];
+      const pn = $('stkPanel'); pn.classList.remove('sw'); void pn.offsetWidth; pn.classList.add('sw');
+      if (tabs.scrollWidth > tabs.clientWidth + 4) tabs.scrollTo({ left: Math.max(0, btns[cur].offsetLeft - tabs.offsetLeft - 8), behavior: reduce ? 'auto' : 'smooth' });
+      if (user) { auto = false; bar.style.animation = 'none'; }
+      else if (auto) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+    };
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => pick(i, true));
+      b.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(cur + d, true); btns[cur].focus(); } });
+    });
+    $('stkCopy').addEventListener('click', e => copyText(e.currentTarget.dataset.v, e.currentTarget));
+    pick(0);
+    if (auto) {
+      const sec = $('stack');
+      new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting && auto) timer = setInterval(() => auto ? pick(cur + 1) : clearInterval(timer), 6000); }, { threshold: .35 }).observe(sec);
+      sec.addEventListener('pointerenter', () => { bar.style.animationPlayState = 'paused'; clearInterval(timer); timer = -1; });
+      sec.addEventListener('pointerleave', () => { if (!auto) return; bar.style.animationPlayState = ''; clearInterval(timer); timer = setInterval(() => auto ? pick(cur + 1) : clearInterval(timer), 6000); });
+    } else bar.style.display = 'none';
+  }
+
+  /* strip: duplicate the run for a seamless loop */
+  { const si = $('stripIn'); si.innerHTML += si.innerHTML.replace(/<span>/g, '<span aria-hidden="true">'); }
+
+  /* footer clock: time on this page, to the millisecond */
+  { const fc = $('fclock'), t0 = performance.now(); let lastS = -1;
+    const tickClock = () => { const ms = performance.now() - t0, s = Math.floor(ms / 1000);
+      fc.textContent = `${String(Math.floor(s / 60) % 100).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}.${String(Math.floor(ms % 1000)).padStart(3, '0')}`;
+      if (!reduce) requestAnimationFrame(tickClock); else if (s !== lastS) { lastS = s; setTimeout(tickClock, 1000); } };
+    tickClock(); }
+
+  /* fund */
+  if (CONFIG.vault) $('vaultV').textContent = CONFIG.vault.slice(0, 8) + '…' + CONFIG.vault.slice(-4);
+  const acct = $('acct');
+  acct.addEventListener('input', () => {
+    const v = acct.value.trim(), ok = /^0x[0-9a-fA-F]{40}$/.test(v);
+    acct.classList.toggle('bad', !!v && !ok);
+    $('acctErr').textContent = v && !ok ? 'An account ID is 0x followed by 40 hex characters. Run: npx qliphoth account' : '';
+    $('fundGo').href = ok ? `#/fund?account=${v.toLowerCase()}` : '#/fund';
+    $('bene').textContent = ok ? v.slice(0, 10) + '…' + v.slice(-6) : 'enter address above';
+    $('cpBene').disabled = !ok; $('cpBene').dataset.v = ok ? v : '';
+  });
+  $('cpBene').addEventListener('click', e => copyText(e.currentTarget.dataset.v, e.currentTarget));
+
+  /* render loop + scroll-linked motion */
+  const items = [...roots, ...rlItems, ringsItem];
+  const visIO = new IntersectionObserver(es => es.forEach(e => { const it = items.find(i => i.el === e.target); if (it) it.visible = e.isIntersecting; }), { rootMargin: '120px 0px' });
+  items.forEach(i => visIO.observe(i.el));
+  const resizeAll = () => { items.forEach(i => i.resize()); if (reduce) items.forEach(i => { i.last = -1; i.draw(3); }); };
+  let lastW = 0; new ResizeObserver(() => { if (innerWidth !== lastW) { lastW = innerWidth; resizeAll(); } }).observe(document.body); resizeAll();
+  addEventListener('resize', () => { lastW = 0; });
+
+  const hdr = $('hdr'), stage = $('stage'), w1 = $('w1'), w2 = $('w2'), heroFoot = $('heroFoot'), hero = $('top');
+  const trunk = $('trunk'), glow = $('tlGlow'), steps = [...trunk.querySelectorAll('.step')];
+  const glowLen = glow.getTotalLength(); glow.style.strokeDasharray = glowLen; glow.style.strokeDashoffset = glowLen;
+  let lastY = scrollY;
+  const scrollFx = () => {
+    const y = scrollY, vh = innerHeight, dy = y - lastY; lastY = y;
+    hdr.classList.toggle('sc', y > 24);
+    if (y > 160 && dy > 3 && !document.body.classList.contains('menu-open')) hdr.classList.add('hide'); else if (dy < -3 || y < 160) hdr.classList.remove('hide');
+    if (!reduce) {
+      const p = clamp(y / (hero.offsetHeight * .9));
+      stage.style.transform = `translate3d(0,${(-p * 12).toFixed(2)}vh,0) scale(${(1 - .22 * p).toFixed(4)})`;
+      if (w1.classList.contains('in')) {
+        w1.style.transform = `translate3d(${(-p * 9).toFixed(2)}vw,0,0)`; w1.style.opacity = (1 - p * 1.4).toFixed(3);
+        w2.style.transform = `translate3d(${(p * 9).toFixed(2)}vw,0,0)`; w2.style.opacity = (1 - p * 1.4).toFixed(3);
+      }
+      heroFoot.style.opacity = (1 - p * 2.2).toFixed(3);
+    }
+    const tr = trunk.getBoundingClientRect();
+    const tp = reduce ? 1 : clamp((vh * .62 - tr.top) / tr.height);
+    glow.style.strokeDashoffset = (glowLen * (1 - tp)).toFixed(1);
+    $('howSeal').classList.toggle('lit', tp > .985);
+    steps.forEach(s => { const sr = s.getBoundingClientRect(); s.classList.toggle('on', sr.top + 90 < vh * .62 || reduce); });
+    if (qHover < 0 && specRows.length) { let best = 0, bd = 1e9; specRows.forEach((r, k) => { const rr = r.getBoundingClientRect(), d = Math.abs(rr.top + rr.height / 2 - vh * .5); if (d < bd) { bd = d; best = k; } }); if (!specRows[best].classList.contains('lit')) specLight(best); }
+    $('railFill').style.transform = `scaleY(${clamp(y / Math.max(1, maxY())).toFixed(4)})`;
+    let cur = sections[0];
+    for (const s of sections) if (s.getBoundingClientRect().top < vh * .45) cur = s;
+    railLinks.forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + cur.id));
+    navLinks.forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + cur.id));
+  };
+  addEventListener('scroll', scrollFx, { passive: true });
+  addEventListener('resize', scrollFx);
+
+  const loop = ms => {
+    const t = ms / 1000;
+    if (SS.on) {
+      SS.y += (SS.t - SS.y) * .1;
+      if (Math.abs(SS.t - SS.y) < .4) { SS.y = SS.t; SS.on = false; }
+      scrollTo(0, SS.y);
+    }
+    if (!viewOn) { meterTick(ms); for (const i of items) if (i.visible) i.draw(t); }
+    if (!reduce) requestAnimationFrame(loop);
+  };
+
+  /* views: Docs and Fund, opened by #/docs[/section] and #/fund[?account=0x…] */
+const fmtN = (n, d = 0) => Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
+const ago = t => { const s = Math.max(0, (Date.now() - new Date(t)) / 1000); return s < 60 ? Math.floor(s) + 's ago' : s < 3600 ? Math.floor(s / 60) + 'm ago' : s < 86400 ? Math.floor(s / 3600) + 'h ago' : Math.floor(s / 86400) + 'd ago'; };
+const shortId = x => String(x || '').slice(0, 8) + '…' + String(x || '').slice(-4);
+let NODE_INFO = null;
+const nodeInfo = async () => { if (NODE_INFO || !NODE()) return NODE_INFO; try { NODE_INFO = await (await fetch(NODE() + '/v1/node')).json(); if (NODE_INFO && NODE_INFO.node) NODE_KEYS[NODE_INFO.node.id] = 'the Qliphoth node'; } catch (e) {} return NODE_INFO; };
+const stats = async () => (await fetch(NODE() + '/v1/stats', { cache: 'no-store' })).json();
+
+/* home: Live */
+const initLive = async () => {
+  const ul = $('lRec'); if (!ul) return;
+  if (!NODE()) { ul.innerHTML = '<li class="dim">The public node goes live at launch.</li>'; return; }
+  try {
+    await nodeInfo(); const st = await stats();
+    $('lvSess').textContent = fmtN(st.sessions); $('lvSec').textContent = fmtN(st.seconds); $('lvPaid').textContent = fmtN(st.paid, 4); $('lvAcc').textContent = fmtN(st.accounts);
+    if (!st.recent || !st.recent.length) { ul.innerHTML = '<li class="dim">No sessions yet. Be the first: the free trial covers about 50 seconds.</li>'; return; }
+    ul.innerHTML = st.recent.slice(0, 5).map(r => `<li><a href="#/scan/${esc(r.session)}">${esc(shortId(r.session))}</a><span>${esc(r.worker)} · ${esc(r.seconds)} s</span><span>${esc(r.paid)} USDG</span><b data-s="${esc(r.session)}">checking…</b></li>`).join('');
+    for (const b of ul.querySelectorAll('b[data-s]')) {
+      try { const rc = await (await fetch(NODE() + '/v1/receipts/' + b.dataset.s)).json(); const v = await checkReceipt(rc); b.className = v.ok && NODE_KEYS[rc.node.id] ? 'ok' : 'bad'; b.textContent = v.ok ? (NODE_KEYS[rc.node.id] ? '✓ valid' : 'unknown node') : '✗ broken'; }
+      catch (e) { b.textContent = 'unreadable'; }
+    }
+  } catch (e) { ul.innerHTML = '<li class="dim">The node did not answer. Try again in a moment.</li>'; }
+};
+setTimeout(initLive, 400);
+/* the token, once the owner posts the CA (served by the site at /api/token) */
+fetch('/api/token').then(r => r.ok ? r.json() : null).then(t => {
+  if (!t || !t.live || !/^0x[0-9a-fA-F]{40}$/.test(t.ca)) return;
+  $('fcaSym').textContent = t.symbol; $('fcaAddr').textContent = t.ca;
+  if (t.buy) $('fcaBuy').href = t.buy; else $('fcaBuy').remove();
+  if (t.burnedPct) $('fcaBurn').textContent = Number(t.burnedPct).toFixed(2) + '% burned';
+  $('fcaCopy').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(t.ca).then(() => { $('fcaCopy').textContent = 'Copied ✓'; setTimeout(() => { $('fcaCopy').textContent = 'Copy'; }, 1500); }));
+  $('fca').hidden = false;
+}).catch(() => {});
+
+/* Scan view */
+const initScan = (root) => {
+  const g = id => root.getElementById(id);
+  let cur = null, orig = null, sel = null;
+  const load = async () => {
+    if (!NODE()) { g('liveTxt').textContent = 'The public node goes live at launch'; g('none').hidden = false; g('none').textContent = 'No node yet.'; return; }
+    try {
+      const info = await nodeInfo(); const st = await stats();
+      g('liveTag').classList.add('on'); g('liveTxt').textContent = 'Live · ' + NODE().replace(/^https?:\/\//, '');
+      g('sSess').textContent = fmtN(st.sessions); g('sSec').textContent = fmtN(st.seconds); g('sPaid').textContent = fmtN(st.paid, 4); g('sAcc').textContent = fmtN(st.accounts); g('sRate').textContent = info ? info.rate : '–';
+      const rows = st.recent || [];
+      g('none').hidden = rows.length > 0;
+      g('rows').innerHTML = rows.map(r => `<tr data-s="${esc(r.session)}"><td>${esc(ago(r.closed))}</td><td class="mono">${esc(shortId(r.session))}</td><td>${esc(r.worker)}</td><td>${esc(r.seconds)}</td><td>${esc(r.paid)}</td></tr>`).join('');
+      g('rows').querySelectorAll('tr').forEach(tr => tr.addEventListener('click', () => { location.hash = '#/scan/' + tr.dataset.s; }));
+    } catch (e) { g('liveTxt').textContent = 'The node did not answer'; }
+  };
+  const verdict = async r => {
+    const v = await checkReceipt(r).catch(e => ({ ok: false, reason: e && e.name === 'NotSupportedError' ? 'this browser cannot check ed25519; use qliphoth verify' : 'malformed key or signature' }));
+    const der = r && r.node && r.node.pub ? Uint8Array.from(atob(r.node.pub), c => c.charCodeAt(0)) : new Uint8Array();
+    const idOk = r && r.node ? ('0x' + Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', der)), x => x.toString(16).padStart(2, '0')).join('').slice(0, 40)) === r.node.id : false;
+    const known = r && r.node && NODE_KEYS[r.node.id];
+    g('verdict').className = 'verdict ' + (v.ok && known ? 'ok' : 'bad');
+    g('vText').textContent = v.ok ? (known ? 'Valid. Signed by the Qliphoth node, and nothing was edited.' : 'The signature holds, but the key is not the public Qliphoth node.') : 'Broken: ' + v.reason + '.';
+    g('checks').innerHTML = [['Who signed it', idOk ? (known ? 'the Qliphoth node · ' + shortId(r.node.id) : 'key matches its id · ' + shortId(r.node.id)) : 'id does not match the key', idOk], ['Nothing was edited', v.ok ? 'ed25519 signature valid' : 'signature does not match', v.ok], ['Same answer offline', 'npx qliphoth verify', true]]
+      .map(([k, t, ok]) => `<li class="${ok ? 'ok' : 'bad'}"><span>${esc(k)}</span><b>${esc(t)}</b></li>`).join('');
+  };
+  const fields = r => { g('fields').innerHTML = [['session', r.session], ['mode', r.mode], ['worker', r.worker], ['opened', r.opened], ['closed', r.closed], ['seconds', r.seconds], ['rate', r.rate], ['budget', r.budget], ['paid', r.paid], ['refund', r.refund], ['status', r.status], ['settlement', r.settlement], ['commands', (r.execs || []).length], ['output', r.output], ['node', r.node && r.node.id]].map(([k, v]) => `<tr><td>${esc(k)}</td><td class="mono">${esc(v)}</td></tr>`).join(''); };
+  const open = async id => {
+    id = String(id || '').trim(); const m = /(0x[0-9a-fA-F]{64})/.exec(id);
+    g('qErr').textContent = ''; if (!m) { g('qErr').textContent = 'A session id is 0x followed by 64 hex characters.'; return; }
+    if (!NODE()) { g('qErr').textContent = 'The public node goes live at launch.'; return; }
+    const sid = m[1].toLowerCase(), url = NODE() + '/v1/receipts/' + sid;
+    g('dSess').textContent = shortId(sid); g('dEmpty').hidden = true; g('dBody').hidden = false; g('vText').textContent = 'Checking the signature in your browser…'; g('verdict').className = 'verdict';
+    try {
+      const res = await fetch(url); const r = await res.json(); if (!res.ok) throw new Error(r.error || 'not found');
+      await nodeInfo(); cur = r; orig = JSON.parse(JSON.stringify(r));
+      fields(r); g('eSec').value = r.seconds; g('ePaid').value = r.paid; await verdict(r);
+      g('vCmd').textContent = '$ npx qliphoth verify ' + url; g('dRaw').href = url;
+      if (sel) sel.classList.remove('sel'); sel = g('rows').querySelector(`tr[data-s="${sid}"]`); if (sel) sel.classList.add('sel');
+    } catch (e) { g('dBody').hidden = true; g('dEmpty').hidden = false; g('dEmpty').textContent = 'No receipt for that session (it may still be open).'; }
+  };
+  g('qGo').addEventListener('click', () => open(g('q').value));
+  g('q').addEventListener('keydown', e => { if (e.key === 'Enter') open(g('q').value); });
+  g('eCheck').addEventListener('click', async () => { if (!cur) return; const sec = g('eSec').value.trim(); cur = { ...cur, seconds: /^\d+$/.test(sec) ? Number(sec) : sec, paid: g('ePaid').value }; fields(cur); await verdict(cur); });
+  g('eRestore').addEventListener('click', async () => { if (!orig) return; cur = JSON.parse(JSON.stringify(orig)); g('eSec').value = cur.seconds; g('ePaid').value = cur.paid; fields(cur); await verdict(cur); });
+  g('dCopy').addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(g('vCmd').textContent.replace(/^\$ /, '')));
+  g('dJson').addEventListener('click', () => { if (!orig) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(orig, null, 2)], { type: 'application/json' })); a.download = orig.session + '.json'; a.click(); });
+  load(); setInterval(load, 15000);
+  return { go: sub => { if (sub) open(sub); } };
+};
+
+const initDocs = (root, host) => {
+  if (NODE()) root.getElementById('docNode').textContent = NODE();
+  if (CONFIG.vault) root.getElementById('docVault').innerHTML = `<code>${CONFIG.vault}</code>`;
+  const secs = [...root.querySelectorAll('.doc section')];
+  const nav = root.getElementById('tocNav'), sel = root.getElementById('tocSel');
+  secs.forEach(s => {
+    const h = s.querySelector('h2'), t = h.textContent;
+    h.insertAdjacentHTML('beforeend', `<a class="anchor" href="#/docs/${s.id}" aria-label="Link to ${t}">#</a>`);
+    nav.insertAdjacentHTML('beforeend', `<a href="#/docs/${s.id}">${t}</a>`);
+    sel.insertAdjacentHTML('beforeend', `<option value="${s.id}">${t}</option>`);
+  });
+  sel.addEventListener('change', () => { location.hash = '#/docs/' + sel.value; });
+  const links = [...nav.querySelectorAll('a')];
+  const prog = root.getElementById('prog');
+  const spy = () => {
+    let cur = secs[0];
+    for (const s of secs) if (s.getBoundingClientRect().top < innerHeight * .3) cur = s;
+    links.forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#/docs/' + cur.id));
+    if (sel.value !== cur.id) sel.value = cur.id;
+    const max = host.scrollHeight - host.clientHeight;
+    prog.style.transform = `scaleX(${max > 0 ? Math.min(1, host.scrollTop / max) : 0})`;
+  };
+  host.addEventListener('scroll', spy, { passive: true }); spy();
+  // copy buttons on every code block
+  root.querySelectorAll('pre').forEach(pre => {
+    const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      const text = [...pre.childNodes].filter(n => !(n.nodeType === 1 && (n.classList.contains('p') || n.classList.contains('c') || n.tagName === 'BUTTON'))).map(n => n.textContent).join('').replace(/[ \t]+$/gm, '').trim();
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied ✓'; b.classList.add('ok'); } catch { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1600);
+    });
+    pre.appendChild(b);
+  });
+  let goSeq = 0, userMoved = false;
+  host.addEventListener('wheel', () => { userMoved = true; }, { passive: true });
+  host.addEventListener('touchstart', () => { userMoved = true; }, { passive: true });
+  const go = id => {
+    const sec = id && root.getElementById(id), el = sec && (sec.querySelector('h2') || sec), seq = ++goSeq;
+    userMoved = false;
+    if (!el) { host.scrollTo({ top: 0, behavior: 'auto' }); requestAnimationFrame(spy); return; }
+    // wait for the web fonts so the jump lands where the text will be; h2 carries scroll-margin-top
+    const keepY = scrollY, put = b => { el.scrollIntoView({ block: 'start', behavior: b }); if (scrollY !== keepY) window.scrollTo(0, keepY); };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      if (seq !== goSeq) return;
+      put(reduce ? 'auto' : 'smooth');
+      setTimeout(() => { if (seq === goSeq && !userMoved && Math.abs(el.getBoundingClientRect().top - 104) > 6) put('auto'); }, 1200);
+    });
+  };
+  return { go };
+};
+
+const initFund = (root, host) => {
+  /* vault and node come from CONFIG at the top of this script */
+  const FCONFIG = { vault: CONFIG.vault, node: CONFIG.node, token: '0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168', chainId: 4663, rpc: 'https://rpc.mainnet.chain.robinhood.com', explorer: 'https://robinhoodchain.blockscout.com', confirmations: 3 };
+  const $ = id => root.getElementById(id);
+  const CHAIN_HEX = '0x' + FCONFIG.chainId.toString(16);
+  const SEL = { balanceOf: '70a08231', allowance: 'dd62ed3e', approve: '095ea7b3', deposit: '6503126e' };
+  const word = h => h.replace(/^0x/, '').toLowerCase().padStart(64, '0');
+  const b20 = a => a.replace(/^0x/, '').toLowerCase().padEnd(64, '0');
+  const uint = n => BigInt(n).toString(16).padStart(64, '0');
+  const short = a => a.slice(0, 6) + '…' + a.slice(-4);
+  const fmt6 = v => { const s = v.toString().padStart(7, '0'); const w = s.slice(0, -6), f = s.slice(-6).replace(/0+$/, ''); return Number(w).toLocaleString('en-US') + (f ? '.' + f : ''); };
+  const parseAmt = s => { const m = /^(\d{1,9})(?:\.(\d{0,6}))?$/.exec(String(s).trim()); if (!m) return null; return BigInt(m[1]) * 1000000n + BigInt((m[2] || '').padEnd(6, '0')); };
+  const eth = window.ethereum;
+  const S = { wallet: '', chainOk: false, bal: null, allow: null, busy: false, conf: null };
+
+  $('kvToken').textContent = FCONFIG.token;
+  if (FCONFIG.vault) { $('kvVault').textContent = FCONFIG.vault; } else { $('closed').hidden = false; $('cpVault').hidden = true; }
+
+  const acct = $('acct'), amt = $('amt'), go = $('go');
+  const account = () => { const v = acct.value.trim(); return /^0x[0-9a-fA-F]{40}$/.test(v) ? v.toLowerCase() : null; };
+  const amount = () => { const v = parseAmt(amt.value); return v && v > 0n ? v : null; };
+
+  const call = (method, params = []) => eth.request({ method, params });
+  const read = async (data) => BigInt(await call('eth_call', [{ to: FCONFIG.token, data: '0x' + data }, 'latest']));
+  const refresh = async () => {
+    if (!S.wallet || !S.chainOk) { S.bal = S.allow = null; return render(); }
+    try {
+      S.bal = await read(SEL.balanceOf + word(S.wallet));
+      S.allow = FCONFIG.vault ? await read(SEL.allowance + word(S.wallet) + word(FCONFIG.vault)) : 0n;
+    } catch (e) { S.bal = S.allow = null; }
+    render();
+  };
+
+  const say = (cls, html, id) => {
+    let li = id && root.getElementById(id);
+    if (!li) { li = document.createElement('li'); if (id) li.id = id; $('log').prepend(li); }
+    li.className = cls; li.innerHTML = `<i aria-hidden="true"></i><span>${html}</span>`;
+    return li;
+  };
+  const txLink = h => `<a href="${FCONFIG.explorer}/tx/${h}" target="_blank" rel="noopener">${short(h)} ↗</a>`;
+  const waitTx = async (hash) => {
+    for (;;) {
+      const r = await call('eth_getTransactionReceipt', [hash]);
+      if (r) return r;
+      await new Promise(res => setTimeout(res, 1500));
+    }
+  };
+
+  function render() {
+    const a = account(), n = amount();
+    acct.classList.toggle('bad', !!acct.value.trim() && !a);
+    $('acctErr').textContent = acct.value.trim() && !a ? 'An account ID is 0x followed by 40 hex characters. Run: npx qliphoth account' : '';
+    amt.classList.toggle('bad', !!amt.value.trim() && !n);
+    $('amtErr').textContent = amt.value.trim() && !n ? 'Enter an amount in USDG, up to 6 decimals.' : '';
+    $('amtHint').textContent = n ? `≈ ${Math.floor(Number(n) / 400).toLocaleString('en-US')} s of sandbox` : 'USDG';
+    root.querySelectorAll('.quick button').forEach(b => b.setAttribute('aria-pressed', String(amt.value.trim() === b.dataset.v)));
+    $('wDot').classList.toggle('on', !!S.wallet && S.chainOk);
+    $('wWho').textContent = !eth ? 'No browser wallet found' : !S.wallet ? 'No wallet connected' : `${short(S.wallet)}${S.chainOk ? '' : ' · wrong network'}`;
+    $('wBal').textContent = S.bal !== null ? `${fmt6(S.bal)} USDG` : '';
+    $('st1').classList.toggle('done', !!a);
+    const needApprove = S.allow !== null && n && S.allow < n;
+    $('stepTag').textContent = needApprove || S.allow === null ? 'Step 1 of 2 · approve' : 'Step 2 of 2 · deposit';
+    let label = '', ok = false, act = null;
+    if (!FCONFIG.vault) label = 'Vault opens at launch';
+    else if (!eth) label = 'Install a browser wallet to deposit';
+    else if (S.busy) label = S.busy;
+    else if (!S.wallet) { label = 'Connect wallet'; ok = true; act = connect; }
+    else if (!S.chainOk) { label = 'Switch to Robinhood Chain'; ok = true; act = switchChain; }
+    else if (!a) label = 'Enter your account ID';
+    else if (!n) label = 'Enter an amount';
+    else if (S.bal !== null && S.bal < n) label = `Not enough USDG (${fmt6(S.bal)})`;
+    else if (needApprove) { label = `Approve ${fmt6(n)} USDG`; ok = true; act = approve; }
+    else if (S.allow !== null) { label = `Deposit ${fmt6(n)} USDG`; ok = true; act = deposit; }
+    else label = 'Reading your balance…';
+    go.disabled = !ok; go.innerHTML = label + (ok ? ' <span class="ar" aria-hidden="true">→</span>' : '');
+    go.onclick = ok ? () => act().catch(fail) : null;
+  }
+
+  const fail = e => {
+    S.busy = false;
+    const msg = e && (e.code === 4001 || /reject|denied/i.test(e.message || '')) ? 'You declined in the wallet. Nothing was sent.' : (e && e.message ? e.message : 'The wallet returned an error.');
+    say('bad', msg.replace(/</g, '&lt;'));
+    render();
+  };
+  async function connect() {
+    S.busy = 'Waiting for the wallet…'; render();
+    const [w] = await call('eth_requestAccounts');
+    S.wallet = (w || '').toLowerCase();
+    S.chainOk = (await call('eth_chainId')).toLowerCase() === CHAIN_HEX;
+    S.busy = false; await refresh();
+  }
+  async function switchChain() {
+    S.busy = 'Switching network…'; render();
+    try { await call('wallet_switchEthereumChain', [{ chainId: CHAIN_HEX }]); }
+    catch (e) {
+      if (e.code !== 4902) throw e;
+      await call('wallet_addEthereumChain', [{ chainId: CHAIN_HEX, chainName: 'Robinhood Chain', nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: [FCONFIG.rpc], blockExplorerUrls: [FCONFIG.explorer] }]);
+    }
+    S.chainOk = (await call('eth_chainId')).toLowerCase() === CHAIN_HEX;
+    S.busy = false; await refresh();
+  }
+  async function approve() {
+    const n = amount();
+    S.busy = 'Confirm the approval in your wallet…'; render();
+    const hash = await call('eth_sendTransaction', [{ from: S.wallet, to: FCONFIG.token, data: '0x' + SEL.approve + word(FCONFIG.vault) + uint(n) }]);
+    S.busy = 'Approving…'; render();
+    const li = say('wait', `Approving ${fmt6(n)} USDG · ${txLink(hash)}`);
+    const r = await waitTx(hash);
+    if (r.status !== '0x1') throw new Error('The approval failed on chain.');
+    li.className = 'ok'; li.querySelector('span').innerHTML = `Approved ${fmt6(n)} USDG · ${txLink(hash)}`;
+    S.busy = false; await refresh();
+  }
+  async function deposit() {
+    const n = amount(), a = account();
+    S.busy = 'Confirm the deposit in your wallet…'; render();
+    const hash = await call('eth_sendTransaction', [{ from: S.wallet, to: FCONFIG.vault, data: '0x' + SEL.deposit + b20(a) + uint(n) }]);
+    S.busy = 'Depositing…'; render();
+    $('st2').classList.add('on');
+    const li = say('wait', `Depositing ${fmt6(n)} USDG for ${short(a)} · ${txLink(hash)}`, 'dep-' + hash);
+    const r = await waitTx(hash);
+    if (r.status !== '0x1') throw new Error('The deposit failed on chain. Your USDG was not moved.');
+    $('st2').classList.add('done');
+    S.busy = false; await refresh();
+    const block = Number(r.blockNumber);
+    const cid = 'conf-' + hash;
+    for (;;) {
+      const head = Number(await call('eth_blockNumber'));
+      const c = head - block + 1;
+      if (c >= FCONFIG.confirmations) break;
+      say('wait', `In block ${block} · ${c} of ${FCONFIG.confirmations} confirmations · ${txLink(hash)}`, cid);
+      await new Promise(res => setTimeout(res, 2000));
+    }
+    say('ok', `Deposited ${fmt6(n)} USDG for ${short(a)} · confirmed · ${txLink(hash)}`, cid);
+    li.remove();
+    $('st3').classList.add('on');
+    if (!FCONFIG.node) { say('ok', 'The node credits it on its next scan. Check with <code>qliphoth account --cloud</code>.'); $('st3').classList.add('done'); return; }
+    const cl = say('wait', 'Waiting for the node to credit it…');
+    for (let i = 0; i < 90; i++) {
+      try {
+        const j = await (await fetch(`${FCONFIG.node.replace(/\/$/, '')}/v1/accounts/${a}/deposits`)).json();
+        if ((j.deposits || []).some(d => d.tx === hash.toLowerCase())) { cl.className = 'ok'; cl.querySelector('span').textContent = 'Credited to your Qliphoth balance.'; $('st3').classList.add('done'); return; }
+      } catch (e) { /* retry */ }
+      await new Promise(res => setTimeout(res, 4000));
+    }
+    cl.className = ''; cl.querySelector('span').innerHTML = 'Not credited yet. Check later with <code>qliphoth account --cloud</code>.';
+  }
+
+  acct.addEventListener('input', render);
+  amt.addEventListener('input', render);
+  root.querySelectorAll('.quick button').forEach(b => b.addEventListener('click', () => { amt.value = b.dataset.v; render(); }));
+  const copy = async (text, el) => { try { await navigator.clipboard.writeText(text); el.classList.add('ok'); const t = el.innerHTML; el.textContent = 'Copied ✓'; setTimeout(() => { el.innerHTML = t; el.classList.remove('ok'); }, 1500); } catch { /* ignore */ } };
+  root.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy, b)));
+  root.querySelectorAll('[data-copy-from]').forEach(b => b.addEventListener('click', () => copy($(b.dataset.copyFrom).textContent, b)));
+  if (eth && eth.on) {
+    eth.on('accountsChanged', ws => { S.wallet = (ws[0] || '').toLowerCase(); refresh(); });
+    eth.on('chainChanged', c => { S.chainOk = String(c).toLowerCase() === CHAIN_HEX; refresh(); });
+  }
+  if (eth) eth.request({ method: 'eth_accounts' }).then(async ws => { if (ws && ws[0]) { S.wallet = ws[0].toLowerCase(); S.chainOk = (await call('eth_chainId')).toLowerCase() === CHAIN_HEX; } refresh(); }).catch(render);
+  render();
+  return { setAccount: a => { if (a) { acct.value = a; render(); } } };
+};
+
+  let viewOn = null;
+  const VIEWS = {
+    docs: { host: $('vDocs'), tpl: 'tplDocs', init: initDocs, title: 'Docs · Qliphoth' },
+    fund: { host: $('vFund'), tpl: 'tplFund', init: initFund, title: 'Fund your account · Qliphoth' },
+    scan: { host: $('vScan'), tpl: 'tplScan', init: initScan, title: 'Qliphoth Scan' },
+  };
+  const homeTitle = document.title;
+  const openView = (name, sub, params) => {
+    const v = VIEWS[name];
+    if (!v.api) { const root = v.host.attachShadow({ mode: 'open' }); root.appendChild($(v.tpl).content.cloneNode(true)); v.api = v.init(root, v.host); }
+    const fresh = viewOn !== v;
+    if (viewOn && fresh) { viewOn.host.classList.remove('on'); viewOn.host.hidden = true; }
+    closeMenu(); SS.on = false;
+    document.documentElement.classList.add('view-on');
+    v.host.hidden = false; void v.host.offsetWidth; v.host.classList.add('on');
+    document.title = v.title; viewOn = v;
+    if (name === 'docs' && (sub || fresh)) v.api.go(sub || '');
+    else if (fresh) v.host.scrollTop = 0;
+    if (name === 'fund' && params.get('account')) v.api.setAccount(params.get('account'));
+    if (name === 'scan' && sub) v.api.go(sub);
+    if (fresh) v.host.focus({ preventScroll: true });
+  };
+  const closeView = () => {
+    if (!viewOn) return;
+    const h = viewOn.host; viewOn = null;
+    h.classList.remove('on'); document.documentElement.classList.remove('view-on'); document.title = homeTitle;
+    setTimeout(() => { if (!h.classList.contains('on')) h.hidden = true; }, reduce ? 0 : 450);
+  };
+  const route = () => {
+    let m = /^#\/(docs|fund|scan)(?:\/([\w-]+))?(?:\?(.*))?$/.exec(location.hash);
+    // path routes, as printed by the CLI and the node: /scan#<session>, /fund?account=<id>, /docs, /docs/<section>
+    const pm = !m && /^\/(docs|fund|scan)(?:\/([\w-]+))?\/?$/.exec(location.pathname);
+    if (pm) {
+      const h = decodeURIComponent(location.hash.slice(1));
+      if (h && document.getElementById(h)) history.replaceState(null, '', '/' + location.hash);   // a home anchor: leave the page
+      else m = [null, pm[1], pm[2] || (h && (pm[1] !== 'scan' || /^0x[0-9a-fA-F]{64}$/.test(h)) ? h : undefined), location.search.slice(1)];
+    }
+    if (m) return openView(m[1], m[2], new URLSearchParams(m[3] || ''));
+    const was = !!viewOn; closeView();
+    const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (was && el) goTo(el);
+  };
+  addEventListener('hashchange', route);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && viewOn) { history.pushState(null, '', '/'); closeView(); } });
+  route();
+
+  /* intro: the ring draws, then the page opens through it */
+  const startHero = () => {
+    document.querySelectorAll('.hero [data-r]').forEach(el => el.classList.add('in')); $('qtHero').classList.add('on'); watchReveal(); scrollFx();
+    setTimeout(() => { [w1, w2].forEach(el => { el.style.transition = 'none'; }); scrollFx(); }, 1700);
+  };
+  const intro = $('intro');
+  let seen = false; try { seen = sessionStorage.getItem('qliphoth-intro') === '1'; sessionStorage.setItem('qliphoth-intro', '1'); } catch (e) {}
+  if (reduce || seen || location.hash.length > 1) { intro.remove(); startHero(); }
+  else {
+    document.documentElement.classList.add('intro-on');
+    setTimeout(() => { intro.classList.add('go'); document.documentElement.classList.remove('intro-on'); setTimeout(startHero, 250); }, 1500);
+    setTimeout(() => intro.remove(), 3200);
+  }
+  if (reduce) { scrollFx(); items.forEach(i => i.draw(3)); } else requestAnimationFrame(loop);
+  window.__qok = true;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<style>
+__SUBSHADOW__
+.fgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,100px);margin-top:clamp(44px,7vh,80px);align-items:start}
+.coin{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 1px rgba(220,228,238,.22),0 20px 50px -10px rgba(0,0,0,.9),0 0 60px -10px rgba(200,212,226,.25)}
+.steps{list-style:none;margin-top:34px;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:48px 1fr;gap:6px;padding:22px 0;border-bottom:1px solid var(--line);color:var(--mut);transition:color .4s}
+.steps li::before{content:attr(data-n);font:italic 300 30px/1 var(--serif);color:var(--dim);transition:color .4s}
+.steps li b{color:var(--ink);font-weight:500}
+.steps li.on{color:var(--ink)}
+.steps li.on::before{color:var(--ink)}
+.steps li.done::before{content:"✓";font:400 18px/1.6 var(--sans);color:#cfe7d6}
+.steps code{white-space:nowrap}
+.steps code,.small code{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.86em}
+.chip{display:inline-flex;align-items:center;gap:10px;min-height:38px;padding:0 6px 0 14px;margin-top:10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);font:400 13px var(--mono);color:#cfd6de;cursor:pointer;transition:border-color .3s,background .3s}
+.chip:hover{border-color:var(--line2);background:rgba(255,255,255,.04)}
+.chip b{font:500 11px var(--sans);color:var(--mut);border-left:1px solid var(--line);padding:0 10px;line-height:26px}
+.plaque{position:relative;border:1px solid var(--line2);border-radius:22px;background:linear-gradient(180deg,#0f141b,#090c11);padding:clamp(22px,3vw,34px);box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.plaque::before{content:"";position:absolute;left:14px;right:14px;top:0;height:12px;opacity:.4;background:repeat-x left center/24px 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M0 6c3-6 9-6 12 0s9 6 12 0M0 6c3 6 9 6 12 0s9-6 12 0' fill='none' stroke='%23c9d1da' stroke-width='1'/%3E%3C/svg%3E")}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 12px;margin:8px 0 22px}
+.ph h2{font:300 34px/1 var(--serif)}
+.ph span{font:500 12px/1 var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.fld{display:block;margin-top:20px}
+.fld .lr{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mut);margin-bottom:8px}
+.fld .lr span:last-child{color:var(--dim)}
+.err{min-height:20px;margin-top:6px;font-size:13px;color:#e3a3a3}
+.amt{position:relative}
+.amt .txt{padding-right:80px;font-size:20px}
+.amt .u{position:absolute;right:16px;top:50%;transform:translateY(-50%);font:500 13px var(--mono);color:var(--dim)}
+.quick{display:flex;gap:8px;margin-top:10px}
+.quick button{flex:1;min-height:36px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);font:400 13px var(--mono);color:var(--mut);cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.quick button:hover,.quick button[aria-pressed="true"]{border-color:rgba(233,237,242,.6);color:var(--ink);background:rgba(255,255,255,.05)}
+.wal{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.015);font-size:14px}
+.wal .dot{width:8px;height:8px;border-radius:50%;background:#59626d;box-shadow:0 0 0 3px rgba(89,98,109,.25);flex:none}
+.wal .dot.on{background:#cfe7d6;box-shadow:0 0 0 3px rgba(207,231,214,.18),0 0 12px rgba(207,231,214,.5)}
+.wal .who{display:flex;align-items:center;gap:10px;color:var(--mut);min-width:0}
+.wal .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wal .bal{font:400 13px var(--mono);color:var(--ink);white-space:nowrap}
+.go{width:100%;margin-top:18px;min-height:54px;font-size:16px}
+.sub{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--dim)}
+.log{list-style:none;margin-top:20px}
+.log li{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mut);animation:logIn .5s var(--ease) both}
+.log li i{width:10px;height:10px;border-radius:50%;border:1.5px solid #8f98a3}
+.log li.wait i{border-top-color:transparent;animation:spin .9s linear infinite}
+.log li.ok i{background:#cfe7d6;border-color:#cfe7d6}
+.log li.bad i{background:#e3a3a3;border-color:#e3a3a3}
+.log li a{font:400 12px var(--mono);color:var(--ink);border-bottom:1px solid var(--line2)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes logIn{from{opacity:0;transform:translateY(6px)}}
+.kv{margin-top:30px;border-top:1px solid var(--line)}
+.kv div{display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv span{color:var(--mut)}
+.kv code{font:400 13px var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.closed{margin-top:18px;border:1px dashed var(--line2);border-radius:14px;padding:16px 18px;font-size:14px;color:var(--mut)}
+.closed b{color:var(--ink);font-weight:500}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr}.kv div{grid-template-columns:90px 1fr auto}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="knot" viewBox="0 0 24 12"><path d="M2 6c3-6 7-6 10 0s7 6 10 0M2 6c3 6 7 6 10 0s7-6 10 0" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol></svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="__SM__" alt="" width="36" height="36"><span>Qliphoth</span></a>
+    <nav class="hnav" aria-label="Main"><a href="#top">Home</a><a href="#/docs" class="keep">Docs</a><a href="#/fund" aria-current="page" class="keep">Fund</a><a href="#start">Start a session</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="fgrid">
+    <div style="padding-top:clamp(44px,8vh,90px)">
+      <img class="coin" src="__SM__" alt="" width="84" height="84">
+      <span class="label" style="margin-top:30px"><svg style="color:#c9d1da"><use href="#knot"/></svg>Fund</span>
+      <h1 class="h1">Fund your <em class="silver">account</em></h1>
+      <p class="lead">Your Qliphoth account is the key on your machine. Pay into it from any wallet on Robinhood Chain; the node credits it once the deposit is confirmed.</p>
+      <ol class="steps" id="steps">
+        <li data-n="1" id="st1"><span>Get your account ID with <code>qliphoth account</code>, or let the CLI open this page with it filled in.<br><button class="chip" type="button" data-copy="npx qliphoth account">npx qliphoth account <b>Copy</b></button></span></li>
+        <li data-n="2" id="st2"><span>Deposit here. Your wallet asks twice: <b>approve</b> the amount, then <b>deposit</b> it.</span></li>
+        <li data-n="3" id="st3"><span>After <b>3 confirmations</b>, check it with <code>qliphoth account --cloud</code>. Sessions draw from it by the second.</span></li>
+      </ol>
+      <p class="small" style="margin-top:22px">Deposits pay for compute on the node and cannot be withdrawn back to your wallet. Unused session budget returns to your balance. USDG is not an investment here.</p>
+    </div>
+
+    <section class="plaque" id="deposit" aria-labelledby="depH" style="margin-top:clamp(44px,8vh,90px)">
+      <div class="ph"><h2 id="depH">Deposit</h2><span id="netTag">Robinhood Chain · 4663</span></div>
+      <div id="closed" class="closed" hidden><b>The vault opens at launch.</b> Deposits are switched off on this page until the vault address is published, so nothing can be sent to the wrong place. Your free trial works without funding.</div>
+
+      <label class="fld" for="acct"><span class="lr"><span>Account ID</span><span>0x + 40 hex</span></span></label>
+      <input class="txt" id="acct" type="text" spellcheck="false" autocomplete="off" placeholder="0x…" aria-describedby="acctErr">
+      <p class="err" id="acctErr" aria-live="polite"></p>
+
+      <label class="fld" for="amt" style="margin-top:6px"><span class="lr"><span>Amount</span><span id="amtHint">≈ 0 s of sandbox</span></span></label>
+      <div class="amt"><input class="txt" id="amt" type="text" inputmode="decimal" autocomplete="off" value="5" aria-describedby="amtErr"><span class="u">USDG</span></div>
+      <div class="quick" role="group" aria-label="Quick amounts"><button type="button" data-v="1">1</button><button type="button" data-v="5">5</button><button type="button" data-v="20">20</button><button type="button" data-v="100">100</button></div>
+      <p class="err" id="amtErr" aria-live="polite"></p>
+
+      <div class="wal" aria-live="polite"><span class="who"><i class="dot" id="wDot"></i><span id="wWho">No wallet connected</span></span><span class="bal" id="wBal"></span></div>
+      <button class="btn sv go" type="button" id="go" disabled>Checking…</button>
+      <div class="sub"><span id="stepTag">Step 1 of 2 · approve</span><span id="gasTag">Gas is paid in ETH on Robinhood Chain</span></div>
+      <ul class="log" id="log" aria-live="polite"></ul>
+
+      <div class="kv">
+        <div><span>Network</span><code>Robinhood Chain · chain ID 4663</code><span></span></div>
+        <div><span>Token</span><code id="kvToken"></code><button class="copy" type="button" data-copy-from="kvToken">Copy</button></div>
+        <div><span>Vault</span><code id="kvVault">Published at launch</code><button class="copy" type="button" data-copy-from="kvVault" id="cpVault">Copy</button></div>
+        <div><span>Method</span><code>deposit(bytes20 account, uint256 amount)</code><span></span></div>
+        <div><span>Decimals</span><code>6 · 1 USDG = 1000000</code><span></span></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><span>© 2026 Qliphoth · MIT licensed engine</span><nav><a href="#top">Home</a><a href="#/docs/funding">Funding docs</a><a href="#/docs">Docs</a></nav><span>USDG pays for compute only. Not an investment product.</span></div>
+</footer>
+

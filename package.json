@@ -1,0 +1,47 @@
+{
+  "name": "qliphoth",
+  "version": "0.1.5",
+  "description": "Per-second compute for agents: run any command locally or in a Qliphoth Cloud sandbox, pay for the seconds it ran, get a signed receipt.",
+  "homepage": "https://qliphoth.cloud",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qliphothcloud/qliphoth.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qliphothcloud/qliphoth/issues"
+  },
+  "type": "module",
+  "bin": {
+    "qliphoth": "bin/qliphoth.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  },
+  "keywords": [
+    "agents",
+    "compute",
+    "sandbox",
+    "metering",
+    "receipts",
+    "ed25519",
+    "usdg",
+    "robinhood-chain",
+    "cli",
+    "mcp",
+    "mcp-server"
+  ],
+  "author": "Qliphoth",
+  "license": "MIT"
+}
