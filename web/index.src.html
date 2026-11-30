@@ -150,6 +150,28 @@ html.intro-on body{overflow:hidden}
 .menu a{font:300 clamp(40px,11vw,64px)/1.15 var(--serif);opacity:0;transform:translateY(24px);transition:opacity .6s,transform .8s var(--ease)}
 .menu-open .menu a{opacity:1;transform:none;transition-delay:calc(var(--i) * 60ms + .25s)}
 .menu .chip{margin-top:36px;align-self:flex-start}
+.soc{display:flex;align-items:center;gap:6px}
+.soc a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);color:var(--mut);background:rgba(255,255,255,.015);transition:color .35s,border-color .35s,background .35s,transform .5s var(--ease)}
+.soc a:hover{color:var(--ink);border-color:rgba(233,237,242,.45);background:rgba(255,255,255,.05);transform:translateY(-2px)}
+.soc a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.soc svg{width:15px;height:15px;fill:currentColor}
+.soc a[title="npm"] svg{width:14px;height:14px}
+.msoc{margin-top:22px;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .8s var(--ease)}
+.menu-open .msoc{opacity:1;transform:none;transition-delay:.85s}
+.msoc a{width:44px;height:44px}.msoc svg{width:18px;height:18px}
+.fsoc{margin-top:20px}
+/* chapters: one base colour; each section carries its own ambient light and a shell seam on its top edge */
+.sec{isolation:isolate}
+.amb{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.6s var(--ease);background:radial-gradient(60% 46% at 50% 0%,rgba(150,166,186,.075) 0%,rgba(150,166,186,0) 70%),radial-gradient(40% 40% at 85% 60%,rgba(120,136,156,.035) 0%,transparent 70%)}
+.sec.act .amb{opacity:1}
+.seam{position:absolute;left:50%;top:0;width:min(1180px,calc(100% - 2 * var(--pad)));transform:translate(-50%,-50%);display:flex;align-items:center;gap:16px;pointer-events:none;z-index:4}
+.seam i{flex:1;height:1px;transform:scaleX(0);transition:transform 1.8s var(--ease2)}
+.seam i:first-child{background:linear-gradient(90deg,transparent,rgba(220,228,238,.24));transform-origin:right}
+.seam i:last-child{background:linear-gradient(90deg,rgba(220,228,238,.24),transparent);transform-origin:left}
+.seam b{width:9px;height:9px;flex:none;border-radius:50%;border:1px solid rgba(220,228,238,.5);box-shadow:0 0 0 5px var(--bg),0 0 14px rgba(230,236,242,.22);opacity:0;transform:scale(.4);transition:opacity .9s var(--ease) .5s,transform 1.2s var(--ease) .5s}
+.sec.seen .seam i{transform:scaleX(1)}.sec.seen .seam b{opacity:1;transform:none}
+.label .ix{font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--dim);margin-right:2px}
+@media (prefers-reduced-motion:reduce){.seam i,.seam b,.amb{transition:none}}
 
 /* side rail */
 .rail{position:fixed;right:28px;top:50%;height:46vh;transform:translateY(-50%);z-index:50;width:14px}
@@ -196,7 +218,7 @@ html.intro-on body{overflow:hidden}
 .band{display:block;width:100%;height:12px;opacity:.55}
 
 /* meter */
-.meter{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.meter{background:transparent}
 .mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,110px);align-items:center}
 .term{margin-top:40px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01));padding:18px 20px;height:186px;overflow:hidden;
   font:400 13px/1.75 var(--mono);color:#aab3bd;display:flex;flex-direction:column;justify-content:flex-end;-webkit-mask:linear-gradient(180deg,transparent,#000 40%);mask:linear-gradient(180deg,transparent,#000 40%)}
@@ -226,7 +248,7 @@ html.intro-on body{overflow:hidden}
 @keyframes flash{0%{color:#fff;text-shadow:0 0 22px rgba(255,255,255,.8)}}
 
 /* principles */
-.principles{background:var(--bg2)}
+.principles{background:transparent}
 .center{text-align:center;display:flex;flex-direction:column;align-items:center}
 .center .lead{margin:28px auto 0}
 .pcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(64px,9vh,110px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -240,7 +262,7 @@ html.intro-on body{overflow:hidden}
 .pcol p{color:var(--mut);font-size:16px;max-width:24em;margin:0 auto}
 
 /* how: trunk */
-.how{background:var(--bg)}
+.how{background:transparent}
 .how-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6vw;align-items:end}
 .trunk{position:relative;margin-top:clamp(80px,12vh,140px)}
 .trunk .tl{position:absolute;left:50%;top:0;height:100%;width:60px;transform:translateX(-50%);overflow:visible}
@@ -292,7 +314,7 @@ canvas.roots.gl{-webkit-mask-image:none;mask-image:none}
 .hcap .btns{justify-content:center;margin-top:22px}
 
 /* spec */
-.spec{background:var(--bg2)}
+.spec{background:transparent}
 .sgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,7vw,120px)}
 .sgrid .stick{position:sticky;top:104px;align-self:start}
 .slist div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .6s var(--ease)}
@@ -303,7 +325,7 @@ canvas.roots.gl{-webkit-mask-image:none;mask-image:none}
 .slist dd small{display:block;font:400 13px/1.4 var(--sans);color:var(--dim);margin-top:8px;letter-spacing:0}
 
 /* start / verify / fund */
-.start{background:var(--bg)}
+.start{background:transparent}
 .strip{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.015),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .strip-in{display:flex;width:max-content;animation:strip 48s linear infinite}
 .strip-in span{display:inline-flex;align-items:center;gap:34px;padding:22px 0 22px 34px;font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
@@ -382,7 +404,7 @@ textarea.txt{min-height:270px;resize:vertical;font-size:13px;line-height:1.6}
 .est div{padding:20px 16px 0 0}
 .est b{display:block;font:200 clamp(26px,2.3vw,36px)/1.05 var(--sans);letter-spacing:-.03em}
 .est span{font-size:12px;color:var(--mut)}
-.verify{background:var(--bg2)}
+.verify{background:transparent}
 .seal{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-top:44px;padding:28px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.015);transition:border-color .6s,background .6s}
 .stamp{position:relative;width:128px;height:128px;opacity:.35;filter:grayscale(1);transition:opacity .6s,filter .6s}
 .stamp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -400,7 +422,7 @@ textarea.txt{min-height:270px;resize:vertical;font-size:13px;line-height:1.6}
 .seal dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin-top:14px;font-size:13px}
 .seal dt{color:var(--dim)}.seal dd{font-family:var(--mono);color:#d5dbe2;overflow-wrap:anywhere}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.fund{background:var(--bg)}
+.fund{background:transparent}
 .steps{list-style:none;margin-top:44px;border-top:1px solid var(--line)}
 .steps li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--line);color:var(--mut)}
 .steps li::before{content:attr(data-n);font:300 italic 46px/1 var(--serif);color:var(--ink)}
@@ -512,7 +534,10 @@ textarea.txt{min-height:270px;resize:vertical;font-size:13px;line-height:1.6}
 @keyframes slither{to{stroke-dashoffset:-50}}
 
 /* narrow */
-@media (max-width:1360px){.hdr .acts .chip{display:none}}
+@media (max-width:1699px){.hdr .acts .chip{display:none}}
+.hdr .chip,.menu .chip{white-space:nowrap}
+@media (max-width:700px){main .chip,.sec .chip{white-space:normal;max-width:100%;text-align:left}}
+@media (max-width:1439px){.hdr .acts .hsoc{display:none}}
 @media (max-width:1180px){.rail{display:none}
   .nav,.hdr .acts .chip{display:none}
   .burger{display:block}
@@ -621,6 +646,7 @@ textarea.txt{min-height:270px;resize:vertical;font-size:13px;line-height:1.6}
       <a href="#principles">Principles</a><a href="#how">How it works</a><a href="#stack">Stack</a><a href="#spec">Ten shells</a><a href="#verify">Verify</a><a href="#fund">Fund</a><a href="#/scan">Scan</a><a href="#/docs">Docs</a>
     </nav>
     <div class="acts">
+      <div class="soc hsoc"><a href="https://github.com/qliphothcloud/qliphoth" target="_blank" rel="noopener" aria-label="Qliphoth on GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a href="https://www.npmjs.com/package/qliphoth" target="_blank" rel="noopener" aria-label="qliphoth on npm" title="npm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></svg></a><a href="https://x.com/qliphothcloud" target="_blank" rel="noopener" aria-label="Qliphoth on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
       <button class="chip" type="button" data-copy="npx qliphoth">npx qliphoth <b>Copy</b></button>
       <a class="btn sv sm" href="#start">Start a session</a>
       <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
@@ -630,6 +656,7 @@ textarea.txt{min-height:270px;resize:vertical;font-size:13px;line-height:1.6}
 <nav class="menu" id="menu" aria-label="Menu">
   <a href="#meter" style="--i:0">Live meter</a><a href="#principles" style="--i:1">Principles</a><a href="#how" style="--i:2">How it works</a><a href="#stack" style="--i:3">Stack</a><a href="#spec" style="--i:4">Ten shells</a><a href="#start" style="--i:5">Start a session</a><a href="#verify" style="--i:6">Verify</a><a href="#fund" style="--i:7">Fund</a><a href="#/docs" style="--i:8">Docs</a><a href="#live" style="--i:9">Live</a><a href="#agents" style="--i:10">Agents (MCP)</a><a href="#/scan" style="--i:11">Scan</a>
   <button class="chip" type="button" data-copy="npx qliphoth">npx qliphoth <b>Copy</b></button>
+  <div class="soc msoc"><a href="https://github.com/qliphothcloud/qliphoth" target="_blank" rel="noopener" aria-label="Qliphoth on GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a href="https://www.npmjs.com/package/qliphoth" target="_blank" rel="noopener" aria-label="qliphoth on npm" title="npm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></svg></a><a href="https://x.com/qliphothcloud" target="_blank" rel="noopener" aria-label="Qliphoth on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
 </nav>
 
 <div class="rail" id="rail" aria-label="Sections">
@@ -1021,7 +1048,7 @@ vault.deposit(account, amount)
       <svg class="band" aria-hidden="true"><rect width="100%" height="12" fill="url(#kp)"/></svg>
       <div class="fgrid">
         <div class="fbrand"><a class="brand" href="#top"><img src="__SM__" alt="" width="40" height="40"><span>Qliphoth</span></a>
-          <p>Qliphoth, the shells: sealed compute for AI agents, billed by the second. Every second leaves a ring.</p></div>
+          <p>Qliphoth, the shells: sealed compute for AI agents, billed by the second. Every second leaves a ring.</p><div class="soc fsoc"><a href="https://github.com/qliphothcloud/qliphoth" target="_blank" rel="noopener" aria-label="Qliphoth on GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a href="https://www.npmjs.com/package/qliphoth" target="_blank" rel="noopener" aria-label="qliphoth on npm" title="npm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></svg></a><a href="https://x.com/qliphothcloud" target="_blank" rel="noopener" aria-label="Qliphoth on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div></div>
         <div><h4>Product</h4><a href="#meter">Live meter</a><a href="#principles">Principles</a><a href="#how">How it works</a><a href="#spec">Specification</a></div>
         <div><h4>Use</h4><a href="#start">Start a session</a><a href="#verify">Verify a receipt</a><a href="#/fund">Fund an account</a><a href="#/docs">Docs</a><a href="#/scan">Scan</a></div>
         <div><h4>Elsewhere</h4><ul><li><a href="https://www.npmjs.com/package/qliphoth" target="_blank" rel="noopener">npm · qliphoth</a></li><li><a href="https://github.com/qliphothcloud/qliphoth" target="_blank" rel="noopener">GitHub · qliphothcloud/qliphoth</a></li><li><a href="https://x.com/qliphothcloud" target="_blank" rel="noopener">X · @qliphothcloud</a></li></ul></div>
@@ -1085,6 +1112,16 @@ vault.deposit(account, amount)
     e.target.classList.add('in'); revealIO.unobserve(e.target);
   }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
   const watchReveal = () => document.querySelectorAll('[data-r], .iris').forEach(el => { if (!el.closest('.hero')) revealIO.observe(el); });
+  {
+    const chapters = [...document.querySelectorAll('main > section.sec, body > section.sec, section.sec')].filter(sec => !sec.classList.contains('hero') && !sec.closest('.view'));
+    let n = 0;
+    chapters.forEach(sec => {
+      sec.insertAdjacentHTML('afterbegin', '<div class="amb" aria-hidden="true"></div>' + (sec.classList.contains('meter') || sec.classList.contains('close') ? '' : '<div class="seam" aria-hidden="true"><i></i><b></b><i></i></div>'));
+      const lab = sec.querySelector('.label'); if (lab && !sec.classList.contains('close')) lab.insertAdjacentHTML('afterbegin', '<span class="ix">' + String(++n).padStart(2, '0') + '</span>');
+    });
+    const ambIO = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('act', e.isIntersecting); if (e.isIntersecting) e.target.classList.add('seen'); }), { rootMargin: '-18% 0px -18% 0px' });
+    chapters.forEach(sec => ambIO.observe(sec));
+  }
 
   /* smooth wheel scrolling (desktop pointers only) */
   const SS = { y: scrollY, t: scrollY, on: false, enabled: !reduce && matchMedia('(pointer:fine)').matches };
