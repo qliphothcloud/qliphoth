@@ -22,7 +22,7 @@ if (vault && !/^0x[0-9a-fA-F]{40}$/.test(vault)) throw new Error("QLIPHOTH_VAULT
 
 let out = readFileSync(join(here, "index.src.html"), "utf8")
   .replace("__VIEW_DOCS__", () => view("docs")).replace("__VIEW_FUND__", () => view("fund")).replace("__VIEW_SCAN__", () => view("scan"));
-const subs = { __TEX__: asset("logo-1024.webp", "image/webp"), __SM__: asset("logo-96.png", "image/png"), __FAV__: asset("favicon-64.png", "image/png"),
+const subs = { __TEX__: asset(link ? "logo-2048.webp" : "logo-1024.webp", "image/webp"), __SM__: asset("logo-96.png", "image/png"), __FAV__: asset("favicon-64.png", "image/png"),
   "'__NODE__'": `'${node || "__NODE__"}'`, "'__VAULT__'": `'${vault || "__VAULT__"}'` };
 for (const [k, v] of Object.entries(subs)) out = out.split(k).join(v);
 writeFileSync(join(here, "index.html"), out);

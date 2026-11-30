@@ -265,7 +265,7 @@ canvas.roots.gl{-webkit-mask-image:none;mask-image:none}
 .anat .lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1;pointer-events:none}
 .anat .chain{stroke:url(#chainG);stroke-width:1.6;filter:drop-shadow(0 0 4px rgba(230,236,242,.35))}
 .anat .bail{fill:none;stroke:#c9d1da;stroke-width:1.6;opacity:.85}
-.anat .ln{fill:none;stroke:rgba(220,228,238,.42);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease) var(--d)}
+.anat .ln{fill:none;stroke:rgba(228,234,240,.55);stroke-width:1;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.95)) drop-shadow(0 0 3px rgba(0,0,0,.6));stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease) var(--d)}
 .anat .dt{fill:#eef1f4;opacity:0;transition:opacity .6s var(--d)}
 .anat .dr{fill:none;stroke:rgba(238,241,244,.6);stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center}
 .anat .tree{position:absolute;left:25.4545%;top:13.6364%;width:49.0909%;aspect-ratio:1;z-index:0}
@@ -1535,7 +1535,11 @@ void main(){
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
         logoTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, logoTex);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, texImg);
-        [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+        // mipmaps (the texture is a power of two) keep the small coins crisp; anisotropy keeps the tilted logo sharp
+        const pot = (n) => (n & (n - 1)) === 0, mip = pot(texImg.naturalWidth || texImg.width) && pot(texImg.naturalHeight || texImg.height);
+        if (mip) gl.generateMipmap(gl.TEXTURE_2D);
+        [[gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+        const af = gl.getExtension("EXT_texture_filter_anisotropic"); if (af && mip) gl.texParameterf(gl.TEXTURE_2D, af.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(af.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
         ['R', 'L', 'C', 'T', 'RIM', 'U'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
         gl.uniform1i(U.U, 0); gl.enable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0);
         if (prog3) { ['R', 'L', 'U', 'Q', 'T'].forEach(k => U3[k] = gl.getUniformLocation(prog3, k)); gl.useProgram(prog3); gl.uniform1i(U3.U, 0); gl.uniform1i(U3.Q, 1); const l3 = gl.getAttribLocation(prog3, 'p'); gl.enableVertexAttribArray(l3); gl.vertexAttribPointer(l3, 2, gl.FLOAT, false, 0, 0); gl.useProgram(prog); }
