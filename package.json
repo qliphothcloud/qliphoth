@@ -1,6 +1,6 @@
 {
   "name": "qliphoth",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Per-second compute for agents: run any command locally or in a Qliphoth Cloud sandbox, pay for the seconds it ran, get a signed receipt.",
   "homepage": "https://qliphoth.cloud",
   "repository": {
