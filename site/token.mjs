@@ -82,7 +82,7 @@ export function createToken({ dataDir, rpc = process.env.RPC_URL || "https://rpc
     routeCache.delete(lc(ca)); const r = await routeOf(ca);
     if (!r) throw bad("That address is not a Pons launch on Robinhood Chain. Check the CA.");
     if (r.kind === "pons" && r.pairToken !== ZERO) throw bad("Only native-ETH Pons launches are supported.");
-    let symbol = "MEAD"; try { symbol = String(await again(() => new ethers.Contract(ca, ERC20, provider).symbol())).replace(/^\$/, "").slice(0, 16); } catch {}
+    let symbol = config().symbol || "QLIPHOTH"; try { symbol = String(await again(() => new ethers.Contract(ca, ERC20, provider).symbol())).replace(/^\$/, "").slice(0, 16); } catch {}
     write("token.json", { ca, symbol, route: r.kind, setBy: lc(wallet), setAt: new Date().toISOString() }); cache = null;
     return { ca, symbol, route: r.kind };
   }
