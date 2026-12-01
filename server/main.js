@@ -85,6 +85,7 @@ const app = createApp({
   maxSessions: Number(env.QLIPHOTH_MAX_SESSIONS || 20), maxPerAccount: Number(env.QLIPHOTH_MAX_PER_ACCOUNT || 3), rateLimit: Number(env.QLIPHOTH_RATE_LIMIT ?? 240),
   idleSeconds: Number(env.QLIPHOTH_IDLE || 300), maxBudget: env.QLIPHOTH_MAX_BUDGET || "10", currency, deposit,
   allowed: env.QLIPHOTH_PRIVATE === "1" ? (a) => readAllow().has(a) : null,
+  internalKey: env.QLIPHOTH_INTERNAL_KEY || "",   // shared with the website for holder credits (loopback only)
   log: (s) => console.log(new Date().toISOString(), s),
 });
 const rec = await app.recover();

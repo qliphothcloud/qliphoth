@@ -23,6 +23,12 @@ chown -R qliphoth:qliphoth "$NODE_DATA" "$APP/site-data"; chmod 700 "$NODE_DATA"
 NODE=$(command -v node)
 "$NODE" -e 'process.exit(require("node:sqlite") ? 0 : 1)' 2>/dev/null || { echo "!! node:sqlite missing: needs Node 22.13+"; exit 1; }
 
+# the key the site uses to credit holder seconds on the node (loopback only); made once, readable by root only,
+# kept outside $APP because $APP is world-readable. systemd reads it before the services drop to the qliphoth user.
+IENV=/etc/qliphoth-internal.env
+[ -s "$IENV" ] || echo "QLIPHOTH_INTERNAL_KEY=$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')" > "$IENV"
+chown root:root "$IENV"; chmod 600 "$IENV"
+
 # the compute node: every session is a bwrap sandbox with no network; the service's cgroup caps memory, CPU and processes
 cat > /etc/systemd/system/qliphoth-node.service <<UNIT
 [Unit]
@@ -55,6 +61,7 @@ Environment=QLIPHOTH_FUND_URL=https://$DOMAIN/fund
 Environment=NODE_NO_WARNINGS=1
 # the USDG vault, written by the site when the owner deploys it from the panel (qliphoth-vault.path restarts the node)
 EnvironmentFile=-$APP/site-data/vault.env
+EnvironmentFile=$IENV
 ExecStart=$NODE $APP/server/main.js
 Restart=on-failure
 RestartSec=3
@@ -86,6 +93,7 @@ User=qliphoth
 Group=qliphoth
 WorkingDirectory=$APP/site
 EnvironmentFile=$ENVF
+EnvironmentFile=$IENV
 ExecStart=$NODE $APP/site/server.mjs
 Restart=always
 RestartSec=5

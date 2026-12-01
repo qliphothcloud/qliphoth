@@ -1,0 +1,85 @@
+<style>
+__SUBSHADOW__
+.grid2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:clamp(36px,6vh,64px);align-items:start}
+.plaque{position:relative;border:1px solid var(--line2);border-radius:22px;background:linear-gradient(180deg,#0f141b,#090c11);padding:clamp(20px,3vw,30px);box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 12px;margin:0 0 16px}
+.ph h2{font:300 30px/1 var(--serif)}
+.ph span{font:500 12px/1 var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{font:500 13px var(--mono);color:var(--mut);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.tabs button[aria-pressed="true"]{color:#0b0e12;background:linear-gradient(180deg,#f3f5f8,#b9c1cb);border-color:transparent}
+textarea.code{width:100%;min-height:260px;resize:vertical;font:400 13.5px/1.65 var(--mono);color:var(--ink);background:#06080b;border:1px solid var(--line);border-radius:14px;padding:16px;tab-size:4}
+textarea.code:focus{outline:none;border-color:var(--line2)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.bar .grow{flex:1}
+.meter{display:flex;align-items:baseline;gap:10px;font:500 13px var(--mono);color:var(--mut)}
+.meter b{font:300 34px/1 var(--serif);color:var(--ink)}
+pre.out{margin-top:16px;min-height:160px;max-height:360px;overflow:auto;font:400 13px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word;background:#06080b;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:#c9d1da}
+pre.out .e{color:#e3a3a3}pre.out .s{color:#7d8794}pre.out .ok{color:#cfe7d6}
+.kv{list-style:none;margin:0;border-top:1px solid var(--line)}
+.kv li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}
+.kv li b{font:500 13px var(--mono);color:var(--ink);text-align:right;word-break:break-all}
+.note{font-size:13px;color:var(--dim);line-height:1.6;margin-top:12px}
+.msg{min-height:20px;margin-top:10px;font-size:13px;color:var(--mut)}
+.msg.bad{color:#e3a3a3}.msg.ok{color:#cfe7d6}
+.rcpt{display:none;margin-top:14px;padding:14px 16px;border:1px solid rgba(207,231,214,.4);border-radius:14px;font-size:14px}
+.rcpt.on{display:block}
+.rcpt a{color:var(--ink)}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+</style>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="__SM__" alt="" width="36" height="36"><span>Qliphoth</span></a>
+    <nav class="hnav" aria-label="Main"><a href="#top">Home</a><a href="#/play" aria-current="page" class="keep">Play</a><a href="#/burns" class="keep">Burns</a><a href="#/scan" class="keep">Scan</a><a href="#/docs" class="keep">Docs</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div style="padding-top:clamp(56px,10vh,110px)">
+    <span class="label">Playground</span>
+    <h1 class="h1" style="margin-top:18px">Run it <em class="silver">here</em></h1>
+    <p class="lead">Type Python or Node and press Run. It runs in the same sealed sandbox the CLI uses: no network, a read-only system, a budget per second. When it ends, the node signs a receipt you can check on Scan.</p>
+  </div>
+
+  <div class="grid2">
+    <section class="plaque">
+      <div class="ph"><h2>Code</h2><span id="pState">ready</span></div>
+      <div class="tabs" role="group" aria-label="Language"><button type="button" data-w="python" aria-pressed="true">python</button><button type="button" data-w="node" aria-pressed="false">node</button></div>
+      <textarea class="code" id="code" spellcheck="false" aria-label="Code to run"></textarea>
+      <div class="bar">
+        <button class="btn sv sm" type="button" id="run">Run in a sandbox</button>
+        <button class="btn gh sm" type="button" id="stop" disabled>Stop</button>
+        <span class="grow"></span>
+        <div class="meter"><b id="secs">0s</b><span id="cost">0.0000 USDG</span></div>
+      </div>
+      <pre class="out" id="out" aria-live="polite"><span class="s">output appears here</span></pre>
+      <div class="rcpt" id="rcpt"></div>
+    </section>
+
+    <div>
+      <section class="plaque">
+        <div class="ph"><h2>Your account</h2><span>this browser</span></div>
+        <ul class="kv">
+          <li><span>Account</span><b id="aId">–</b></li>
+          <li><span>Balance</span><b id="aBal">–</b></li>
+          <li><span>Seconds left</span><b id="aSec">–</b></li>
+        </ul>
+        <p class="note">Your account is a key made in this browser and kept on this device. No sign-up. A new account gets a free trial once (about 50 seconds). Clearing site data makes a new account.</p>
+        <p class="msg" id="aMsg"></p>
+      </section>
+
+      <section class="plaque" style="margin-top:24px">
+        <div class="ph"><h2>Holder seconds</h2><span id="hTag">$QLIPH</span></div>
+        <p class="note" id="hInfo" style="margin-top:0">Loading…</p>
+        <div class="bar"><button class="btn sv sm" type="button" id="hGo">Connect wallet and claim</button></div>
+        <p class="msg" id="hMsg"></p>
+        <p class="note">Your wallet only signs a free message to prove it holds the token. Nothing is sent, nothing is approved, and the site never asks for a seed phrase.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><span>© 2026 Qliphoth · MIT licensed engine</span><nav><a href="#top">Home</a><a href="#/play">Play</a><a href="#/burns">Burns</a><a href="#/scan">Scan</a><a href="#/docs">Docs</a></nav></div>
+</footer>

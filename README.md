@@ -84,6 +84,13 @@ Signed requests carry `x-qliphoth-key` (spki, base64), `x-qliphoth-ts` (ms), `x-
 
 [qliphoth.cloud/scan](https://qliphoth.cloud/scan) lists every session the public node has closed, with live totals. Opening one fetches its receipt and checks the ed25519 signature in your browser (WebCrypto), with a tamper test: edit the seconds or the price and the check fails. Cloud runs on the public node print their Scan link.
 
+## Playground, burn tracker, share cards, holder seconds
+
+- [qliphoth.cloud/play](https://qliphoth.cloud/play) runs Python or Node from the browser in the same sealed sandbox the CLI uses. The browser makes its own ed25519 key (WebCrypto) and signs every request exactly like the CLI, so the account is the key and there is no sign-up.
+- [qliphoth.cloud/burns](https://qliphoth.cloud/burns) lists every transfer of the token to the burn address, read from Robinhood Chain (`site/extras.mjs`): the dev burn, each buyback, the running total and a transaction link.
+- On Scan, a verified receipt can be downloaded as a share card (drawn in the browser) or posted to X.
+- Holder seconds: a wallet holding at least `HOLDER_MIN` tokens signs a free message, the site checks the balance and asks the node to credit `HOLDER_AMOUNT` to the playground account, once per wallet and per account every 24 hours, capped by `HOLDER_DAY_CAP` a day. The site reaches the node on `POST /v1/internal/credit`, which only answers a direct loopback call carrying `QLIPHOTH_INTERNAL_KEY` and refuses anything that came through the reverse proxy.
+
 ## Agents (MCP)
 
 Qliphoth is also an MCP server, so an agent can rent the sandbox itself: run code, pay by the second, get a verified receipt.

@@ -9,12 +9,14 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { ethers } from "ethers";
 import { createToken } from "./token.mjs";
+import { createExtras } from "./extras.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
 const DATA = path.resolve(process.env.DATA || path.join(HERE, "data"));
 fs.mkdirSync(DATA, { recursive: true, mode: 0o700 });
 const token = createToken({ dataDir: DATA });
+const extras = createExtras({ token, dataDir: DATA });
 const PORT = Number(process.env.PORT || 8790), HOST = process.env.HOST || "127.0.0.1";
 // ---------- the USDG vault (deployed from the panel by the owner's wallet) ----------
 const USDG = "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168", VAULT_FILE = path.join(DATA, "vault.json"), VAULT_ENV = path.join(DATA, "vault.env");
@@ -110,7 +112,7 @@ const server = http.createServer(async (req, res) => {
   const k = `${req.method} ${p}`;
   try {
     // pages
-    if (req.method === "GET" && (p === "/" || p === "/index.html" || /^\/(docs|fund|scan)(\/[\w-]+)?\/?$/.test(p))) { res.writeHead(200, { "content-type": TYPES[".html"], "cache-control": "no-cache", ...PAGE }); return res.end(page()); }
+    if (req.method === "GET" && (p === "/" || p === "/index.html" || /^\/(docs|fund|scan|play|burns)(\/[\w-]+)?\/?$/.test(p))) { res.writeHead(200, { "content-type": TYPES[".html"], "cache-control": "no-cache", ...PAGE }); return res.end(page()); }
     if (req.method === "GET" && p === "/owner-" + token.panelKey()) return file(res, path.join(HERE, "panel.html"), { "x-robots-tag": "noindex", "content-security-policy": CSP });
     if (req.method === "GET" && p === "/wallet.js") return file(res, path.join(HERE, "wallet.js"));
     if (req.method === "GET" && p === "/favicon.png") return file(res, path.join(ROOT, "web", "assets", "favicon-64.png"));
@@ -122,6 +124,10 @@ const server = http.createServer(async (req, res) => {
 
     // api
     if (limited(req)) return send(res, 429, { error: "Too many requests. Slow down." });
+    if (k === "GET /api/burns") return send(res, 200, await extras.burns().catch(() => ({ live: false, error: "The chain did not answer. Try again shortly." })));
+    if (k === "GET /api/holder") return send(res, 200, extras.holderConfig());
+    if (k === "POST /api/holder/message") { const b = await body(req), ts = Date.now(); return send(res, 200, { ts, message: extras.holderMessage(String(b.account || "").toLowerCase(), String(b.wallet || "").toLowerCase(), ts) }); }
+    if (k === "POST /api/holder/claim") return send(res, 200, await extras.claim(await body(req)));
     if (k === "GET /api/token") return send(res, 200, await token.publicView().catch(() => ({ live: false })));
     if (k === "POST /api/auth/nonce") return send(res, 200, nonce((await body(req)).wallet));
     if (k === "POST /api/auth/verify") { const b = await body(req), t = verify(b.wallet, b.nonce, b.signature); return send(res, 200, { ok: true }, { "set-cookie": `${COOKIE}=${t}; Path=/; Max-Age=${30 * 86400}; HttpOnly; SameSite=Strict${req.headers["x-forwarded-proto"] === "https" || process.env.SECURE_COOKIE === "1" ? "; Secure" : ""}` }); }

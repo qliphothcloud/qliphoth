@@ -7,7 +7,7 @@
 //   GET  /v1/sessions/:id            status, and the receipt once closed (signed, owner)
 //   GET  /v1/receipts/:id            a closed session's signed receipt (public: receipts are made to be checked)
 import { createServer } from "node:http";
-import { randomBytes, createHash } from "node:crypto";
+import { randomBytes, createHash, timingSafeEqual } from "node:crypto";
 import { signReceipt } from "../src/receipt.js";
 import { toMicro, fromMicro, billedSeconds } from "../src/index.js";
 import { makeVerifier } from "../src/auth.js";
@@ -16,7 +16,7 @@ const MAX_BODY = 64 * 1024;
 const BODY_TIMEOUT_MS = 15_000; // a request body that has not arrived by then is dropped, so slow senders cannot hold connections open
 
 export function createApp({ ledger, runner, key, trial = null, rate = "0.0004", maxSessions = 20, maxPerAccount = 3, idleSeconds = 300,
-  maxBudget = "10", minBudget = "0.0004", currency = "USDG", deposit = null, allowed = null, rateLimit = 240, log = () => {} }) {
+  maxBudget = "10", minBudget = "0.0004", currency = "USDG", deposit = null, allowed = null, rateLimit = 240, internalKey = "", log = () => {} }) {
   // rateLimit: requests per minute per client address (0 turns it off)
   // allowed: null = public node; otherwise a function(account) -> bool, and only those accounts may open sessions
   const rateM = toMicro(rate), maxBudgetM = toMicro(maxBudget), minBudgetM = toMicro(minBudget);
@@ -173,6 +173,23 @@ export function createApp({ ledger, runner, key, trial = null, rate = "0.0004", 
       return { session: row.id, status: row.status, worker: row.worker, opened: new Date(row.opened).toISOString(),
         elapsed: s ? Math.floor((Date.now() - row.opened) / 1000) : row.seconds, maxSeconds: s?.maxSeconds ?? null,
         receipt: row.receipt ? JSON.parse(row.receipt) : null };
+    }],
+
+    // internal: the website credits holder seconds here after it has checked the wallet signature and the token balance.
+    // Only a direct loopback call carrying the shared key is accepted; anything that came through the reverse proxy
+    // (which always sets X-Forwarded-For) is refused, so it cannot be reached from the internet.
+    ["POST", /^\/v1\/internal\/credit$/, false, async ({ body, req }) => {
+      const ra = req.socket.remoteAddress || "", loop = ra === "127.0.0.1" || ra === "::1" || ra === "::ffff:127.0.0.1";
+      const given = String(req.headers["x-qliphoth-internal"] || "");
+      if (!internalKey || internalKey.length < 32 || !loop || req.headers["x-forwarded-for"] || given.length !== internalKey.length
+        || !timingSafeEqual(Buffer.from(given), Buffer.from(internalKey))) throw http(404, "not found");
+      const account = String(body.account || "").toLowerCase(), note = String(body.note || "").slice(0, 120);
+      if (!/^0x[0-9a-f]{40}$/.test(account)) throw http(400, "bad account");
+      let amount; try { amount = toMicro(String(body.amount)); } catch (e) { throw http(400, e.message); }
+      if (amount <= 0n || amount > toMicro("5")) throw http(400, "amount out of range");
+      let a; try { a = ledger.credit(account, amount, note); } catch (e) { throw http(404, e.message); }
+      log(`credit ${fromMicro(amount, 6)} to ${account.slice(0, 10)} (${note})`);
+      return { account, balance: fromMicro(a.balance, 6), credited: fromMicro(amount, 6) };
     }],
 
     ["GET", /^\/v1\/receipts\/(0x[0-9a-f]{64})$/, false, async ({ m }) => {
