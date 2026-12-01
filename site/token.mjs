@@ -37,7 +37,7 @@ export function createToken({ dataDir, rpc = process.env.RPC_URL || "https://rpc
   const contracts = () => { try { return JSON.parse(fs.readFileSync(path.join(dataDir, "contracts.json"), "utf8")); } catch { return null; } };
   async function again(fn, tries = 5) { for (let i = 0; ; i++) { try { return await fn(); } catch (e) { if (i >= tries - 1) throw e; await new Promise((r) => setTimeout(r, 400 * (i + 1))); } } }
 
-  const config = () => ({ ca: "", symbol: "QLIPHOTH", ...read("token.json", {}) });
+  const config = () => ({ ca: "", symbol: "QLIPH", ...read("token.json", {}) });
 
   // ---------- which route a CA takes ----------
   const routeCache = new Map();
@@ -82,7 +82,7 @@ export function createToken({ dataDir, rpc = process.env.RPC_URL || "https://rpc
     routeCache.delete(lc(ca)); const r = await routeOf(ca);
     if (!r) throw bad("That address is not a Pons launch on Robinhood Chain. Check the CA.");
     if (r.kind === "pons" && r.pairToken !== ZERO) throw bad("Only native-ETH Pons launches are supported.");
-    let symbol = config().symbol || "QLIPHOTH"; try { symbol = String(await again(() => new ethers.Contract(ca, ERC20, provider).symbol())).replace(/^\$/, "").slice(0, 16); } catch {}
+    let symbol = config().symbol || "QLIPH"; try { symbol = String(await again(() => new ethers.Contract(ca, ERC20, provider).symbol())).replace(/^\$/, "").slice(0, 16); } catch {}
     write("token.json", { ca, symbol, route: r.kind, setBy: lc(wallet), setAt: new Date().toISOString() }); cache = null;
     return { ca, symbol, route: r.kind };
   }

@@ -193,7 +193,7 @@ cd contracts && npm install && npx hardhat test
 # deposits end to end: (cd contracts && npx hardhat node) & QLIPHOTH_TEST_CHAIN=http://127.0.0.1:8545 npm test
 ```
 
-The website is `web/` (single file, `node web/build.mjs`), served with the private owner panel and the $QLIPHOTH buy back & burn engine by `site/server.mjs`.
+The website is `web/` (single file, `node web/build.mjs`), served with the private owner panel and the $QLIPH buy back & burn engine by `site/server.mjs`.
 
 ## License
 
